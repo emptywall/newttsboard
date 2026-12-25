@@ -1,0 +1,3417 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>主流开源 TTS（语音合成）模型全景对比表</title>
+  <style>
+    :root {
+      --bg-page: #f8fafc;
+      --bg-card: #ffffff;
+      --bg-subtle: #f1f5f9;
+      --bg-hover: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text-main: #0f172a;
+      --text-body: #334155;
+      --text-muted: #64748b;
+      --accent: #4f46e5;
+      --accent-hover: #4338ca;
+      --accent-soft: #eef2ff;
+      --accent-border: #c7d2fe;
+      --green-bg: #ecfdf5;
+      --green-text: #065f46;
+      --green-border: #a7f3d0;
+      --amber-bg: #fffbeb;
+      --amber-text: #92400e;
+      --amber-border: #fde68a;
+      --red-bg: #fef2f2;
+      --red-text: #991b1b;
+      --red-border: #fecaca;
+      --blue-bg: #eff6ff;
+      --blue-text: #1e40af;
+      --blue-border: #bfdbfe;
+      --purple-bg: #f5f3ff;
+      --purple-text: #5b21b6;
+      --purple-border: #ddd6fe;
+      --shadow-sm: 0 1px 2px 0 rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 12px -2px rgba(15, 23, 42, 0.06);
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --radius-sm: 6px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1620px;
+      margin: 0 auto;
+      padding: 24px 20px 48px;
+    }
+
+    /* Header */
+    .page-header {
+      background: linear-gradient(135deg, #ffffff 0%, #f1f5ff 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px 28px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 18px;
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .title-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 24px;
+      line-height: 1.3;
+      font-weight: 700;
+      color: var(--text-main);
+      letter-spacing: -0.01em;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--text-body);
+      font-size: 14px;
+      max-width: 980px;
+    }
+
+    .meta-note {
+      font-size: 12px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    /* Stat Cards */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .stat-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .stat-card:hover {
+      border-color: var(--accent-border);
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .stat-value-row {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+    }
+
+    .stat-value {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--text-main);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Toolbar */
+    .toolbar-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px 20px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1 1 300px;
+      max-width: 460px;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 9px 34px 9px 36px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      font-size: 13.5px;
+      color: var(--text-main);
+      background: #ffffff;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+    }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--text-body);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn:hover {
+      background: var(--bg-subtle);
+      color: var(--text-main);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+      color: #ffffff;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .filter-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-right: 2px;
+    }
+
+    .cat-btn {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text-body);
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .cat-btn:hover {
+      border-color: var(--border-strong);
+      background: #e2e8f0;
+    }
+
+    .cat-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .chip-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--text-body);
+      font-size: 12.5px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      user-select: none;
+    }
+
+    .chip-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .chip-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .chip-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--border-strong);
+    }
+
+    .chip-btn.active .chip-dot {
+      background: var(--accent);
+    }
+
+    /* Table Wrapper */
+    .table-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+    }
+
+    .table-scroll {
+      width: 100%;
+      overflow: auto;
+      max-height: 74vh;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      text-align: left;
+    }
+
+    thead th {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: #f1f5f9;
+      color: var(--text-main);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 12px 14px;
+      border-bottom: 2px solid var(--border-strong);
+      white-space: nowrap;
+      vertical-align: middle;
+    }
+
+    th.sortable {
+      cursor: pointer;
+      user-select: none;
+    }
+
+    th.sortable:hover {
+      background: #e2e8f0;
+    }
+
+    .sort-indicator {
+      display: inline-block;
+      margin-left: 4px;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    tbody tr {
+      transition: background-color 0.12s ease;
+    }
+
+    tbody tr:nth-child(even) {
+      background-color: #fcfdff;
+    }
+
+    tbody tr:hover {
+      background-color: #f4f6ff;
+    }
+
+    tbody td {
+      padding: 13px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      font-size: 13px;
+      color: var(--text-body);
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Column Widths */
+    .col-model { min-width: 175px; }
+    .col-arch { min-width: 195px; }
+    .col-lang { min-width: 150px; }
+    .col-clone { min-width: 185px; }
+    .col-stream { min-width: 190px; }
+    .col-license { min-width: 165px; }
+    .col-notes { min-width: 240px; }
+    .col-links { min-width: 170px; }
+
+    /* Cell Content Elements */
+    .model-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 3px;
+    }
+
+    .model-org {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 7px;
+    }
+
+    .cat-tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      border: 1px solid transparent;
+    }
+
+    .cat-foundation {
+      background: var(--blue-bg);
+      color: var(--blue-text);
+      border-color: var(--blue-border);
+    }
+
+    .cat-lightweight {
+      background: var(--green-bg);
+      color: var(--green-text);
+      border-color: var(--green-border);
+    }
+
+    .cat-toolkit {
+      background: var(--purple-bg);
+      color: var(--purple-text);
+      border-color: var(--purple-border);
+    }
+
+    .cat-expressive {
+      background: var(--amber-bg);
+      color: var(--amber-text);
+      border-color: var(--amber-border);
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-bottom: 6px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 7px;
+      border-radius: 5px;
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1.4;
+      border: 1px solid transparent;
+    }
+
+    .badge-green {
+      background: var(--green-bg);
+      color: var(--green-text);
+      border-color: var(--green-border);
+    }
+
+    .badge-amber {
+      background: var(--amber-bg);
+      color: var(--amber-text);
+      border-color: var(--amber-border);
+    }
+
+    .badge-red {
+      background: var(--red-bg);
+      color: var(--red-text);
+      border-color: var(--red-border);
+    }
+
+    .badge-blue {
+      background: var(--blue-bg);
+      color: var(--blue-text);
+      border-color: var(--blue-border);
+    }
+
+    .badge-slate {
+      background: var(--bg-subtle);
+      color: var(--text-body);
+      border-color: var(--border-strong);
+    }
+
+    .badge-new {
+      display: inline-flex;
+      align-items: center;
+      padding: 1px 6px;
+      margin-left: 6px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      vertical-align: middle;
+      background: #4f46e5;
+      color: #ffffff;
+    }
+
+    .badge-updated {
+      display: inline-flex;
+      align-items: center;
+      padding: 1px 6px;
+      margin-left: 6px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 700;
+      vertical-align: middle;
+      background: #fffbeb;
+      color: #b45309;
+      border: 1px solid #fcd34d;
+    }
+
+    .benchmark-bar {
+      margin-top: 14px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .benchmark-info {
+      font-size: 13px;
+      color: var(--text-body);
+    }
+
+    .benchmark-info strong {
+      color: var(--text-main);
+    }
+
+    .benchmark-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .sub-detail {
+      font-size: 12.5px;
+      color: var(--text-body);
+    }
+
+    .muted-hint {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* External Links */
+    .links-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .ext-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--border-strong);
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .ext-link-repo {
+      background: #ffffff;
+      color: var(--text-main);
+      border-color: var(--border-strong);
+    }
+
+    .ext-link-repo:hover {
+      background: #0f172a;
+      color: #ffffff;
+      border-color: #0f172a;
+    }
+
+    .ext-link-doc {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent-border);
+    }
+
+    .ext-link-doc:hover {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .ext-link-extra {
+      background: var(--bg-subtle);
+      color: var(--text-body);
+      border-color: var(--border);
+      font-weight: 500;
+    }
+
+    .ext-link-extra:hover {
+      background: #e2e8f0;
+      color: var(--text-main);
+    }
+
+    .empty-state {
+      display: none;
+      padding: 44px 20px;
+      text-align: center;
+      color: var(--text-muted);
+    }
+
+    .empty-state.visible {
+      display: block;
+    }
+
+    /* Bottom Selection Guide & Compliance */
+    .guide-section {
+      margin-top: 24px;
+    }
+
+    .section-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin: 0 0 12px;
+    }
+
+    .guide-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .guide-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .guide-card h3 {
+      margin: 0 0 8px;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .guide-card p {
+      margin: 0 0 8px;
+      font-size: 13px;
+      color: var(--text-body);
+    }
+
+    .guide-picks {
+      font-size: 12.5px;
+      color: var(--accent);
+      font-weight: 600;
+      background: var(--accent-soft);
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+    }
+
+    .compliance-banner {
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      border-left: 4px solid #d97706;
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      color: #78350f;
+      font-size: 13px;
+    }
+
+    .compliance-banner strong {
+      color: #451a03;
+    }
+
+    .hidden-row {
+      display: none !important;
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        padding: 14px 10px 32px;
+      }
+      .page-header {
+        padding: 16px;
+      }
+      h1 {
+        font-size: 20px;
+      }
+      .meta-note {
+        white-space: normal;
+      }
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+      }
+      .toolbar-card,
+      .btn {
+        display: none !important;
+      }
+      .table-card {
+        box-shadow: none;
+        border: 1px solid #cbd5e1;
+      }
+      .table-scroll {
+        max-height: none;
+        overflow: visible;
+      }
+      thead th {
+        position: static;
+      }
+      tr {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header & Stats -->
+    <header class="page-header">
+      <div class="header-top">
+        <div>
+          <span class="title-badge">开源语音合成（TTS）工程选型参考</span>
+          <h1>主流开源 TTS（语音合成）模型全景对比表</h1>
+          <p class="subtitle">
+            整理截至 2026 年主流开源 TTS 模型与推理框架（涵盖新一代语音大模型、高并发轻量 / CPU 模型、少样本微调工具与对话表现力模型），包含开源仓库与说明文档链接。
+          </p>
+        </div>
+        <div class="meta-note">共收录 52 个开源项目（2026-12 更新，新增 21 个）· 离线可用 · 支持筛选与 CSV 导出</div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span class="stat-label">当前显示模型数</span>
+          <div class="stat-value-row">
+            <span class="stat-value" id="statTotal">52</span>
+            <span class="stat-sub">/ 52 个项目</span>
+          </div>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">商用友好协议</span>
+          <div class="stat-value-row">
+            <span class="stat-value" id="statCommercial">42</span>
+            <span class="stat-sub">Apache 2.0 / MIT / 企业商用</span>
+          </div>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">支持零样本声音克隆</span>
+          <div class="stat-value-row">
+            <span class="stat-value" id="statZeroShot">36</span>
+            <span class="stat-sub">短参考音频复刻音色</span>
+          </div>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">CPU 高并发</span>
+          <div class="stat-value-row">
+            <span class="stat-value" id="statCpuConc">15</span>
+            <span class="stat-sub">纯 CPU / 端侧高吞吐</span>
+          </div>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">GPU 高并发</span>
+          <div class="stat-value-row">
+            <span class="stat-value" id="statGpuConc">30</span>
+            <span class="stat-sub">单卡 / vLLM / TRT 高吞吐</span>
+          </div>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">原生中文强支持</span>
+          <div class="stat-value-row">
+            <span class="stat-value" id="statZh">37</span>
+            <span class="stat-sub">中文多音字 / 混读适配良好</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Interactive Filter Toolbar -->
+    <section class="toolbar-card" aria-label="筛选与工具栏">
+      <div class="toolbar-row">
+        <div class="search-box">
+          <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input
+            type="text"
+            id="searchInput"
+            class="search-input"
+            placeholder="搜索模型名、出品方、架构、语言、协议或适用场景（如：并发、克隆、Apache、Qwen）..."
+            aria-label="关键词搜索"
+          />
+        </div>
+
+        <div class="toolbar-actions">
+          <button type="button" class="btn" id="resetBtn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="1 4 1 10 7 10"></polyline>
+              <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+            </svg>
+            重置筛选
+          </button>
+          <button type="button" class="btn btn-primary" id="exportCsvBtn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            导出当前表格为 CSV
+          </button>
+        </div>
+      </div>
+
+      <div class="filter-group" role="group" aria-label="模型分类筛选">
+        <span class="filter-label">分类路线：</span>
+        <button type="button" class="cat-btn active" data-category="all">全部 (52)</button>
+        <button type="button" class="cat-btn" data-category="foundation">新一代语音大模型 &amp; 零样本克隆 (20)</button>
+        <button type="button" class="cat-btn" data-category="lightweight">高并发 / 轻量 / CPU 端侧 (13)</button>
+        <button type="button" class="cat-btn" data-category="toolkit">少样本微调 &amp; 工业工具箱 (6)</button>
+        <button type="button" class="cat-btn" data-category="expressive">对话与情感表现力 (13)</button>
+      </div>
+
+      <div class="filter-group" role="group" aria-label="能力多选筛选">
+        <span class="filter-label">能力标签（可多选叠加）：</span>
+        <button type="button" class="chip-btn" data-flag="zh"><span class="chip-dot"></span>中文友好</button>
+        <button type="button" class="chip-btn" data-flag="zeroshot"><span class="chip-dot"></span>零样本克隆</button>
+        <button type="button" class="chip-btn" data-flag="finetune"><span class="chip-dot"></span>支持微调 / 重训练</button>
+        <button type="button" class="chip-btn" data-flag="cpuconc"><span class="chip-dot"></span>CPU 高并发</button>
+        <button type="button" class="chip-btn" data-flag="gpuconc"><span class="chip-dot"></span>GPU 高并发</button>
+        <button type="button" class="chip-btn" data-flag="streaming"><span class="chip-dot"></span>支持流式</button>
+        <button type="button" class="chip-btn" data-flag="commercial"><span class="chip-dot"></span>商用友好协议</button>
+        <button type="button" class="chip-btn" data-flag="isnew"><span class="chip-dot"></span>仅看本次新增 (21)</button>
+      </div>
+    </section>
+
+    <!-- Comparison Table -->
+    <main class="table-card">
+      <div class="table-scroll">
+        <table id="ttsTable">
+          <thead>
+            <tr>
+              <th class="col-model sortable" id="sortNameTh" title="点击按模型名称排序">
+                模型 / 框架 <span class="sort-indicator" id="sortNameIcon">↕</span>
+              </th>
+              <th class="col-arch">架构路线 &amp; 参数量级</th>
+              <th class="col-lang">语言支持</th>
+              <th class="col-clone">声音克隆 &amp; 微调/重训练</th>
+              <th class="col-stream">流式 &amp; 硬件/并发特点</th>
+              <th class="col-license sortable" id="sortLicenseTh" title="点击按协议合规度排序">
+                开源协议 <span class="sort-indicator" id="sortLicenseIcon">↕</span>
+              </th>
+              <th class="col-notes">核心亮点、局限与适用场景</th>
+              <th class="col-links">开源地址 &amp; 说明文档</th>
+            </tr>
+          </thead>
+          <tbody id="ttsTbody">
+            <!-- 1. Qwen3-TTS -->
+            <tr data-index="1" data-category="foundation" data-zh="1" data-zeroshot="1" data-finetune="1" data-cpuconc="0" data-gpuconc="1" data-streaming="1" data-commercial="1" data-name="Qwen3-TTS" data-license-rank="1">
+              <td>
+                <div class="model-name">Qwen3-TTS</div>
+                <div class="model-org">阿里通义千问 (QwenLM)</div>
+                <span class="cat-tag cat-foundation">语音大模型 / 零样本</span>
+              </td>
+              <td>
+                <div class="sub-detail">12Hz 语音 Tokenizer + Qwen3 双轨流式架构</div>
+                <div class="muted-hint">参数量级：0.6B / 1.7B</div>
+              </td>
+              <td>
+                <div class="badge-row"><span class="badge badge-green">中文优秀</span></div>
+                <div class="sub-detail">支持 10+ 主流语言（中、英、日、韩等）</div>
+              </td>
+              <td>
+                <div class="badge-row">
+                  <span class="badge badge-blue">3秒零样本克隆</span>
+                  <span class="badge badge-slate">支持微调</span>
+                </div>
+                <div class="sub-detail">支持文本音色设计（Voice Design）与自定义音色微调</div>
+              </td>
+              <td>
+                <div class="badge-row">
+                  <span class="badge badge-green">双向极低延迟流式</span>
+                  <span class="badge badge-blue">GPU 高并发</span>
+                </div>
+                <div class="sub-detail">配合 vLLM-Omni 首包延迟 ~100–150ms，需独立 GPU 加速</div>
+              </td>
+              <td>
+                <div class="badge-row"><span class="badge badge-green">Apache 2.0</span></div>
+                <div class="muted-hint">代码与权重均商用友好</div>
+              </td>
+              <td>
+                <div class="sub-detail">实时语音对话、低延迟客服与音色设计标杆；对 CPU 裸跑不友好，需 GPU 服务化部署。</div>
+              </td>
+              <td>
+                <div class="links-stack">
+                  <a class="ext-link ext-link-repo" data-link-role="repo" href="https://github.com/QwenLM/Qwen3-TTS" target="_blank" rel="noopener noreferrer">GitHub 开源仓库</a>
+                  <a class="ext-link ext-link-doc" data-link-role="doc" href="https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base" target="_blank" rel="noopener noreferrer">HF 模型卡 &amp; 文档</a>
+                </div>
+              </td>
+            </tr>
+
+            <!-- 2. CosyVoice -->
+            <tr data-index="2" data-category="foundation" data-zh="1" data-zeroshot="1" data-finetune="1" data-cpuconc="0" data-gpuconc="1" data-streaming="1" data-commercial="1" data-name="CosyVoice" data-license-rank="1">
+              <td>
+                <div class="model-name">CosyVoice（含 v2 / Fun-CosyVoice 3）</div>
+                <div class="model-org">阿里通义实验室 (FunAudioLLM)</div>
+                <span class="cat-tag cat-foundation">语音大模型 / 零样本</span>
+              </td>
+              <td>
+                <div class="sub-detail">LLM + 监督语义 Token + Flow Matching</div>
+                <div class="muted-hint">参数量级：~0.5B</div>
+              </td>
+              <td>
+                <div class="badge-row"><span class="badge badge-green">中文极强</span></div>
+                <div class="sub-detail">中、英、日、韩 + 粤语、四川话等多种中文方言</div>
+              </td>
+              <td>
+                <div class="badge-row">
+                  <span class="badge badge-blue">3秒零样本克隆</span>
+                  <span class="badge badge-slate">支持 SFT 微调</span>
+                </div>
+                <div class="sub-detail">支持跨语种声音复刻、自然语言情感/方言指令控制</div>
+              </td>
+              <td>
+                <div class="badge-row">
+                  <span class="badge badge-green">原生双向流式</span>
+                  <span class="badge badge-blue">GPU 高并发</span>
+                </div>
+                <div class="sub-detail">Docker / gRPC / FastAPI / vLLM 生态完善，首包延迟低</div>
+              </td>
+              <td>
+                <div class="badge-row"><span class="badge badge-green">Apache 2.0</span></div>
+                <div class="muted-hint">商用友好（部分旧子模块注意附带声明）</div>
+              </td>
+              <td>
+                <div class="sub-detail">中文工业生产首选，方言、情感与指令控制稳健，容器化与工程工具链最成熟。</div>
+              </td>
+              <td>
+                <div class="links-stack">
+                  <a class="ext-link ext-link-repo" data-link-role="repo" href="https://github.com/FunAudioLLM/CosyVoice" target="_blank" rel="noopener noreferrer">GitHub 开源仓库</a>
+                  <a class="ext-link ext-link-doc" data-link-role="doc" href="https://funaudiollm.github.io/cosyvoice" target="_blank" rel="noopener noreferrer">官方项目主页</a>
+                  <a class="ext-link ext-link-extra" data-link-role="extra" href="https://github.com/FunAudioLLM/CosyVoice#readme" target="_blank" rel="noopener noreferrer">README 说明文档</a>
+                </div>
+              </td>
+            </tr>
+
+            <!-- 3. IndexTTS / IndexTTS2 -->
+            <tr data-index="3" data-category="foundation" data-zh="1" data-zeroshot="1" data-finetune="0" data-cpuconc="0" data-gpuconc="1" data-streaming="0" data-commercial="1" data-name="IndexTTS / IndexTTS2" data-license-rank="1">
+              <td>
+                <div class="model-name">IndexTTS / IndexTTS2</div>
+                <div class="model-org">哔哩哔哩 (IndexTeam)</div>
+                <span class="cat-tag cat-foundation">语音大模型 / 零样本</span>
+              </td>
+              <td>
+                <div class="sub-detail">GPT 风格自回归 + 音色/情感解耦架构</div>
+                <div class="muted-hint">参数量级：~1.5B 级</div>
+              </td>
+              <td>
+                <div class="badge-row"><span class="badge badge-green">中文极强</span></div>
+                <div class="sub-detail">中文深度优化 + 英文（拼音纠偏能力突出）</div>
+              </td>
+              <td>
+                <div class="badge-row"><span class="badge badge-blue">3秒零样本克隆</span></div>
+                <div class="sub-detail">3秒短音频高相似度复刻；主打零样本与情感解耦控制</div>
+              </td>
+              <td>
+                <div class="badge-row">
+                  <span class="badge badge-blue">GPU 高并发 (vLLM)</span>
+                  <span class="badge badge-slate">偏离线 / 流式封装</span>
+                </div>
+                <div class="sub-detail">配合 index-tts-vllm / vLLM-Omni 解耦 GPT 阶段，RTX 4090 单路 RTF ~0.1、~5GB 显存可扛 16+ 并发（高并发需优化下游 S2Mel/声码器瓶颈）</div>
+              </td>
+              <td>
+                <div class="badge-row"><span class="badge badge-green">Apache 2.0</span></div>
+                <div class="muted-hint">允许商业使用</div>
+              </td>
+              <td>
+                <div class="sub-detail">中文多音字极稳，IndexTTS2 支持 7 种情感自由组合与精确时长控制，适合有声书与广播剧。</div>
+              </td>
+              <td>
+                <div class="links-stack">
+                  <a class="ext-link ext-link-repo" data-link-role="repo" href="https://github.com/index-tts/index-tts" target="_blank" rel="noopener noreferrer">GitHub 开源仓库</a>
+                  <a class="ext-link ext-link-doc" data-link-role="doc" href="https://huggingface.co/IndexTeam/IndexTTS-2" target="_blank" rel="noopener noreferrer">IndexTTS-2 文档</a>
+                </div>
+              </td>
+            </tr>
+
+            <!-- 4. Fish Speech -->
+            <tr data-index="4" data-category="foundation" data-zh="1" data-zeroshot="1" data-finetune="1" data-cpuconc="0" data-gpuconc="1" data-streaming="1" data-commercial="0" data-name="Fish Speech" data-license-rank="2">
+              <td>
+                <div class="model-name">Fish Speech（含 v1.5 / S2-Pro / Drama-3）<span class="badge-updated">已更新</span></div>
+                <div class="model-org">Fish Audio</div>
+                <span class="cat-tag cat-foundation">语音大模型 / 零样本</span>
+              </td>
+              <td>
+                <div class="sub-detail">双自回归 (Dual-AR) + 多码本 MTP 解码，44.1kHz</div>
+                <div class="muted-hint">v1.5 (~0.5B) / S2-Pro (4B) / Drama-3 (35B MoE, 3B 激活)</div>
+              </td>
+              <td>
+                <div class="badge-row"><span class="badge badge-green">中文优秀 · 80+ 语言</span></div>
+                <div class="sub-detail">支持 [whisper] / [laughing] / [pause] 等句内控制标签</div>
+              </td>
+              <td>
+                <div class="badge-row">
+                  <span class="badge badge-blue">~10秒零样本克隆</span>
+                  <span class="badge badge-slate">支持 LoRA 微调</span>
+                </div>
+                <div class="sub-detail">Drama-3 支持 &lt;|speaker:0|&gt;~&lt;|speaker:15|&gt; 最多 16 角色剧场音频生成</div>
+              </td>
+              <td>
+                <div class="badge-row">
+                  <span class="badge badge-green">支持流式 API</span>
+                  <span class="badge badge-blue">GPU 高并发 (SGLang/vLLM)</span>
+                </div>
+                <div class="sub-detail">配合 SGLang (RadixAttention 前缀缓存命中 86%–90%) / vLLM-Omni 吞吐可达 3,000+ tok/s、8 并发扩展 ~12×（Drama-3 需高显存）</div>
+              </td>
+              <td>
+                <div class="badge-row"><span class="badge badge-amber">权重协议需核查</span></div>
+                <div class="sub-detail">代码 BSD-3-Clause；权重采用 Fish Audio 社区/研究许可</div>
+                <div class="muted-hint">按年营收分级免费商用；旧版含 CC-BY-NC-SA-4.0</div>
+              </td>
+              <td>
+                <div class="sub-detail">多语言出海与跨语种混读标杆，2026 年新增 S2-Pro 与 Drama-3 旗舰多角色长剧场版本；商用前请核查对应权重条款。</div>
+              </td>
+              <td>
+                <div class="links-stack">
+                  <a class="ext-link ext-link-repo" data-link-role="repo" href="https://github.com/fishaudio/fish-speech" target="_blank" rel="noopener noreferrer">GitHub 开源仓库</a>
+                  <a class="ext-link ext-link-doc" data-link-role="doc" href="https://docs.fish.audio" target="_blank" rel="noopener noreferrer">Fish Audio 官方文档</a>
+                  <a class="ext-link ext-link-extra" data-link-role="extra" href="https://huggingface.co/fishaudio/s2-pro" target="_blank" rel="noopener noreferrer">S2-Pro 模型卡</a>
+                  <a class="ext-link ext-link-extra" data-link-role="extra" href="https://huggingface.co/fishaudio/drama-3" target="_blank" rel="noopener noreferrer">Drama-3 模型卡</a>
+                </div>
+              </td>
+            </tr>
+
+            <!-- 5. F5-TTS -->
+            <tr data-index="5" data-category="foundation" data-zh="1" data-zeroshot="1" data-finetune="1" data-cpuconc="0" data-gpuconc="1" data-streaming="1" data-commercial="1" data-name="F5-TTS" data-license-rank="1">
+              <td>
+                <div class="model-name">F5-TTS</div>
+                <div class="model-org">开源社区 (SWivid)</div>
+                <span class="cat-tag cat-foundation">语音大模型 / 零样本</span>
+              </td>
+              <td>
+                <div class="sub-detail">非自回归 Flow Matching + DiT + ConvNeXt</div>
+                <div class="muted-hint">参数量级：~335M</div>
+              </td>
+              <td>
+                <div class="badge-row"><span class="badge badge-green">中文优秀</span></div>
+                <div class="sub-detail">中、英双语为主（社区已扩展多语种）</div>
+              </td>
+              <td>
+                <div class="badge-row">
+                  <span class="badge badge-blue">零样本克隆</span>
+                  <span class="badge badge-slate">支持微调</span>
+                </div>
+                <div class="sub-detail">社区微调脚本完善，无需音素对齐即可快速克隆</div>
+              </td>
+              <td>
+                <div class="badge-row">
+                  <span class="badge badge-green">支持流式封装</span>
+                  <span class="badge badge-blue">GPU 高并发</span>
+                </div>
+                <div class="sub-detail">非自回归推理极快（低 RTF），Sway Sampling 加速明显</div>
+              </td>
+              <td>
+                <div class="badge-row"><span class="badge badge-green">MIT</span></div>
+                <div class="muted-hint">代码 MIT 宽松（权重商用建议核对训练数据合规）</div>
+              </td>
+              <td>
+                <div class="sub-detail">结构简洁、克隆自然度高、二次开发友好；缺乏显式情感指令控制，长句需精细切分。</div>
+              </td>
+              <td>
+                <div class="links-stack">
+                  <a class="ext-link ext-link-repo" data-link-role="repo" href="https://github.com/SWivid/F5-TTS" target="_blank" rel="noopener noreferrer">GitHub 开源仓库</a>
+                  <a class="ext-link ext-link-doc" data-link-role="doc" href="https://huggingface.co/SWivid/F5-TTS" target="_blank" rel="noopener noreferrer">HF 模型卡 &amp; 说明</a>
+                </div>
+              </td>
+            </tr>
+
+            <!-- 6. VoxCPM / VoxCPM2 -->
+            <tr data-index="6" data-category="foundation" data-zh="1" data-zeroshot="1" data-finetune="1" data-cpuconc="0" data-gpuconc="1" data-streaming="1" data-commercial="1" data-name="VoxCPM / VoxCPM2" data-license-rank="1">
+              <td>
+                <div class="model-name">VoxCPM / VoxCPM2</div>
+                <div class="model-org">面壁智能 OpenBMB / 清华</div>
+                <span class="cat-tag cat-foundation">语音大模型 / 零样本</span>
+              </td>
+              <td>
+                <div class="sub-detail">无 Tokenizer 端到端连续扩散自回归（MiniCPM 底座）</div>
+                <div class="muted-hint">参数量级：0.5B / 2B</div>
+              </td>
+              <td>
+                <div class="badge-row"><span class="badge badge-green">中文极强</span></div>
+                <div class="sub-detail">中英原生百万小时核心语料，VoxCPM2 扩展至 30+ 语言</div>
+              </td>
+              <td>
+                <div class="badge-row">
+                  <span class="badge badge-blue">零样本克隆</span>
+                  <span class="badge badge-slate">支持微调</span>
+                </div>
+                <div class="sub-detail">支持参考音频零样本克隆、文本音色设计及风格标签</div>
+              </td>
+              <td>
+                <div class="badge-row">
+                  <span class="badge badge-green">48kHz 流式输出</span>
+                  <span class="badge badge-blue">GPU 高并发</span>
+                </div>
+                <div class="sub-detail">输出录音棚级 48kHz 音频，支持 vLLM 等推理生态接入</div>
+              </td>
+              <td>
+                <div class="badge-row"><span class="badge badge-green">Apache 2.0</span></div>
+                <div class="muted-hint">开源商用友好</div>
+              </td>
+              <td>
+                <div class="sub-detail">摒弃离散 Codec 避免音质损失，48kHz 高保真音质与中文韵律自然度表现突出。</div>
+              </td>
+              <td>
+                <div class="links-stack">
+                  <a class="ext-link ext-link-repo" data-link-role="repo" href="https://github.com/OpenBMB/VoxCPM" target="_blank" rel="noopener noreferrer">GitHub 开源仓库</a>
+                  <a class="ext-link ext-link-doc" data-link-role="doc" href="https://voxcpm.readthedocs.io/" target="_blank" rel="noopener noreferrer">ReadTheDocs 官方文档</a>
+                </div>
+              </td>
+            </tr>
+
+            <!-- 7. CuteTTS -->
+            <tr data-index="7" data-category="foundation" data-zh="1" data-zeroshot="1" data-finetune="0" data-cpuconc="0" data-gpuconc="1" data-streaming="1" data-commercial="1" data-name="CuteTTS" data-license-rank="1">
+              <td>
+                <div class="model-name">CuteTTS</div>
+                <div class="model-org">OPPO Mente Lab</div>
+                <span class="cat-tag cat-foundation">语音大模型 / 零样本</span>
+              </td>
+              <td>
+                <div class="sub-detail">连续隐空间自回归（提供 Distill 蒸馏版）</div>
+                <div class="muted-hint">参数量级：~230M</div>
+              </td>
+              <td>
+                <div class="badge-row"><span class="badge badge-green">中文良好</span></div>
+                <div class="sub-detail">中、英、法、德、西五语种</div>
+              </td>
+              <td>
+                <div class="badge-row"><span class="badge badge-blue">高相似度零样本克隆</span></div>
+                <div class="sub-detail">在紧凑参数下实现高质量零样本音色复刻</div>
+              </td>
+              <td>
+                <div class="badge-row">
+                  <span class="badge badge-green">~40ms 超低首包流式</span>
+                  <span class="badge badge-blue">GPU 高并发</span>
+                </div>
+                <div class="sub-detail">消费级 GPU 并发极高，Apple Silicon 端侧可流畅运行</div>
+              </td>
+              <td>
+                <div class="badge-row"><span class="badge badge-green">Apache 2.0</span></div>
+                <div class="muted-hint">商用友好</div>
+              </td>
+              <td>
+                <div class="sub-detail">无离散编码伪影且体量紧凑，在低延迟交互与零样本克隆之间取得了出色平衡。</div>
+              </td>
+              <td>
+                <div class="links-stack">
+                  <a class="ext-link ext-link-repo" data-link-role="repo" href="https://github.com/OPPO-Mente-Lab/CuteTTS" target="_blank" rel="noopener noreferrer">GitHub 开源仓库</a>
+                  <a class="ext-link ext-link-doc" data-link-role="doc" href="https://github.com/OPPO-Mente-Lab/CuteTTS#readme" target="_blank" rel="noopener noreferrer">README 说明文档</a>
+                </div>
+              </td>
+            </tr>
+
+            <!-- 8. Spark-TTS -->
+            <tr data-index="8" data-category="foundation" data-zh="1" data-zeroshot="1" data-finetune="0" data-cpuconc="0" data-gpuconc="1" data-streaming="0" data-commercial="1" data-name="Spark-TTS" data-license-rank="1">
+              <td>
+                <div class="model-name">Spark-TTS</div>
+                <div class="model-org">SparkAudio</div>
+                <span class="cat-tag cat-foundation">语音大模型 / 零样本</span>
+              </td>
+              <td>
+                <div class="sub-detail">单流解耦 BiCodec + Qwen2.5 LLM 底座</div>
+                <div class="muted-hint">参数量级：~0.5B</div>
+              </td>
+              <td>
+                <div class="badge-row"><span class="badge badge-green">中文优秀</span></div>
+                <div class="sub-detail">中文、英文双语</div>
+              </td>
+              <td>
+                <div class="badge-row"><span class="badge badge-blue">零样本克隆</span></div>
+                <div class="sub-detail">支持参考音频克隆，且支持性别、音高、语速属性可控</div>
+              </td>
+              <td>
+                <div class="badge-row">
+                  <span class="badge badge-blue">GPU 高并发</span>
+                  <span class="badge badge-slate">vLLM / Triton 加速</span>
+                </div>
+                <div class="sub-detail">社区支持 vLLM / Triton 加速，适合中英文 GPU 服务</div>
+              </td>
+              <td>
+                <div class="badge-row"><span class="badge badge-green">Apache 2.0</span></div>
+                <div class="muted-hint">商用友好</div>
+              </td>
+              <td>
+                <div class="sub-detail">单流架构简洁，无需额外扩散声学模型即可直接从 LLM 产出高质量中英语音。</div>
+              </td>
+              <td>
+                <div class="links-stack">
+                  <a class="ext-link ext-link-repo" data-link-role="repo" href="https://github.com/SparkAudio/Spark-TTS" target="_blank" rel="noopener noreferrer">GitHub 开源仓库</a>
+                  <a class="ext-link ext-link-doc" data-link-role="doc" href="https://huggingface.co/SparkAudio/Spark-TTS-0.5B" target="_blank" rel="noopener noreferrer">HF 模型卡 &amp; 说明</a>
+                </div>
+              </td>
+            </tr>
+
+            <!-- 9. MegaTTS3 -->
+            <tr data-index="9" data-category="foundation" data-zh="1" data-zeroshot="1" data-finetune="0" data-cpuconc="0" data-gpuconc="0" data-streaming="0" data-commercial="1" data-name="MegaTTS3" data-license-rank="1">
+              <td>
+                <div class="model-name">MegaTTS3</div>
+                <div class="model-org">字节跳动 (ByteDance)</div>
+                <span class="cat-tag cat-foundation">语音大模型 / 零样本</span>
+              </td>
+              <td>
+                <div class="sub-detail">稀疏对齐 Latent Diffusion Transformer</div>
+                <div class="muted-hint">参数量级：~0.45B</div>
+              </td>
+              <td>
+                <div class="badge-row"><span class="badge badge-green">中文优秀</span></div>
+                <div class="sub-detail">中文、英文（中英混读表现自然）</div>
+              </td>
+              <td>
+                <div class="badge-row"><span class="badge badge-blue">零样本克隆</span></div>
+                <div class="sub-detail">支持零样本音色克隆与细粒度韵律、口音强度调节</div>
+              </td>
+              <td>
+                <div class="badge-row"><span class="badge badge-slate">GPU 推理</span></div>
+                <div class="sub-detail">中短文本韵律表现细腻，偏向 GPU 端生成服务</div>
+              </td>
+              <td>
+                <div class="badge-row"><span class="badge badge-green">Apache 2.0</span></div>
+                <div class="muted-hint">部分音色编码组件需按官方指引合规使用</div>
+              </td>
+              <td>
+                <div class="sub-detail">口音迁移和韵律控制出色，中英混读自然；克隆需遵循官方 WaveVAE 音色特征提取规范。</div>
+              </td>
+              <td>
+                <div class="links-stack">
+                  <a class="ext-link ext-link-repo" data-link-role="repo" href="https://github.com/bytedance/MegaTTS3" target="_blank" rel="noopener noreferrer">GitHub 开源仓库</a>
+                  <a class="ext-link ext-link-doc" data-link-role="doc" href="https://huggingface.co/ByteDance/MegaTTS3" target="_blank" rel="noopener noreferrer">HF 模型卡 &amp; 说明</a>
+                </div>
+              </td>
+            </tr>
+
+            <!-- 10. Zonos (v0.1 / ZONOS2) -->
+            <tr data-index="10" data-category="foundation" data-zh="1" data-zeroshot="1" data-finetune="0" data-cpuconc="0" data-gpuconc="0" data-streaming="1" data-commercial="1" data-name="Zonos (v0.1 / ZONOS2)" data-license-rank="1">
+              <td>
+                <div class="model-name">Zonos（v0.1 / ZONOS2）</div>
+                <div class="model-org">Zyphra</div>
+                <span class="cat-tag cat-foundation">语音大模型 / 零样本</span>
+              </td>
+              <td>
+                <div class="sub-detail">Transformer / Hybrid (v0.1, 1.6B) 及稀疏 MoE (ZONOS2, 8B / 900M 激活)</div>
+              </td>
+              <td>
+                <div class="badge-row"><span class="badge badge-green">中文一线支持</span></div>
+                <div class="sub-detail">英、日、中、法、德等主流语种</div>
+              </td>
+              <td>
+                <div class="badge-row"><span class="badge badge-blue">2–30秒零样本克隆</span></div>
+                <div class="sub-detail">支持 8 维情感向量、语速、音高及耳语音频前缀控制</div>
+              </td>
+              <td>
+                <div class="badge-row">
+                  <span class="badge badge-green">44.1kHz 流式</span>
+                  <span class="badge badge-slate">GPU 部署</span>
+                </div>
+                <div class="sub-detail">MoE 轻量激活版本推理速度较快，音质采样率高</div>
+              </td>
+              <td>
+                <div class="badge-row"><span class="badge badge-green">Apache 2.0</span></div>
+                <div class="muted-hint">权重 Apache 2.0 商用友好</div>
+              </td>
+              <td>
+                <div class="sub-detail">声学与情绪控制维度极为丰富、音质高，适合配音、播客与高表现力多媒体内容（超轻量高并发的 ZONOS3-Mini 见下方独立条目）。</div>
+              </td>
+              <td>
+                <div class="links-stack">
+                  <a class="ext-link ext-link-repo" data-link-role="repo" href="https://github.com/Zyphra/Zonos" target="_blank" rel="noopener noreferrer">GitHub 开源仓库</a>
+                  <a class="ext-link ext-link-doc" data-link-role="doc" href="https://github.com/Zyphra/Zonos#readme" target="_blank" rel="noopener noreferrer">README 说明文档</a>
+                </div>
+              </td>
+            </tr>
+
+            <!-- 11. ZONOS3-Mini -->
+            <tr data-index="11" data-category="foundation" data-zh="1" data-zeroshot="1" data-finetune="0" data-cpuconc="0" data-gpuconc="1" data-streaming="1" data-commercial="1" data-isnew="1" data-name="ZONOS3-Mini" data-license-rank="1">
+              <td>
+                <div class="model-name">ZONOS3-Mini<span class="badge-new">NEW</span></div>
+                <div class="model-org">Zyphra</div>
+                <span class="cat-tag cat-foundation">语音大模型 / 轻量 MoE</span>
+              </td>
+              <td>
+                <div class="sub-detail">11 层 Gated-DeltaNet + 全局注意力 (4:1) 稀疏 MoE + ZAC-1 (15Hz → 44.1kHz)</div>
+                <div class="muted-hint">总参数 ~886M，单 Token 仅激活 ~100M</div>
+              </td>
+              <td>
+                <div class="badge-row"><span class="badge badge-green">中文可用 · 43 种语言</span></div>
+                <div class="sub-detail">覆盖欧亚主流语种，ZTTS2-Eval 多语种 WER ~6.7%–7.8%</div>
+              </td>
+              <td>
+                <div class="badge-row"><span class="badge badge-blue">零样本声音克隆</span></div>
+                <div class="sub-detail">44.1kHz 高保真因果流式输出</div>
+              </td>
+              <td>
+                <div class="badge-row">
+                  <span class="badge badge-green">~80ms 首包流式</span>
+                  <span class="badge badge-blue">GPU 高并发 (mini-sglang)</span>
+                </div>
+                <div class="sub-detail">官方自带 mini-sglang 动态批处理（H100 峰值 ~457× 实时）、ggml / MLX / WebGPU 后端；GGUF 最低仅 ~1.16GB</div>
+              </td>
+              <td>
+                <div class="badge-row"><span class="badge badge-green">Apache 2.0</span></div>
+                <div class="muted-hint">代码 MIT / 权重 Apache 2.0，商用友好</div>
+              </td>
+              <td>
+                <div class="sub-detail">高音质 44.1kHz + 极高单卡 GPU 并发兼顾的标杆，端侧笔记本与浏览器亦可单路实时运行；中文细节建议实测对比。</div>
+              </td>
+              <td>
+                <div class="links-stack">
+                  <a class="ext-link ext-link-repo" data-link-role="repo" href="https://github.com/Zyphra/ZONOS3-Mini" target="_blank" rel="noopener noreferrer">GitHub 开源仓库</a>
+                  <a class="ext-link ext-link-doc" data-link-role="doc" href="https://huggingface.co/Zyphra/ZONOS3-Mini" target="_blank" rel="noopener noreferrer">HF 模型卡 &amp; 说明</a>
+                </div>
+              </td>
+            </tr>
+
+            <!-- 12. Higgs Audio -->
+            <tr data-index="12" data-category="foundation" data-zh="1" data-zeroshot="1" data-finetune="0" data-cpuconc="0" data-gpuconc="0" data-streaming="1" data-commercial="0" data-name="Higgs Audio" data-license-rank="2">
+              <td>
+                <div class="model-name">Higgs Audio（含 v2 / v3）</div>
+                <div class="model-org">Boson AI</div>
+                <span class="cat-tag cat-foundation">语音大模型 / 零样本</span>
+              </td>
+              <td>
+                <div class="sub-detail">对话式多模态音频基础模型</div>
+                <div class="muted-hint">参数量级：3B / 4B</div>
+              </td>
+              <td>
+                <div class="badge-row"><span class="badge badge-green">含流畅中文 · 100+ 语言</span></div>
+                <div class="sub-detail">多语种对话场景覆盖广</div>
+              </td>
+              <td>
+                <div class="badge-row"><span class="badge badge-blue">短音频零样本克隆</span></div>
+                <div class="sub-detail">支持文本流内嵌控制标签（句中停顿、情绪、音效切换）</div>
+              </td>
+              <td>
+                <div class="badge-row">
+                  <span class="badge badge-green">实时对话流式</span>
+                  <span class="badge badge-slate">高显存 GPU</span>
+                </div>
+                <div class="sub-detail">面向实时交互对话优化（24kHz），3B–4B 体量对显存要求较高</div>
+              </td>
+              <td>
+                <div class="badge-row"><span class="badge badge-amber">Open Weights</span></div>
+                <div class="muted-hint">Boson AI 开源权重许可，商用前需查阅条款</div>
+              </td>
+              <td>
+                <div class="sub-detail">专为实时互动语音对话设计，句中动态调控语气和音效表现抢眼，硬件门槛相对较高。</div>
+              </td>
+              <td>
+                <div class="links-stack">
+                  <a class="ext-link ext-link-repo" data-link-role="repo" href="https://github.com/boson-ai/higgs-audio" target="_blank" rel="noopener noreferrer">GitHub 开源仓库</a>
+                  <a class="ext-link ext-link-doc" data-link-role="doc" href="https://huggingface.co/bosonai/higgs-audio-v3-tts-4b" target="_blank" rel="noopener noreferrer">HF 模型卡 &amp; 说明</a>
+                </div>
+              </td>
+            </tr>
+
+            <!-- 13. NVIDIA Magpie-TTS -->
+            <tr data-index="13" data-category="foundation" data-zh="0" data-zeroshot="0" data-finetune="1" data-cpuconc="0" data-gpuconc="1" data-streaming="1" data-commercial="1" data-name="NVIDIA Magpie-TTS" data-license-rank="2">
+              <td>
+                <div class="model-name">NVIDIA Magpie-TTS（Multilingual）</div>
+                <div class="model-org">NVIDIA (NeMo)</div>
+                <span class="cat-tag cat-foundation">语音大模型 / 企业级</span>
+              </td>
+              <td>
+                <div class="sub-detail">Transformer + NanoCodec + 单调对齐约束</div>
+                <div class="muted-hint">参数量级：~357M</div>
+              </td>
+              <td>
+                <div class="badge-row"><span class="badge badge-slate">中文需自扩展</span></div>
+                <div class="sub-detail">内置 9–12 种多语种（英、西、法、德、日、韩、印、阿等）</div>
+              </td>
+              <td>
+                <div class="badge-row"><span class="badge badge-slate">支持 NeMo 微调</span></div>
+                <div class="sub-detail">支持基于 NeMo 框架进行多说话人定制与微调训练</div>
+              </td>
+              <td>
+                <div class="badge-row">
+                  <span class="badge badge-green">低延迟流式</span>
+                  <span class="badge badge-blue">GPU 高并发</span>
+                  <span class="badge badge-slate">NeMo / TensorRT</span>
+                </div>
+                <div class="sub-detail">采用 CTC/注意先验单调对齐，抗跳字、复读幻觉能力极强</div>
+              </td>
+              <td>
+                <div class="badge-row"><span class="badge badge-amber">NVIDIA Open Model License</span></div>
+                <div class="muted-hint">允许商业使用，企业法务合规条款清晰</div>
+              </td>
+              <td>
+                <div class="sub-detail">极低幻觉率与明确的企业合规性，适合多语种实时语音 Agent 与海外企业级生产部署。</div>
+              </td>
+              <td>
+                <div class="links-stack">
+                  <a class="ext-link ext-link-repo" data-link-role="repo" href="https://github.com/NVIDIA/NeMo" target="_blank" rel="noopener noreferrer">NeMo 开源仓库</a>
+                  <a class="ext-link ext-link-doc" data-link-role="doc" href="https://huggingface.co/nvidia/magpie_tts_multilingual_357m" target="_blank" rel="noopener noreferrer">HF 模型卡 &amp; 说明</a>
+                  <a class="ext-link ext-link-extra" data-link-role="extra" href="https://docs.nvidia.com/nemo-framework" target="_blank" rel="noopener noreferrer">NeMo 官方文档</a>
+                </div>
+              </td>
+            </tr>
+
+            <!-- 14. FireRedTTS2 / FireRedTTS3 -->
+            <tr data-index="14" data-category="foundation" data-zh="1" data-zeroshot="1" data-finetune="1" data-cpuconc="0" data-gpuconc="0" data-streaming="1" data-commercial="1" data-isnew="1" data-name="FireRedTTS2 / FireRedTTS3" data-license-rank="1">
+              <td>
+                <div class="model-name">FireRedTTS2 / FireRedTTS3<span class="badge-new">NEW</span></div>
+                <div class="model-org">小红书 FireRedTeam</div>
+                <span class="cat-tag cat-foundation">语音大模型 / 零样本</span>
+              </td>
+              <td>
+                <div class="sub-detail">语义感知语音 Tokenizer + 语言模型基座 + 两阶段波形生成</div>
+              </td>
+              <td>
+                <div class="badge-row"><span class="badge badge-green">中文极强 · 21 种方言</span></div>
+                <div class="sub-detail">支持多语言与 21 种中文方言</div>
+              </td>
+              <td>
+                <div class="badge-row">
+                  <span class="badge badge-blue">零样本克隆</span>
+                  <span class="badge badge-green">少样本适配 / 指令微调</span>
+                </div>
+                <div class="sub-detail">支持录音棚级少样本音色适配及指令对话微调</div>
+              </td>
+              <td>
+                <div class="badge-row">
+                  <span class="badge badge-green">长时流式对话</span>
+                  <span class="badge badge-slate">GPU 部署</span>
+                </div>
+                <div class="sub-detail">面向长时流式与多说话人播客/对话合成优化</div>
+              </td>
+              <td>
+                <div class="badge-row"><span class="badge badge-green">Apache 2.0</span></div>
+                <div class="muted-hint">商用友好</div>
+              </td>
+              <td>
+                <div class="sub-detail">小红书开源工业级基座 TTS，兼顾方言覆盖、长对话流式与高保真克隆。</div>
+              </td>
+              <td>
+                <div class="links-stack">
+                  <a class="ext-link ext-link-repo" data-link-role="repo" href="https://github.com/FireRedTeam/FireRedTTS3" target="_blank" rel="noopener noreferrer">GitHub 开源仓库</a>
+                  <a class="ext-link ext-link-doc" data-link-role="doc" href="https://huggingface.co/FireRedTeam/FireRedTTS3" target="_blank" rel="noopener noreferrer">HF 模型卡 &amp; 说明</a>
+                  <a class="ext-link ext-link-extra" data-link-role="extra" href="https://github.com/FireRedTeam/FireRedTTS2" target="_blank" rel="noopener noreferrer">FireRedTTS2 仓库</a>
+                </div>
+              </td>
+            </tr>
+
+            <!-- 15. OmniVoice -->
+            <tr data-index="15" data-category="foundation" data-zh="1" data-zeroshot="1" data-finetune="0" data-cpuconc="0" data-gpuconc="1" data-streaming="0" data-commercial="0" data-isnew="1" data-name="OmniVoice" data-license-rank="2">
+              <td>
+                <div class="model-name">OmniVoice<span class="badge-new">NEW</span></div>
+                <div class="model-org">Next-gen Kaldi (k2-fsa)</div>
+                <span class="cat-tag cat-foundation">语音大模型 / 零样本</span>
+              </td>
+              <td>
+                <div class="sub-detail">单阶段非自回归扩散语言模型（双向 Transformer 直接映射到多码本声学 Token）</div>
+                <div class="muted-hint">参数量级：~0.6B</div>
+              </td>
+              <td>
+                <div class="badge-row"><span class="badge badge-green">中文优秀 · 600+ 语种</span></div>
+                <div class="sub-detail">覆盖 600+ 语言与方言，含普通话及中文方言</div>
+              </td>
+              <td>
+                <div class="badge-row">
+                  <span class="badge badge-blue">零样本声音克隆</span>
+                  <span class="badge badge-slate">文本音色设计</span>
+                </div>
+                <div class="sub-detail">支持参考音频零样本克隆及 Voice Design 文本控声</div>
+              </td>
+              <td>
+                <div class="badge-row">
+                  <span class="badge badge-blue">GPU 批量高并发</span>
+                  <span class="badge badge-slate">~40× 实时 NAR</span>
+                </div>
+                <div class="sub-detail">单卡 GPU 推理可达 ~40× 实时，官方原生提供分布式批处理工具 omnivoice-infer-batch（偏批量高吞吐，原生块流式较复杂）</div>
+              </td>
+              <td>
+                <div class="badge-row"><span class="badge badge-amber">权重许可需核查</span></div>
+                <div class="muted-hint">代码 Apache 2.0；预训练权重需核查对应 Checkpoint 条款</div>
+              </td>
+              <td>
+                <div class="sub-detail">摒弃两阶段级联瓶颈，超广 600+ 语种与方言覆盖，适合超多语种零样本克隆。</div>
+              </td>
+              <td>
+                <div class="links-stack">
+                  <a class="ext-link ext-link-repo" data-link-role="repo" href="https://github.com/k2-fsa/OmniVoice" target="_blank" rel="noopener noreferrer">GitHub 开源仓库</a>
+                  <a class="ext-link ext-link-doc" data-link-role="doc" href="https://huggingface.co/k2-fsa/OmniVoice" target="_blank" rel="noopener noreferrer">HF 模型卡 &amp; 说明</a>
+                </div>
+              </td>
+            </tr>
+
+            <!-- 16. ZipVoice -->
+            <tr data-index="16" data-category="foundation" data-zh="1" data-zeroshot="1" data-finetune="1" data-cpuconc="0" data-gpuconc="1" data-streaming="0" data-commercial="1" data-isnew="1" data-name="ZipVoice" data-license-rank="1">
+              <td>
+                <div class="model-name">ZipVoice（含 Distill / Dialog）<span class="badge-new">NEW</span></div>
+                <div class="model-org">Next-gen Kaldi (k2-fsa)</div>
+                <span class="cat-tag cat-foundation">语音大模型 / 轻量克隆</span>
+              </td>
+              <td>
+                <div class="sub-detail">基于 Zipformer 的紧凑非自回归 Flow Matching</div>
+                <div class="muted-hint">提供蒸馏极速版 ZipVoice-Distill 与双人对话版 ZipVoice-Dialog</div>
+              </td>
+              <td>
+                <div class="badge-row"><span class="badge badge-green">中文良好</span></div>
+                <div class="sub-detail">中英双语（Emilia 等大规模语料训练）</div>
+              </td>
+              <td>
+                <div class="badge-row">
+                  <span class="badge badge-blue">跨语种零样本克隆</span>
+                  <span class="badge badge-slate">支持微调 / 双人对话</span>
+                </div>
+                <div class="sub-detail">单人跨语种克隆、支持微调训练与双人对话合成</div>
+              </td>
+              <td>
+                <div class="badge-row">
+                  <span class="badge badge-blue">GPU 高并发</span>
+                  <span class="badge badge-slate">非自回归极速推理</span>
+                </div>
+                <div class="sub-detail">蒸馏版显存与计算开销显著低于重型 DiT 模型</div>
+              </td>
+              <td>
+                <div class="badge-row"><span class="badge badge-green">Apache 2.0</span></div>
+                <div class="muted-hint">商用友好</div>
+              </td>
+              <td>
+                <div class="sub-detail">把轻量高效的 Zipformer 引入 Flow Matching 零样本 TTS，兼顾克隆速度与部署成本。</div>
+              </td>
+              <td>
+                <div class="links-stack">
+                  <a class="ext-link ext-link-repo" data-link-role="repo" href="https://github.com/k2-fsa/ZipVoice" target="_blank" rel="noopener noreferrer">GitHub 开源仓库</a>
+                  <a class="ext-link ext-link-doc" data-link-role="doc" href="https://huggingface.co/k2-fsa/ZipVoice" target="_blank" rel="noopener noreferrer">HF 模型卡 &amp; 说明</a>
+                </div>
+              </td>
+            </tr>
+
+            <!-- 17. MaskGCT -->
+            <tr data-index="17" data-category="foundation" data-zh="1" data-zeroshot="1" data-finetune="1" data-cpuconc="0" data-gpuconc="0" data-streaming="0" data-commercial="1" data-isnew="1" data-name="MaskGCT" data-license-rank="1">
+              <td>
+                <div class="model-name">MaskGCT<span class="badge-new">NEW</span></div>
+                <div class="model-org">Amphion / OpenMMLab</div>
+                <span class="cat-tag cat-foundation">语音大模型 / 零样本</span>
+              </td>
+              <td>
+                <div class="sub-detail">全非自回归掩码生成编解码 Transformer（语义 Token → 声学 Token，免显式对齐与时长预测）</div>
+              </td>
+              <td>
+                <div class="badge-row"><span class="badge badge-green">中文良好</span></div>
+                <div class="sub-detail">中、英等多语言跨语种合成（基于 Emilia 数据体系）</div>
+              </td>
+              <td>
+                <div class="badge-row">
+                  <span class="badge badge-blue">高保真零样本克隆</span>
+                  <span class="badge badge-slate">支持训练微调</span>
+                </div>
+                <div class="sub-detail">依托 Amphion 工具链支持自定义训练与微调</div>
+              </td>
+              <td>
+                <div class="badge-row"><span class="badge badge-slate">NAR 并行解码 / GPU</span></div>
+                <div class="sub-detail">非自回归并行生成，无需强制对齐预处理</div>
+              </td>
+              <td>
+                <div class="badge-row"><span class="badge badge-green">MIT</span></div>
+                <div class="muted-hint">商用友好</div>
+              </td>
+              <td>
+                <div class="sub-detail">彻底消除传统音素时长预测与强制对齐依赖，生成质量与跨语种相似度出色。</div>
+              </td>
+              <td>
+                <div class="links-stack">
+                  <a class="ext-link ext-link-repo" data-link-role="repo" href="https://github.com/open-mmlab/Amphion/tree/main/models/tts/maskgct" target="_blank" rel="noopener noreferrer">MaskGCT 代码目录</a>
+                  <a class="ext-link ext-link-doc" data-link-role="doc" href="https://huggingface.co/amphion/MaskGCT" target="_blank" rel="noopener noreferrer">HF 模型卡 &amp; 说明</a>
+                  <a class="ext-link ext-link-extra" data-link-role="extra" href="https://github.com/open-mmlab/Amphion" target="_blank" rel="noopener noreferrer">Amphion 完整工具箱</a>
+                </div>
+              </td>
+            </tr>
+
+            <!-- 18. Llasa -->
+            <tr data-index="18" data-category="foundation" data-zh="1" data-zeroshot="1" data-finetune="1" data-cpuconc="0" data-gpuconc="0" data-streaming="1" data-commercial="0" data-isnew="1" data-name="Llasa" data-license-rank="3">
+              <td>
+                <div class="model-name">Llasa（1B / 3B / 8B &amp; Llasa+）<span class="badge-new">NEW</span></div>
+                <div class="model-org">港科大 HKUSTAudio</div>
+                <span class="cat-tag cat-foundation">语音大模型 / 零样本</span>
+              </td>
+              <td>
+                <div class="sub-detail">Llama 架构 + X-Codec2 单层离散向量量化 Token</div>
+                <div class="muted-hint">1B / 3B / 8B；Llasa+ 引入 MTP 多词预测</div>
+              </td>
+              <td>
+                <div class="badge-row"><span class="badge badge-green">中文优秀</span></div>
+                <div class="sub-detail">中英双语原生海量语音语料训练</div>
+              </td>
+              <td>
+                <div class="badge-row">
+                  <span class="badge badge-blue">零样本克隆</span>
+                  <span class="badge badge-slate">开源训练/微调脚本</span>
+                </div>
+                <div class="sub-detail">社区支持 GGUF / GRPO 训练与推理适配</div>
+              </td>
+              <td>
+                <div class="badge-row">
+                  <span class="badge badge-green">Llasa+ 流式 MTP</span>
+                  <span class="badge badge-slate">1B–8B GPU 推理</span>
+                </div>
+                <div class="sub-detail">多 Token 预测大幅降低首包延迟与解码耗时</div>
+              </td>
+              <td>
+                <div class="badge-row"><span class="badge badge-red">CC-BY-NC-4.0（仅非商用）</span></div>
+                <div class="muted-hint">严禁直接用于商业场景</div>
+              </td>
+              <td>
+                <div class="sub-detail">将语音合成统一为标准单层 LLM Next-Token 预测并验证缩放定律；注意不可直接商用。</div>
+              </td>
+              <td>
+                <div class="links-stack">
+                  <a class="ext-link ext-link-repo" data-link-role="repo" href="https://github.com/zhenye234/LLaSA_training" target="_blank" rel="noopener noreferrer">训练代码仓库</a>
+                  <a class="ext-link ext-link-doc" data-link-role="doc" href="https://huggingface.co/HKUSTAudio/Llasa-3B" target="_blank" rel="noopener noreferrer">HF 模型卡 (3B)</a>
+                </div>
+              </td>
+            </tr>
+
+            <!-- 19. Kyutai TTS 1.6B -->
+            <tr data-index="19" data-category="foundation" data-zh="0" data-zeroshot="1" data-finetune="0" data-cpuconc="0" data-gpuconc="0" data-streaming="1" data-commercial="1" data-isnew="1" data-name="Kyutai TTS 1.6B" data-license-rank="1">
+              <td>
+                <div class="model-name">Kyutai TTS 1.6B（Delayed Streams）<span class="badge-new">NEW</span></div>
+                <div class="model-org">Kyutai Labs</div>
+                <span class="cat-tag cat-foundation">语音大模型 / 零样本</span>
+              </td>
+              <td>
+                <div class="sub-detail">延迟流建模（Delayed-Streams Modeling，Unmute 实时对话系统底座）</div>
+                <div class="muted-hint">参数量级：1.6B</div>
+              </td>
+              <td>
+                <div class="badge-row"><span class="badge badge-slate">英 / 法（无原生中文）</span></div>
+                <div class="sub-detail">专注英文与法文低延迟实时对话</div>
+              </td>
+              <td>
+                <div class="badge-row"><span class="badge badge-blue">零样本音色克隆</span></div>
+                <div class="sub-detail">支持参考音色克隆</div>
+              </td>
+              <td>
+                <div class="badge-row">
+                  <span class="badge badge-green">极低延迟实时流式</span>
+                  <span class="badge badge-slate">GPU 驻留 / Docker</span>
+                </div>
+                <div class="sub-detail">支持文本流输入边生成边播报，社区 Docker 生态完善</div>
+              </td>
+              <td>
+                <div class="badge-row"><span class="badge badge-green">CC BY 4.0</span></div>
+                <div class="muted-hint">允许商用（需保留署名）</div>
+              </td>
+              <td>
+                <div class="sub-detail">专为全双工实时对话 LLM 设计，英法流式延迟极低。</div>
+              </td>
+              <td>
+                <div class="links-stack">
+                  <a class="ext-link ext-link-repo" data-link-role="repo" href="https://github.com/kyutai-labs/delayed-streams-modeling" target="_blank" rel="noopener noreferrer">GitHub 开源仓库</a>
+                  <a class="ext-link ext-link-doc" data-link-role="doc" href="https://huggingface.co/kyutai/tts-1.6b-en_fr" target="_blank" rel="noopener noreferrer">HF 模型卡 &amp; 说明</a>
+                </div>
+              </td>
+            </tr>
+
+            <!-- 20. VibeVoice-Realtime-0.5B -->
+            <tr data-index="20" data-category="foundation" data-zh="0" data-zeroshot="1" data-finetune="0" data-cpuconc="0" data-gpuconc="1" data-streaming="1" data-commercial="1" data-isnew="1" data-name="VibeVoice-Realtime-0.5B" data-license-rank="1">
+              <td>
+                <div class="model-name">VibeVoice-Realtime-0.5B<span class="badge-new">NEW</span></div>
+                <div class="model-org">Microsoft 微软</div>
+                <span class="cat-tag cat-foundation">语音大模型 / 实时流式</span>
+              </td>
+              <td>
+                <div class="sub-detail">精简纯声学 7.5Hz Tokenizer + 流式文本输入扩散解码（移除语义 Tokenizer）</div>
+                <div class="muted-hint">参数量级：0.5B</div>
+              </td>
+              <td>
+                <div class="badge-row"><span class="badge badge-slate">英文为主</span></div>
+                <div class="sub-detail">开箱以英文为主，含部分实验性多语种预设</div>
+              </td>
+              <td>
+                <div class="badge-row"><span class="badge badge-blue">音频提示克隆</span></div>
+                <div class="sub-detail">面向实时流式语音代理优化</div>
+              </td>
+              <td>
+                <div class="badge-row">
+                  <span class="badge badge-green">~300ms 首包流式</span>
+                  <span class="badge badge-blue">GPU 高并发 (Triton/TRT-LLM)</span>
+                </div>
+                <div class="sub-detail">适配 Triton 与 TensorRT-LLM（如 L20 GPU 高并发部署），社区亦有 .NET/ONNX 封装</div>
+              </td>
+              <td>
+                <div class="badge-row"><span class="badge badge-green">MIT</span></div>
+                <div class="muted-hint">代码与权重均 MIT，商用友好</div>
+              </td>
+              <td>
+                <div class="sub-detail">微软 VibeVoice 家族专攻低延迟实时交互与 GPU 高并发服务的 0.5B 精简版。</div>
+              </td>
+              <td>
+                <div class="links-stack">
+                  <a class="ext-link ext-link-repo" data-link-role="repo" href="https://github.com/microsoft/VibeVoice" target="_blank" rel="noopener noreferrer">GitHub 开源仓库</a>
+                  <a class="ext-link ext-link-doc" data-link-role="doc" href="https://huggingface.co/microsoft/VibeVoice-Realtime-0.5B" target="_blank" rel="noopener noreferrer">HF 模型卡 (0.5B)</a>
+                </div>
+              </td>
+            </tr>
+
+            <!-- 21. Kokoro -->
+            <tr data-index="21" data-category="lightweight" data-zh="1" data-zeroshot="0" data-finetune="1" data-cpuconc="1" data-gpuconc="1" data-streaming="1" data-commercial="1" data-name="Kokoro" data-license-rank="1">
+              <td>
+                <div class="model-name">Kokoro（Kokoro-82M）</div>
+                <div class="model-org">hexgrad</div>
+                <span class="cat-tag cat-lightweight">高并发 / CPU 轻量</span>
+              </td>
+              <td>
+                <div class="sub-detail">轻量化 Transformer 声学模型（借鉴 StyleTTS2 思路）</div>
+                <div class="muted-hint">参数量级：82M</div>
+              </td>
+              <td>
+                <div class="badge-row"><span class="badge badge-green">含中文 · 英文顶级</span></div>
+                <div class="sub-detail">约 8 种语言（英、中、日、法、西等，英文自然度极高）</div>
+              </td>
+              <td>
+                <div class="badge-row">
+                  <span class="badge badge-slate">无零样本克隆</span>
+                  <span class="badge badge-slate">支持再训练</span>
+                </div>
+                <div class="sub-detail">内置 54+ 音色，支持音色插值混合及自备数据集再训练</div>
+              </td>
+              <td>
+                <div class="badge-row">
+                  <span class="badge badge-green">CPU 高并发</span>
+                  <span class="badge badge-green">GPU 高并发</span>
+                  <span class="badge badge-slate">支持流式</span>
+                </div>
+                <div class="sub-detail">ONNX / Kokoro-FastAPI / Go 运行时生态成熟，低端 GPU 与 CPU 表现优异</div>
+              </td>
+              <td>
+                <div class="badge-row"><span class="badge badge-green">Apache 2.0</span></div>
+                <div class="muted-hint">商用友好</div>
+              </td>
+              <td>
+                <div class="sub-detail">以 82M 超小体积换取接近大模型的自然度，高吞吐在线播报性价比之王。</div>
+              </td>
+              <td>
+                <div class="links-stack">
+                  <a class="ext-link ext-link-repo" data-link-role="repo" href="https://github.com/hexgrad/kokoro" target="_blank" rel="noopener noreferrer">GitHub 开源仓库</a>
+                  <a class="ext-link ext-link-doc" data-link-role="doc" href="https://huggingface.co/hexgrad/Kokoro-82M" target="_blank" rel="noopener noreferrer">HF 模型卡 &amp; 说明</a>
+                </div>
+              </td>
+            </tr>
+
+            <!-- 22. Piper -->
+            <tr data-index="22" data-category="lightweight" data-zh="1" data-zeroshot="0" data-finetune="1" data-cpuconc="1" data-gpuconc="1" data-streaming="1" data-commercial="0" data-name="Piper" data-license-rank="3">
+              <td>
+                <div class="model-name">Piper（OHF-Voice / Rhasspy）</div>
+                <div class="model-org">Rhasspy / Open Home Foundation</div>
+                <span class="cat-tag cat-lightweight">高并发 / CPU 轻量</span>
+              </td>
+              <td>
+                <div class="sub-detail">基于 VITS 的极致轻量 ONNX 端到端模型（C++ / Python）</div>
+                <div class="muted-hint">参数量级：~15M–60M</div>
+              </td>
+              <td>
+                <div class="badge-row"><span class="badge badge-green">含中文音色模型</span></div>
+                <div class="sub-detail">30+ 语言（含普通话及大量多语种预训练音色包）</div>
+              </td>
+              <td>
+                <div class="badge-row">
+                  <span class="badge badge-slate">无零样本克隆</span>
+                  <span class="badge badge-green">支持重训练定制</span>
+                </div>
+                <div class="sub-detail">不支持零样本复刻，但可针对固定专属音色重新训练导出 ONNX</div>
+              </td>
+              <td>
+                <div class="badge-row">
+                  <span class="badge badge-green">CPU 高并发</span>
+                  <span class="badge badge-green">GPU 高并发</span>
+                  <span class="badge badge-slate">树莓派超实时</span>
+                </div>
+                <div class="sub-detail">支持流式输出，内存占用极低，适合大规模 CPU 容器横向扩展</div>
+              </td>
+              <td>
+                <div class="badge-row"><span class="badge badge-red">新分支 GPL-3.0</span></div>
+                <div class="sub-detail">原版 rhasspy/piper 为 MIT；新维护分支 piper1-gpl 为 GPL-3.0</div>
+                <div class="muted-hint">另需注意单音色模型数据协议</div>
+              </td>
+              <td>
+                <div class="sub-detail">边缘设备、离线播报、CPU 集群高并发固定音色播报利器；闭源商用建议评估原 MIT 分支或隔离进程调用。</div>
+              </td>
+              <td>
+                <div class="links-stack">
+                  <a class="ext-link ext-link-repo" data-link-role="repo" href="https://github.com/OHF-Voice/piper1-gpl" target="_blank" rel="noopener noreferrer">OHF 新维护仓库</a>
+                  <a class="ext-link ext-link-doc" data-link-role="doc" href="https://github.com/OHF-Voice/piper1-gpl#readme" target="_blank" rel="noopener noreferrer">README 说明文档</a>
+                  <a class="ext-link ext-link-extra" data-link-role="extra" href="https://github.com/rhasspy/piper" target="_blank" rel="noopener noreferrer">原版仓库 (MIT)</a>
+                </div>
+              </td>
+            </tr>
+
+            <!-- 23. MeloTTS -->
+            <tr data-index="23" data-category="lightweight" data-zh="1" data-zeroshot="0" data-finetune="1" data-cpuconc="1" data-gpuconc="1" data-streaming="1" data-commercial="1" data-name="MeloTTS" data-license-rank="1">
+              <td>
+                <div class="model-name">MeloTTS</div>
+                <div class="model-org">MyShell AI</div>
+                <span class="cat-tag cat-lightweight">高并发 / CPU 轻量</span>
+              </td>
+              <td>
+                <div class="sub-detail">基于 VITS + BERT 的轻量多语种端到端模型</div>
+                <div class="muted-hint">体量级：CPU 实时级轻量架构</div>
+              </td>
+              <td>
+                <div class="badge-row"><span class="badge badge-green">中文良好（支持中英混读）</span></div>
+                <div class="sub-detail">中、英（多口音）、日、韩、法、西</div>
+              </td>
+              <td>
+                <div class="badge-row">
+                  <span class="badge badge-slate">无原生零样本</span>
+                  <span class="badge badge-green">支持重训练/微调</span>
+                </div>
+                <div class="sub-detail">可搭配 OpenVoice 换声，或直接通过重训练定制专属音色</div>
+              </td>
+              <td>
+                <div class="badge-row">
+                  <span class="badge badge-green">CPU 高并发</span>
+                  <span class="badge badge-green">GPU 高并发</span>
+                  <span class="badge badge-slate">纯 CPU 实时</span>
+                </div>
+                <div class="sub-detail">社区提供 C++ / ONNX / WebSocket 流式封装，部署开销低</div>
+              </td>
+              <td>
+                <div class="badge-row"><span class="badge badge-green">MIT</span></div>
+                <div class="muted-hint">完全商用友好</div>
+              </td>
+              <td>
+                <div class="sub-detail">中英混读自然、部署轻量；通过重新训练可在无高端 GPU 环境下稳定输出高并发定制音色。</div>
+              </td>
+              <td>
+                <div class="links-stack">
+                  <a class="ext-link ext-link-repo" data-link-role="repo" href="https://github.com/myshell-ai/MeloTTS" target="_blank" rel="noopener noreferrer">GitHub 开源仓库</a>
+                  <a class="ext-link ext-link-doc" data-link-role="doc" href="https://github.com/myshell-ai/MeloTTS#readme" target="_blank" rel="noopener noreferrer">README 说明文档</a>
+                </div>
+              </td>
+            </tr>
+
+            <!-- 24. KittenTTS -->
+            <tr data-index="24" data-category="lightweight" data-zh="0" data-zeroshot="0" data-finetune="0" data-cpuconc="1" data-gpuconc="1" data-streaming="1" data-commercial="1" data-name="KittenTTS" data-license-rank="1">
+              <td>
+                <div class="model-name">KittenTTS</div>
+                <div class="model-org">KittenML</div>
+                <span class="cat-tag cat-lightweight">高并发 / CPU 轻量</span>
+              </td>
+              <td>
+                <div class="sub-detail">超微型前沿语音模型（支持 llama.cpp / Rust 后端）</div>
+                <div class="muted-hint">体量级：&lt;80MB 超小模型档位起步</div>
+              </td>
+              <td>
+                <div class="badge-row"><span class="badge badge-slate">英文为主</span></div>
+                <div class="sub-detail">目前以英文为主，多语言持续扩展中</div>
+              </td>
+              <td>
+                <div class="badge-row"><span class="badge badge-slate">内置多音色（非克隆）</span></div>
+                <div class="sub-detail">偏极轻量固定音色快速合成，不主打零样本声音克隆</div>
+              </td>
+              <td>
+                <div class="badge-row">
+                  <span class="badge badge-green">CPU 高并发</span>
+                  <span class="badge badge-green">GPU 高并发</span>
+                  <span class="badge badge-slate">支持流式 API</span>
+                </div>
+                <div class="sub-detail">内存占用极低，自带 OpenAI 兼容 API 封装，几乎零延迟启动</div>
+              </td>
+              <td>
+                <div class="badge-row"><span class="badge badge-green">Apache 2.0</span></div>
+                <div class="muted-hint">商用友好</div>
+              </td>
+              <td>
+                <div class="sub-detail">专为极端硬件限制与超高并发轻量英文微服务设计，响应近乎瞬时。</div>
+              </td>
+              <td>
+                <div class="links-stack">
+                  <a class="ext-link ext-link-repo" data-link-role="repo" href="https://github.com/KittenML/KittenTTS" target="_blank" rel="noopener noreferrer">GitHub 开源仓库</a>
+                  <a class="ext-link ext-link-doc" data-link-role="doc" href="https://github.com/KittenML/KittenTTS#readme" target="_blank" rel="noopener noreferrer">README 说明文档</a>
+                </div>
+              </td>
+            </tr>
+
+            <!-- 25. VITS -->
+            <tr data-index="25" data-category="lightweight" data-zh="1" data-zeroshot="0" data-finetune="1" data-cpuconc="1" data-gpuconc="1" data-streaming="1" data-commercial="1" data-name="VITS" data-license-rank="1">
+              <td>
+                <div class="model-name">VITS（及中文社区变体）</div>
+                <div class="model-org">JayWalnut310</div>
+                <span class="cat-tag cat-lightweight">高并发 / CPU 轻量</span>
+              </td>
+              <td>
+                <div class="sub-detail">条件 VAE + 标准化流 + 对抗训练端到端单阶段模型</div>
+                <div class="muted-hint">参数量级：~30M–80M</div>
+              </td>
+              <td>
+                <div class="badge-row"><span class="badge badge-green">中文生态极繁荣</span></div>
+                <div class="sub-detail">多语言通用，中文社区衍生出 Bert-VITS2 等成熟分支</div>
+              </td>
+              <td>
+                <div class="badge-row">
+                  <span class="badge badge-slate">非零样本</span>
+                  <span class="badge badge-green">全流程重训练极成熟</span>
+                </div>
+                <div class="sub-detail">不支持零样本复刻，但重训练定制固定音色流程极其稳健</div>
+              </td>
+              <td>
+                <div class="badge-row">
+                  <span class="badge badge-green">CPU 高并发</span>
+                  <span class="badge badge-green">GPU 高并发</span>
+                  <span class="badge badge-slate">ONNX / TRT 流式</span>
+                </div>
+                <div class="sub-detail">单次前向无自回归瓶颈，导出 ONNX / TensorRT 后并发极高</div>
+              </td>
+              <td>
+                <div class="badge-row"><span class="badge badge-green">MIT</span></div>
+                <div class="muted-hint">完全商用友好</div>
+              </td>
+              <td>
+                <div class="sub-detail">轻量端到端 TTS 基石，是“需要单实例高并发 + 可接受离线重训练定制音色”的经典工程解。</div>
+              </td>
+              <td>
+                <div class="links-stack">
+                  <a class="ext-link ext-link-repo" data-link-role="repo" href="https://github.com/jaywalnut310/vits" target="_blank" rel="noopener noreferrer">GitHub 开源仓库</a>
+                  <a class="ext-link ext-link-doc" data-link-role="doc" href="https://github.com/jaywalnut310/vits#readme" target="_blank" rel="noopener noreferrer">README 说明文档</a>
+                </div>
+              </td>
+            </tr>
+
+            <!-- 26. Matcha-TTS -->
+            <tr data-index="26" data-category="lightweight" data-zh="1" data-zeroshot="0" data-finetune="1" data-cpuconc="1" data-gpuconc="1" data-streaming="1" data-commercial="1" data-name="Matcha-TTS" data-license-rank="1">
+              <td>
+                <div class="model-name">Matcha-TTS</div>
+                <div class="model-org">KTH (Shivam Mehta)</div>
+                <span class="cat-tag cat-lightweight">高并发 / CPU 轻量</span>
+              </td>
+              <td>
+                <div class="sub-detail">最优传输条件流匹配（OT-CFM）非自回归声学模型</div>
+                <div class="muted-hint">参数量级：~18M–40M</div>
+              </td>
+              <td>
+                <div class="badge-row"><span class="badge badge-green">可配前端适配中文</span></div>
+                <div class="sub-detail">英文原生，搭配中文前端可稳定适配中文（如 sherpa-onnx 集成版）</div>
+              </td>
+              <td>
+                <div class="badge-row">
+                  <span class="badge badge-slate">非零样本</span>
+                  <span class="badge badge-green">训练收敛快 / 易重训练</span>
+                </div>
+                <div class="sub-detail">OT-CFM 训练收敛效率高，适合从头或微调重训练定制音色</div>
+              </td>
+              <td>
+                <div class="badge-row">
+                  <span class="badge badge-green">CPU 高并发</span>
+                  <span class="badge badge-green">GPU 高并发</span>
+                  <span class="badge badge-slate">低延迟流式</span>
+                </div>
+                <div class="sub-detail">非自回归 ODE 极速求解，内存与显存占用均很小</div>
+              </td>
+              <td>
+                <div class="badge-row"><span class="badge badge-green">MIT</span></div>
+                <div class="muted-hint">商用友好</div>
+              </td>
+              <td>
+                <div class="sub-detail">推理速度、内存效率与音质均衡，非常适合作为自训练高并发定制声学底座。</div>
+              </td>
+              <td>
+                <div class="links-stack">
+                  <a class="ext-link ext-link-repo" data-link-role="repo" href="https://github.com/shivammehta25/Matcha-TTS" target="_blank" rel="noopener noreferrer">GitHub 开源仓库</a>
+                  <a class="ext-link ext-link-doc" data-link-role="doc" href="https://github.com/shivammehta25/Matcha-TTS#readme" target="_blank" rel="noopener noreferrer">README 说明文档</a>
+                </div>
+              </td>
+            </tr>
+
+            <!-- 27. Sherpa-ONNX -->
+            <tr data-index="27" data-category="lightweight" data-zh="1" data-zeroshot="0" data-finetune="1" data-cpuconc="1" data-gpuconc="1" data-streaming="1" data-commercial="1" data-name="Sherpa-ONNX" data-license-rank="1">
+              <td>
+                <div class="model-name">Sherpa-ONNX（高并发推理框架）</div>
+                <div class="model-org">Next-gen Kaldi (k2-fsa)</div>
+                <span class="cat-tag cat-lightweight">高并发推理框架</span>
+              </td>
+              <td>
+                <div class="sub-detail">跨平台 ONNX 推理引擎（统一运行 VITS / Piper / Kokoro / Matcha / MeloTTS）</div>
+              </td>
+              <td>
+                <div class="badge-row"><span class="badge badge-green">中文预训练模型丰富</span></div>
+                <div class="sub-detail">支持中、英及数十种多语言即用模型包</div>
+              </td>
+              <td>
+                <div class="badge-row"><span class="badge badge-green">支持导入自训练 ONNX</span></div>
+                <div class="sub-detail">推理部署框架，可无缝加载自己重训练导出的 ONNX 音色模型</div>
+              </td>
+              <td>
+                <div class="badge-row">
+                  <span class="badge badge-green">CPU 高并发</span>
+                  <span class="badge badge-green">GPU 高并发</span>
+                  <span class="badge badge-slate">流式 / 跨端 SDK</span>
+                </div>
+                <div class="sub-detail">支持 Linux / Windows / ARM / Android / iOS / Web 及多语言服务化部署</div>
+              </td>
+              <td>
+                <div class="badge-row"><span class="badge badge-green">Apache 2.0</span></div>
+                <div class="muted-hint">框架商用友好（注意各模型包各自许可）</div>
+              </td>
+              <td>
+                <div class="sub-detail">私有化部署、无 GPU 服务器与端侧离线高并发播报的工程落地首选底座。</div>
+              </td>
+              <td>
+                <div class="links-stack">
+                  <a class="ext-link ext-link-repo" data-link-role="repo" href="https://github.com/k2-fsa/sherpa-onnx" target="_blank" rel="noopener noreferrer">GitHub 开源仓库</a>
+                  <a class="ext-link ext-link-doc" data-link-role="doc" href="https://k2-fsa.github.io/sherpa-onnx/" target="_blank" rel="noopener noreferrer">Sherpa-ONNX 文档</a>
+                </div>
+              </td>
+            </tr>
+
+            <!-- 28. Supertonic -->
+            <tr data-index="28" data-category="lightweight" data-zh="0" data-zeroshot="0" data-finetune="0" data-cpuconc="1" data-gpuconc="1" data-streaming="1" data-commercial="1" data-isnew="1" data-name="Supertonic" data-license-rank="2">
+              <td>
+                <div class="model-name">Supertonic（Supertonic 2 / 3）<span class="badge-new">NEW</span></div>
+                <div class="model-org">Supertone</div>
+                <span class="cat-tag cat-lightweight">高并发 / CPU 轻量</span>
+              </td>
+              <td>
+                <div class="sub-detail">超轻量 Flow Matching + ConvNeXt 端侧 ONNX 模型（免 G2P 音素模块）</div>
+                <div class="muted-hint">v3 参数量级：~99M</div>
+              </td>
+              <td>
+                <div class="badge-row"><span class="badge badge-slate">31 种语言（v3）</span></div>
+                <div class="sub-detail">v2 支持 5 语种，v3 扩展至 31 语种（中文表现以模型卡清单为准）</div>
+              </td>
+              <td>
+                <div class="badge-row"><span class="badge badge-slate">预置音色极速合成</span></div>
+                <div class="sub-detail">主打免 GPU 端侧高速播报，非零样本克隆路线</div>
+              </td>
+              <td>
+                <div class="badge-row">
+                  <span class="badge badge-green">CPU 高并发</span>
+                  <span class="badge badge-green">GPU 高并发</span>
+                  <span class="badge badge-slate">ONNX 极速</span>
+                </div>
+                <div class="sub-detail">无需重型 GPU，内存占用低，支持流式与端侧实时运行</div>
+              </td>
+              <td>
+                <div class="badge-row"><span class="badge badge-amber">OpenRAIL</span></div>
+                <div class="muted-hint">允许商用，需遵守负责任使用约束条款</div>
+              </td>
+              <td>
+                <div class="sub-detail">完全跳过复杂 G2P 模块，在普通 CPU 与端侧设备上实现极高吞吐与低内存占用。</div>
+              </td>
+              <td>
+                <div class="links-stack">
+                  <a class="ext-link ext-link-repo" data-link-role="repo" href="https://github.com/supertone-inc/supertonic" target="_blank" rel="noopener noreferrer">GitHub 开源仓库</a>
+                  <a class="ext-link ext-link-doc" data-link-role="doc" href="https://huggingface.co/Supertone/supertonic" target="_blank" rel="noopener noreferrer">HF 模型卡 &amp; 说明</a>
+                </div>
+              </td>
+            </tr>
+
+            <!-- 29. Kyutai Pocket TTS -->
+            <tr data-index="29" data-category="lightweight" data-zh="0" data-zeroshot="1" data-finetune="1" data-cpuconc="1" data-gpuconc="1" data-streaming="1" data-commercial="1" data-isnew="1" data-name="Kyutai Pocket TTS" data-license-rank="1">
+              <td>
+                <div class="model-name">Kyutai Pocket TTS<span class="badge-new">NEW</span></div>
+                <div class="model-org">Kyutai Labs</div>
+                <span class="cat-tag cat-lightweight">高并发 / CPU 轻量</span>
+              </td>
+              <td>
+                <div class="sub-detail">极致轻量化端侧零样本语音模型（支持 PocketTTS.cpp / OpenAI 兼容封装）</div>
+              </td>
+              <td>
+                <div class="badge-row"><span class="badge badge-slate">官方英文</span></div>
+                <div class="sub-detail">官方仅支持英文（社区已有 pocket-tts-zh 中文微调分支）</div>
+              </td>
+              <td>
+                <div class="badge-row">
+                  <span class="badge badge-blue">纯 CPU 零样本克隆</span>
+                  <span class="badge badge-slate">支持社区微调</span>
+                </div>
+                <div class="sub-detail">仅需数秒参考音频即可在纯 CPU 上完成声音克隆</div>
+              </td>
+              <td>
+                <div class="badge-row">
+                  <span class="badge badge-green">CPU 高并发</span>
+                  <span class="badge badge-green">GPU 高并发</span>
+                  <span class="badge badge-slate">边缘低延迟流式</span>
+                </div>
+                <div class="sub-detail">极适合本地 Docker 容器与无 GPU 边缘节点部署</div>
+              </td>
+              <td>
+                <div class="badge-row"><span class="badge badge-green">MIT</span></div>
+                <div class="muted-hint">商用友好</div>
+              </td>
+              <td>
+                <div class="sub-detail">少见的“纯 CPU + MIT 协议 + 零样本克隆”轻量模型，边缘侧英文克隆性价比极高。</div>
+              </td>
+              <td>
+                <div class="links-stack">
+                  <a class="ext-link ext-link-repo" data-link-role="repo" href="https://github.com/kyutai-labs/pocket-tts" target="_blank" rel="noopener noreferrer">GitHub 开源仓库</a>
+                  <a class="ext-link ext-link-doc" data-link-role="doc" href="https://huggingface.co/kyutai/pocket-tts" target="_blank" rel="noopener noreferrer">HF 模型卡 &amp; 说明</a>
+                </div>
+              </td>
+            </tr>
+
+            <!-- 30. Soprano -->
+            <tr data-index="30" data-category="lightweight" data-zh="0" data-zeroshot="0" data-finetune="1" data-cpuconc="1" data-gpuconc="1" data-streaming="1" data-commercial="1" data-isnew="1" data-name="Soprano" data-license-rank="1">
+              <td>
+                <div class="model-name">Soprano（Soprano-80M / 1.1）<span class="badge-new">NEW</span></div>
+                <div class="model-org">ekwek1</div>
+                <span class="cat-tag cat-lightweight">高并发 / CPU 轻量</span>
+              </td>
+              <td>
+                <div class="sub-detail">超轻量高速端侧语音架构（借鉴 Vocos / XTTS 思路，&lt;1GB 内存/显存）</div>
+                <div class="muted-hint">参数量级：~80M</div>
+              </td>
+              <td>
+                <div class="badge-row"><span class="badge badge-slate">英文为主</span></div>
+                <div class="sub-detail">面向英文高速高保真语音合成</div>
+              </td>
+              <td>
+                <div class="badge-row"><span class="badge badge-green">Soprano-Factory 微调</span></div>
+                <div class="sub-detail">配套本地微调工具，便于定制专属音色与风格</div>
+              </td>
+              <td>
+                <div class="badge-row">
+                  <span class="badge badge-green">CPU 高并发</span>
+                  <span class="badge badge-green">GPU 高并发</span>
+                  <span class="badge badge-slate">无损流式 (&lt;15ms GPU)</span>
+                </div>
+                <div class="sub-detail">内置 WebUI / CLI / OpenAI 兼容 API，高并发友好</div>
+              </td>
+              <td>
+                <div class="badge-row"><span class="badge badge-green">Apache 2.0</span></div>
+                <div class="muted-hint">商用友好</div>
+              </td>
+              <td>
+                <div class="sub-detail">80M 体量同时做到极低延迟无损流式与开箱即用本地微调工具链，适合英文高并发定制播报。</div>
+              </td>
+              <td>
+                <div class="links-stack">
+                  <a class="ext-link ext-link-repo" data-link-role="repo" href="https://github.com/ekwek1/soprano" target="_blank" rel="noopener noreferrer">GitHub 开源仓库</a>
+                  <a class="ext-link ext-link-doc" data-link-role="doc" href="https://huggingface.co/ekwek/Soprano-80M" target="_blank" rel="noopener noreferrer">HF 模型卡 &amp; 说明</a>
+                </div>
+              </td>
+            </tr>
+
+            <!-- 31. Gradium Phonon -->
+            <tr data-index="31" data-category="lightweight" data-zh="0" data-zeroshot="0" data-finetune="0" data-cpuconc="1" data-gpuconc="0" data-streaming="1" data-commercial="0" data-isnew="1" data-name="Gradium Phonon" data-license-rank="2">
+              <td>
+                <div class="model-name">Gradium Phonon（13M–40M）<span class="badge-new">NEW</span></div>
+                <div class="model-org">Gradium AI</div>
+                <span class="cat-tag cat-lightweight">高并发 / CPU 轻量</span>
+              </td>
+              <td>
+                <div class="sub-detail">超微型端侧/浏览器语音合成系列（支持 WebAssembly）</div>
+                <div class="muted-hint">13.3M / 31M 英文版，40M 多语种版</div>
+              </td>
+              <td>
+                <div class="badge-row"><span class="badge badge-slate">英文为主</span></div>
+                <div class="sub-detail">40M 扩展多语种，中文能力有限</div>
+              </td>
+              <td>
+                <div class="badge-row"><span class="badge badge-slate">轻量预置音色</span></div>
+                <div class="sub-detail">克隆能力有限，专注极速轻量化合成</div>
+              </td>
+              <td>
+                <div class="badge-row">
+                  <span class="badge badge-green">CPU / WASM 高并发</span>
+                  <span class="badge badge-green">&lt;100ms 启动流式</span>
+                </div>
+                <div class="sub-detail">支持浏览器 WebAssembly 运行，单机超高并发</div>
+              </td>
+              <td>
+                <div class="badge-row"><span class="badge badge-amber">分版本协议</span></div>
+                <div class="muted-hint">31M 英文 Apache 2.0；40M 多语种 CC BY-NC（需核对）</div>
+              </td>
+              <td>
+                <div class="sub-detail">2026 年代表性超微型 CPU/浏览器端侧 TTS，几乎零硬件门槛即可跑通实时语音合成。</div>
+              </td>
+              <td>
+                <div class="links-stack">
+                  <a class="ext-link ext-link-repo" data-link-role="repo" href="https://github.com/gradium-ai/xn-ptts" target="_blank" rel="noopener noreferrer">GitHub 开源仓库</a>
+                  <a class="ext-link ext-link-doc" data-link-role="doc" href="https://huggingface.co/gradium/phonon-31m-en" target="_blank" rel="noopener noreferrer">HF 模型卡 (31M)</a>
+                </div>
+              </td>
+            </tr>
+
+            <!-- 32. NeuTTS -->
+            <tr data-index="32" data-category="lightweight" data-zh="1" data-zeroshot="1" data-finetune="0" data-cpuconc="1" data-gpuconc="1" data-streaming="1" data-commercial="1" data-isnew="1" data-name="NeuTTS" data-license-rank="2">
+              <td>
+                <div class="model-name">NeuTTS（NeuTTS-Mini / Air）<span class="badge-new">NEW</span></div>
+                <div class="model-org">Neuphonic</div>
+                <span class="cat-tag cat-lightweight">高并发 / CPU 轻量</span>
+              </td>
+              <td>
+                <div class="sub-detail">端侧极轻量即时克隆模型系列（Python / Swift / Android / C 跨端部署）</div>
+              </td>
+              <td>
+                <div class="badge-row"><span class="badge badge-green">含中文 · 9 种语言</span></div>
+                <div class="sub-detail">NeuTTS-Mini-1 支持中、日、韩等 9 语种，内置数字/日期/货币正则化</div>
+              </td>
+              <td>
+                <div class="badge-row"><span class="badge badge-blue">端侧即时零样本克隆</span></div>
+                <div class="sub-detail">无需重训练即可在端侧即时复刻音色</div>
+              </td>
+              <td>
+                <div class="badge-row">
+                  <span class="badge badge-green">CPU 高并发</span>
+                  <span class="badge badge-green">GPU 高并发</span>
+                  <span class="badge badge-slate">端侧低延迟流式</span>
+                </div>
+                <div class="sub-detail">面向移动端与桌面端优化，原生跨平台 SDK 完备</div>
+              </td>
+              <td>
+                <div class="badge-row"><span class="badge badge-amber">Apache 2.0 / NeuTTS Open</span></div>
+                <div class="muted-hint">按 Mini / Air 具体变体核查 1.0–1.1 许可条款</div>
+              </td>
+              <td>
+                <div class="sub-detail">自带多语言文本正则化且支持移动端/桌面端原生部署，兼顾端侧轻量与含中文的即时克隆。</div>
+              </td>
+              <td>
+                <div class="links-stack">
+                  <a class="ext-link ext-link-repo" data-link-role="repo" href="https://github.com/neuphonic/neutts" target="_blank" rel="noopener noreferrer">GitHub 开源仓库</a>
+                  <a class="ext-link ext-link-doc" data-link-role="doc" href="https://huggingface.co/neuphonic/neutts-mini-1" target="_blank" rel="noopener noreferrer">HF 模型卡 (Mini-1)</a>
+                </div>
+              </td>
+            </tr>
+
+            <!-- 33. MOSS-TTS-Nano -->
+            <tr data-index="33" data-category="lightweight" data-zh="1" data-zeroshot="1" data-finetune="0" data-cpuconc="1" data-gpuconc="1" data-streaming="1" data-commercial="1" data-isnew="1" data-name="MOSS-TTS-Nano" data-license-rank="1">
+              <td>
+                <div class="model-name">MOSS-TTS-Nano<span class="badge-new">NEW</span></div>
+                <div class="model-org">复旦 OpenMOSS</div>
+                <span class="cat-tag cat-lightweight">高并发 / CPU 轻量</span>
+              </td>
+              <td>
+                <div class="sub-detail">纯自回归轻量语言模型 + MOSS-Audio-Tokenizer-Nano（原生 48kHz 立体声）</div>
+                <div class="muted-hint">参数量级：~0.1B (100M)</div>
+              </td>
+              <td>
+                <div class="badge-row"><span class="badge badge-green">中文优秀 · ~20 种语言</span></div>
+                <div class="sub-detail">覆盖中、英、日、韩、法、阿等约 20 语种</div>
+              </td>
+              <td>
+                <div class="badge-row"><span class="badge badge-blue">零样本声音克隆</span></div>
+                <div class="sub-detail">支持长文本分块与参考音频即时克隆</div>
+              </td>
+              <td>
+                <div class="badge-row">
+                  <span class="badge badge-green">CPU 高并发</span>
+                  <span class="badge badge-green">GPU 高并发</span>
+                  <span class="badge badge-slate">~120ms 流式</span>
+                </div>
+                <div class="sub-detail">普通 4 核 x86 CPU 上 ONNX/FP32 RTF 约 0.25–0.35（3–4× 实时），支持 INT8 ONNX 与 GGUF 端侧加速</div>
+              </td>
+              <td>
+                <div class="badge-row"><span class="badge badge-green">Apache 2.0</span></div>
+                <div class="muted-hint">商用友好</div>
+              </td>
+              <td>
+                <div class="sub-detail">极少见的“仅 100M 参数 + 纯 CPU 3–4× 实时 + 48kHz + 中文零样本克隆 + Apache 2.0”全能轻量模型。</div>
+              </td>
+              <td>
+                <div class="links-stack">
+                  <a class="ext-link ext-link-repo" data-link-role="repo" href="https://github.com/OpenMOSS/MOSS-TTS-Nano" target="_blank" rel="noopener noreferrer">GitHub 开源仓库</a>
+                  <a class="ext-link ext-link-doc" data-link-role="doc" href="https://github.com/OpenMOSS/MOSS-TTS-Nano#readme" target="_blank" rel="noopener noreferrer">README 说明文档</a>
+                  <a class="ext-link ext-link-extra" data-link-role="extra" href="https://huggingface.co/spaces/OpenMOSS-Team/MOSS-TTS-Nano" target="_blank" rel="noopener noreferrer">HF 在线体验 Space</a>
+                </div>
+              </td>
+            </tr>
+
+            <!-- 34. GPT-SoVITS -->
+            <tr data-index="34" data-category="toolkit" data-zh="1" data-zeroshot="1" data-finetune="1" data-cpuconc="0" data-gpuconc="0" data-streaming="1" data-commercial="1" data-name="GPT-SoVITS" data-license-rank="1">
+              <td>
+                <div class="model-name">GPT-SoVITS</div>
+                <div class="model-org">RVC-Boss 社区</div>
+                <span class="cat-tag cat-toolkit">少样本微调工具箱</span>
+              </td>
+              <td>
+                <div class="sub-detail">GPT 语义预测 + SoVITS 声学合成</div>
+                <div class="muted-hint">体量级：中等体量，消费级 GPU 可训练与推理</div>
+              </td>
+              <td>
+                <div class="badge-row"><span class="badge badge-green">中文极强</span></div>
+                <div class="sub-detail">中文（含粤语）、英文、日文、韩文</div>
+              </td>
+              <td>
+                <div class="badge-row">
+                  <span class="badge badge-blue">5秒零样本克隆</span>
+                  <span class="badge badge-green">1分钟极速微调</span>
+                </div>
+                <div class="sub-detail">少样本音色定制行业标杆，WebUI 与一键训练流水线成熟</div>
+              </td>
+              <td>
+                <div class="badge-row">
+                  <span class="badge badge-green">内置流式 API</span>
+                  <span class="badge badge-slate">GPU 部署</span>
+                </div>
+                <div class="sub-detail">支持 API streaming_mode 流式输出，并发低于纯 ONNX 轻量模型</div>
+              </td>
+              <td>
+                <div class="badge-row"><span class="badge badge-green">MIT</span></div>
+                <div class="muted-hint">完全商用友好</div>
+              </td>
+              <td>
+                <div class="sub-detail">仅需极少语料即可高精度定制专属音色，社区生态最全；需配套训练数据清洗流程。</div>
+              </td>
+              <td>
+                <div class="links-stack">
+                  <a class="ext-link ext-link-repo" data-link-role="repo" href="https://github.com/RVC-Boss/GPT-SoVITS" target="_blank" rel="noopener noreferrer">GitHub 开源仓库</a>
+                  <a class="ext-link ext-link-doc" data-link-role="doc" href="https://github.com/RVC-Boss/GPT-SoVITS/wiki" target="_blank" rel="noopener noreferrer">官方 Wiki 教程</a>
+                </div>
+              </td>
+            </tr>
+
+            <!-- 35. OpenVoice -->
+            <tr data-index="35" data-category="toolkit" data-zh="1" data-zeroshot="1" data-finetune="0" data-cpuconc="1" data-gpuconc="1" data-streaming="1" data-commercial="1" data-name="OpenVoice" data-license-rank="1">
+              <td>
+                <div class="model-name">OpenVoice（v1 / v2）</div>
+                <div class="model-org">MyShell AI</div>
+                <span class="cat-tag cat-toolkit">解耦音色克隆</span>
+              </td>
+              <td>
+                <div class="sub-detail">基础 TTS + 零样本音色转换器（Tone Color Converter）解耦架构</div>
+              </td>
+              <td>
+                <div class="badge-row"><span class="badge badge-green">中文良好</span></div>
+                <div class="sub-detail">中、英、日、韩、法、西等（v2 原生搭配 MeloTTS）</div>
+              </td>
+              <td>
+                <div class="badge-row"><span class="badge badge-blue">瞬时零样本音色克隆</span></div>
+                <div class="sub-detail">无需重训练，可直接将目标音色迁移至任意基础 TTS 语音上</div>
+              </td>
+              <td>
+                <div class="badge-row">
+                  <span class="badge badge-green">CPU 高并发</span>
+                  <span class="badge badge-green">GPU 高并发</span>
+                  <span class="badge badge-slate">可分块流式</span>
+                </div>
+                <div class="sub-detail">推理轻量快速，单实例资源成本远低于重型语音大模型</div>
+              </td>
+              <td>
+                <div class="badge-row"><span class="badge badge-green">MIT</span></div>
+                <div class="muted-hint">商用友好</div>
+              </td>
+              <td>
+                <div class="sub-detail">解耦韵律风格控制与音色复刻，兼具较高吞吐与灵活换声能力，音色还原极细腻场景略逊于大模型。</div>
+              </td>
+              <td>
+                <div class="links-stack">
+                  <a class="ext-link ext-link-repo" data-link-role="repo" href="https://github.com/myshell-ai/OpenVoice" target="_blank" rel="noopener noreferrer">GitHub 开源仓库</a>
+                  <a class="ext-link ext-link-doc" data-link-role="doc" href="https://github.com/myshell-ai/OpenVoice#readme" target="_blank" rel="noopener noreferrer">README 说明文档</a>
+                </div>
+              </td>
+            </tr>
+
+            <!-- 36. XTTS-v2 -->
+            <tr data-index="36" data-category="toolkit" data-zh="1" data-zeroshot="1" data-finetune="1" data-cpuconc="0" data-gpuconc="0" data-streaming="1" data-commercial="0" data-name="XTTS-v2" data-license-rank="2">
+              <td>
+                <div class="model-name">XTTS-v2（Coqui TTS / Idiap 版）</div>
+                <div class="model-org">Coqui AI / Idiap 社区</div>
+                <span class="cat-tag cat-toolkit">经典多语种工具箱</span>
+              </td>
+              <td>
+                <div class="sub-detail">自回归 GPT + HiFi-GAN 声码器</div>
+                <div class="muted-hint">参数量级：~467M</div>
+              </td>
+              <td>
+                <div class="badge-row"><span class="badge badge-green">支持中文 · 17 语种</span></div>
+                <div class="sub-detail">中、英、西、法、德、日、韩等 17 种语言</div>
+              </td>
+              <td>
+                <div class="badge-row">
+                  <span class="badge badge-blue">6秒跨语种克隆</span>
+                  <span class="badge badge-slate">支持 LoRA / 全量微调</span>
+                </div>
+                <div class="sub-detail">微调脚本生态非常成熟，支持跨语言音色迁移</div>
+              </td>
+              <td>
+                <div class="badge-row">
+                  <span class="badge badge-green">流式 &lt;200ms 首包</span>
+                  <span class="badge badge-slate">GPU 部署</span>
+                </div>
+                <div class="sub-detail">支持低延迟流式，需 GPU 以维持实时并发</div>
+              </td>
+              <td>
+                <div class="badge-row"><span class="badge badge-amber">CPML 需核对</span></div>
+                <div class="muted-hint">Coqui 公共模型许可（有特定商用限制条件）</div>
+              </td>
+              <td>
+                <div class="sub-detail">经典多语种克隆框架，原厂停运后由 Idiap 持续维护，文档完备；中文自然度已被新一代国产模型超越。</div>
+              </td>
+              <td>
+                <div class="links-stack">
+                  <a class="ext-link ext-link-repo" data-link-role="repo" href="https://github.com/idiap/coqui-ai-TTS" target="_blank" rel="noopener noreferrer">GitHub 开源仓库</a>
+                  <a class="ext-link ext-link-doc" data-link-role="doc" href="https://coqui-tts.readthedocs.io/" target="_blank" rel="noopener noreferrer">ReadTheDocs 官方文档</a>
+                </div>
+              </td>
+            </tr>
+
+            <!-- 37. PaddleSpeech -->
+            <tr data-index="37" data-category="toolkit" data-zh="1" data-zeroshot="0" data-finetune="1" data-cpuconc="1" data-gpuconc="1" data-streaming="1" data-commercial="1" data-name="PaddleSpeech" data-license-rank="1">
+              <td>
+                <div class="model-name">PaddleSpeech</div>
+                <div class="model-org">百度飞桨 (PaddlePaddle)</div>
+                <span class="cat-tag cat-toolkit">工业语音工具箱</span>
+              </td>
+              <td>
+                <div class="sub-detail">全栈语音工具箱（FastSpeech2 / VITS / SpeedSpeech / HiFi-GAN）</div>
+              </td>
+              <td>
+                <div class="badge-row"><span class="badge badge-green">中文前端极成熟</span></div>
+                <div class="sub-detail">中文、英文（数字/日期/多音字/标点文本正则化极稳）</div>
+              </td>
+              <td>
+                <div class="badge-row">
+                  <span class="badge badge-slate">非主流零样本</span>
+                  <span class="badge badge-green">支持全套微调训练</span>
+                </div>
+                <div class="sub-detail">支持多说话人训练、自定义语料微调及流式声学模型训练</div>
+              </td>
+              <td>
+                <div class="badge-row">
+                  <span class="badge badge-green">CPU 高并发</span>
+                  <span class="badge badge-green">GPU 高并发</span>
+                  <span class="badge badge-slate">ONNX / C++ 流式</span>
+                </div>
+                <div class="sub-detail">支持 ONNX 与 C++ 服务化部署，非常适合工业高并发生产</div>
+              </td>
+              <td>
+                <div class="badge-row"><span class="badge badge-green">Apache 2.0</span></div>
+                <div class="muted-hint">商用友好</div>
+              </td>
+              <td>
+                <div class="sub-detail">传统工业级中文语音工具箱，中文前端规整与稳定播报扎实；拟人表现力不如新一代大模型。</div>
+              </td>
+              <td>
+                <div class="links-stack">
+                  <a class="ext-link ext-link-repo" data-link-role="repo" href="https://github.com/PaddlePaddle/PaddleSpeech" target="_blank" rel="noopener noreferrer">GitHub 开源仓库</a>
+                  <a class="ext-link ext-link-doc" data-link-role="doc" href="https://paddlespeech.readthedocs.io" target="_blank" rel="noopener noreferrer">ReadTheDocs 官方文档</a>
+                </div>
+              </td>
+            </tr>
+
+            <!-- 38. OuteTTS -->
+            <tr data-index="38" data-category="toolkit" data-zh="1" data-zeroshot="1" data-finetune="1" data-cpuconc="0" data-gpuconc="0" data-streaming="0" data-commercial="0" data-isnew="1" data-name="OuteTTS" data-license-rank="3">
+              <td>
+                <div class="model-name">OuteTTS<span class="badge-new">NEW</span></div>
+                <div class="model-org">OuteAI</div>
+                <span class="cat-tag cat-toolkit">LLM 生态微调工具</span>
+              </td>
+              <td>
+                <div class="sub-detail">纯语言模型 TTS（基于 Qwen 等小参数 LLM 底座，支持 GGUF / EXL2 / llama.cpp）</div>
+                <div class="muted-hint">参数量级：500M / 1B</div>
+              </td>
+              <td>
+                <div class="badge-row"><span class="badge badge-green">支持中文（v0.2+）</span></div>
+                <div class="sub-detail">v0.2/v0.3 起引入多语种含中文，延续至 v1.0</div>
+              </td>
+              <td>
+                <div class="badge-row">
+                  <span class="badge badge-blue">音频提示零样本克隆</span>
+                  <span class="badge badge-slate">标准 LLM 微调</span>
+                </div>
+                <div class="sub-detail">可沿用标准 LLM 微调流程定制音色</div>
+              </td>
+              <td>
+                <div class="badge-row"><span class="badge badge-slate">llama.cpp / GGUF 量化</span></div>
+                <div class="sub-detail">兼容 ComfyUI 生态，消费级硬件部署门槛低</div>
+              </td>
+              <td>
+                <div class="badge-row"><span class="badge badge-red">1B 非商用 / SA 传染</span></div>
+                <div class="muted-hint">500M: CC-BY-SA-4.0；1B: CC-BY-NC-SA-4.0</div>
+              </td>
+              <td>
+                <div class="sub-detail">无缝融入 GGUF / llama.cpp 推理工具生态，适合熟悉纯 LLM 工具链的开发者快速集成。</div>
+              </td>
+              <td>
+                <div class="links-stack">
+                  <a class="ext-link ext-link-repo" data-link-role="repo" href="https://github.com/edwko/OuteTTS" target="_blank" rel="noopener noreferrer">GitHub 开源仓库</a>
+                  <a class="ext-link ext-link-doc" data-link-role="doc" href="https://huggingface.co/OuteAI/OuteTTS-0.2-500M" target="_blank" rel="noopener noreferrer">HF 模型卡 (500M)</a>
+                </div>
+              </td>
+            </tr>
+
+            <!-- 39. Parler-TTS -->
+            <tr data-index="39" data-category="toolkit" data-zh="0" data-zeroshot="0" data-finetune="1" data-cpuconc="0" data-gpuconc="0" data-streaming="1" data-commercial="1" data-isnew="1" data-name="Parler-TTS" data-license-rank="1">
+              <td>
+                <div class="model-name">Parler-TTS<span class="badge-new">NEW</span></div>
+                <div class="model-org">Hugging Face</div>
+                <span class="cat-tag cat-toolkit">全开源训练工具箱</span>
+              </td>
+              <td>
+                <div class="sub-detail">基于文本描述提示词的轻量可控语音模型（全套训练与数据处理代码开源）</div>
+              </td>
+              <td>
+                <div class="badge-row"><span class="badge badge-slate">英文核心版为主</span></div>
+                <div class="sub-detail">另有官方/社区多语种变体，中文非主力</div>
+              </td>
+              <td>
+                <div class="badge-row"><span class="badge badge-green">文本提示词控声 / 全量开源</span></div>
+                <div class="sub-detail">用自然语言控制性别、音高、语速、混响与音质，支持完整复现与微调</div>
+              </td>
+              <td>
+                <div class="badge-row">
+                  <span class="badge badge-green">社区流式 / Transformers</span>
+                  <span class="badge badge-slate">GPU 轻量推理</span>
+                </div>
+                <div class="sub-detail">原生集成 Hugging Face Transformers 推理生态</div>
+              </td>
+              <td>
+                <div class="badge-row"><span class="badge badge-green">Apache 2.0</span></div>
+                <div class="muted-hint">完全开源商用友好</div>
+              </td>
+              <td>
+                <div class="sub-detail">完全公开训练脚本与数据标注流水线的教科书级可控 TTS 项目，适合科研复现与提示词控制实践。</div>
+              </td>
+              <td>
+                <div class="links-stack">
+                  <a class="ext-link ext-link-repo" data-link-role="repo" href="https://github.com/huggingface/parler-tts" target="_blank" rel="noopener noreferrer">GitHub 开源仓库</a>
+                  <a class="ext-link ext-link-doc" data-link-role="doc" href="https://huggingface.co/collections/parler-tts/parler-tts-fully-open-source-high-quality-tts-66164ad285ba03e8ffde214c" target="_blank" rel="noopener noreferrer">HF 官方合集文档</a>
+                </div>
+              </td>
+            </tr>
+
+            <!-- 40. ChatTTS -->
+            <tr data-index="40" data-category="expressive" data-zh="1" data-zeroshot="0" data-finetune="0" data-cpuconc="0" data-gpuconc="0" data-streaming="0" data-commercial="0" data-name="ChatTTS" data-license-rank="3">
+              <td>
+                <div class="model-name">ChatTTS</div>
+                <div class="model-org">2noise</div>
+                <span class="cat-tag cat-expressive">对话与情感表现力</span>
+              </td>
+              <td>
+                <div class="sub-detail">面向对话场景的自回归语言模型 TTS</div>
+                <div class="muted-hint">参数量级：~400M 级</div>
+              </td>
+              <td>
+                <div class="badge-row"><span class="badge badge-green">中文口语极自然</span></div>
+                <div class="sub-detail">中文、英文（基于 10万+ 小时对话数据训练）</div>
+              </td>
+              <td>
+                <div class="badge-row"><span class="badge badge-slate">音色种子采样为主</span></div>
+                <div class="sub-detail">通过音色 Seed 采样控制音色，官方未主打微调或零样本克隆</div>
+              </td>
+              <td>
+                <div class="badge-row"><span class="badge badge-slate">GPU 推理</span></div>
+                <div class="sub-detail">原生流式较弱（需借助社区封装），中低并发</div>
+              </td>
+              <td>
+                <div class="badge-row"><span class="badge badge-red">权重 CC BY-NC 4.0（严禁商用）</span></div>
+                <div class="muted-hint">代码 AGPLv3；模型权重仅限非商业用途</div>
+              </td>
+              <td>
+                <div class="sub-detail">中文口语、笑声、停顿、语气词拟人度极高；企业落地务必注意权重不可直接商用限制。</div>
+              </td>
+              <td>
+                <div class="links-stack">
+                  <a class="ext-link ext-link-repo" data-link-role="repo" href="https://github.com/2noise/ChatTTS" target="_blank" rel="noopener noreferrer">GitHub 开源仓库</a>
+                  <a class="ext-link ext-link-doc" data-link-role="doc" href="https://github.com/2noise/ChatTTS#readme" target="_blank" rel="noopener noreferrer">README 说明文档</a>
+                </div>
+              </td>
+            </tr>
+
+            <!-- 41. EmotiVoice -->
+            <tr data-index="41" data-category="expressive" data-zh="1" data-zeroshot="0" data-finetune="1" data-cpuconc="0" data-gpuconc="1" data-streaming="0" data-commercial="1" data-name="EmotiVoice" data-license-rank="1">
+              <td>
+                <div class="model-name">EmotiVoice</div>
+                <div class="model-org">网易有道</div>
+                <span class="cat-tag cat-expressive">对话与情感表现力</span>
+              </td>
+              <td>
+                <div class="sub-detail">Prompt 驱动情感声学模型 + HiFi-GAN</div>
+                <div class="muted-hint">体量级：轻量 ~ 中等</div>
+              </td>
+              <td>
+                <div class="badge-row"><span class="badge badge-green">中文优秀</span></div>
+                <div class="sub-detail">中文、英文双语</div>
+              </td>
+              <td>
+                <div class="badge-row">
+                  <span class="badge badge-slate">内置 2000+ 音色</span>
+                  <span class="badge badge-green">支持自定义训练</span>
+                </div>
+                <div class="sub-detail">支持通过 Prompt 控制显式情感标签，可自定义训练新音色</div>
+              </td>
+              <td>
+                <div class="badge-row">
+                  <span class="badge badge-blue">GPU 高并发</span>
+                  <span class="badge badge-slate">中高配 CPU 可用</span>
+                </div>
+                <div class="sub-detail">推理速度较快，官方提供 Docker 一键镜像</div>
+              </td>
+              <td>
+                <div class="badge-row"><span class="badge badge-green">Apache 2.0</span></div>
+                <div class="muted-hint">商用友好</div>
+              </td>
+              <td>
+                <div class="sub-detail">通过提示词直接控制喜怒哀乐情绪，中文开箱即用且合规清晰。</div>
+              </td>
+              <td>
+                <div class="links-stack">
+                  <a class="ext-link ext-link-repo" data-link-role="repo" href="https://github.com/netease-youdao/EmotiVoice" target="_blank" rel="noopener noreferrer">GitHub 开源仓库</a>
+                  <a class="ext-link ext-link-doc" data-link-role="doc" href="https://github.com/netease-youdao/EmotiVoice#readme" target="_blank" rel="noopener noreferrer">README 说明文档</a>
+                </div>
+              </td>
+            </tr>
+
+            <!-- 42. Orpheus-TTS -->
+            <tr data-index="42" data-category="expressive" data-zh="0" data-zeroshot="1" data-finetune="1" data-cpuconc="0" data-gpuconc="1" data-streaming="1" data-commercial="1" data-name="Orpheus-TTS" data-license-rank="1">
+              <td>
+                <div class="model-name">Orpheus-TTS</div>
+                <div class="model-org">Canopy Labs</div>
+                <span class="cat-tag cat-expressive">对话与情感表现力</span>
+              </td>
+              <td>
+                <div class="sub-detail">基于 Llama 3.2 的 LLM-Native 语音合成</div>
+                <div class="muted-hint">参数量级：~3B</div>
+              </td>
+              <td>
+                <div class="badge-row"><span class="badge badge-slate">英文为主</span></div>
+                <div class="sub-detail">英文极强，扩展多语种</div>
+              </td>
+              <td>
+                <div class="badge-row">
+                  <span class="badge badge-blue">零样本克隆</span>
+                  <span class="badge badge-slate">支持微调</span>
+                </div>
+                <div class="sub-detail">支持文本内嵌情绪标签（笑、叹气、耳语等）</div>
+              </td>
+              <td>
+                <div class="badge-row">
+                  <span class="badge badge-green">vLLM 流式 (~200ms)</span>
+                  <span class="badge badge-blue">GPU 高并发</span>
+                </div>
+                <div class="sub-detail">可直接复用现有 vLLM 大模型推理栈部署</div>
+              </td>
+              <td>
+                <div class="badge-row"><span class="badge badge-green">Apache 2.0</span></div>
+                <div class="muted-hint">商用友好</div>
+              </td>
+              <td>
+                <div class="sub-detail">英文情感与副语言表现力突出，与标准 LLM vLLM 服务体系天然兼容。</div>
+              </td>
+              <td>
+                <div class="links-stack">
+                  <a class="ext-link ext-link-repo" data-link-role="repo" href="https://github.com/canopyai/Orpheus-TTS" target="_blank" rel="noopener noreferrer">GitHub 开源仓库</a>
+                  <a class="ext-link ext-link-doc" data-link-role="doc" href="https://github.com/canopyai/Orpheus-TTS#readme" target="_blank" rel="noopener noreferrer">README 说明文档</a>
+                </div>
+              </td>
+            </tr>
+
+            <!-- 43. Dia -->
+            <tr data-index="43" data-category="expressive" data-zh="0" data-zeroshot="1" data-finetune="0" data-cpuconc="0" data-gpuconc="0" data-streaming="0" data-commercial="1" data-name="Dia" data-license-rank="1">
+              <td>
+                <div class="model-name">Dia（含 Dia2）</div>
+                <div class="model-org">Nari Labs</div>
+                <span class="cat-tag cat-expressive">对话与情感表现力</span>
+              </td>
+              <td>
+                <div class="sub-detail">Encoder-Decoder Transformer 多说话人对话模型</div>
+                <div class="muted-hint">参数量级：1.6B</div>
+              </td>
+              <td>
+                <div class="badge-row"><span class="badge badge-slate">英文为主</span></div>
+                <div class="sub-detail">专注英文多角色自然对话</div>
+              </td>
+              <td>
+                <div class="badge-row"><span class="badge badge-blue">音频提示克隆</span></div>
+                <div class="sub-detail">支持原生多角色 [S1]/[S2] 对话生成与非语言标签</div>
+              </td>
+              <td>
+                <div class="badge-row"><span class="badge badge-slate">GPU 推理</span></div>
+                <div class="sub-detail">偏向播客、内容生成与对话原型构建</div>
+              </td>
+              <td>
+                <div class="badge-row"><span class="badge badge-green">Apache 2.0</span></div>
+                <div class="muted-hint">商用友好</div>
+              </td>
+              <td>
+                <div class="sub-detail">单次推理即可生成自然双人轮替对话与笑声、咳嗽等互动效果，播客原型利器。</div>
+              </td>
+              <td>
+                <div class="links-stack">
+                  <a class="ext-link ext-link-repo" data-link-role="repo" href="https://github.com/nari-labs/dia" target="_blank" rel="noopener noreferrer">GitHub 开源仓库</a>
+                  <a class="ext-link ext-link-doc" data-link-role="doc" href="https://github.com/nari-labs/dia#readme" target="_blank" rel="noopener noreferrer">README 说明文档</a>
+                </div>
+              </td>
+            </tr>
+
+            <!-- 44. Chatterbox -->
+            <tr data-index="44" data-category="expressive" data-zh="1" data-zeroshot="1" data-finetune="0" data-cpuconc="0" data-gpuconc="0" data-streaming="0" data-commercial="1" data-name="Chatterbox" data-license-rank="1">
+              <td>
+                <div class="model-name">Chatterbox</div>
+                <div class="model-org">Resemble AI</div>
+                <span class="cat-tag cat-expressive">对话与情感表现力</span>
+              </td>
+              <td>
+                <div class="sub-detail">Llama 底座 + 情感夸张度可控神经语音模型</div>
+                <div class="muted-hint">标准版 ~500M；另有 350M 单步解码版 Chatterbox-Turbo（4GB+ 显存可跑，RTX 4090 单路 RTF ~0.5）</div>
+              </td>
+              <td>
+                <div class="badge-row"><span class="badge badge-green">多语种版含中文</span></div>
+                <div class="sub-detail">覆盖 23+ 语言（多语种扩展版支持中文）</div>
+              </td>
+              <td>
+                <div class="badge-row"><span class="badge badge-blue">零样本克隆</span></div>
+                <div class="sub-detail">支持情绪夸张度平滑调节与副语言标签（如笑声、咳嗽）</div>
+              </td>
+              <td>
+                <div class="badge-row"><span class="badge badge-slate">GPU 推理</span></div>
+                <div class="sub-detail">社区提供 OpenAI 兼容 API 封装服务</div>
+              </td>
+              <td>
+                <div class="badge-row"><span class="badge badge-green">MIT</span></div>
+                <div class="muted-hint">MIT 商用友好（注：原厂已归档停止活跃维护）</div>
+              </td>
+              <td>
+                <div class="sub-detail">情感张力强且支持多语种，但选型需注意上游已归档状态（可评估社区活跃封装分支）。</div>
+              </td>
+              <td>
+                <div class="links-stack">
+                  <a class="ext-link ext-link-repo" data-link-role="repo" href="https://github.com/resemble-ai/chatterbox" target="_blank" rel="noopener noreferrer">GitHub 开源仓库</a>
+                  <a class="ext-link ext-link-doc" data-link-role="doc" href="https://github.com/resemble-ai/chatterbox#readme" target="_blank" rel="noopener noreferrer">README 说明文档</a>
+                </div>
+              </td>
+            </tr>
+
+            <!-- 45. Sesame CSM -->
+            <tr data-index="45" data-category="expressive" data-zh="0" data-zeroshot="1" data-finetune="1" data-cpuconc="0" data-gpuconc="0" data-streaming="1" data-commercial="1" data-name="Sesame CSM" data-license-rank="1">
+              <td>
+                <div class="model-name">Sesame CSM（CSM-1B）</div>
+                <div class="model-org">Sesame AI Labs</div>
+                <span class="cat-tag cat-expressive">对话与情感表现力</span>
+              </td>
+              <td>
+                <div class="sub-detail">上下文对话语音模型（Llama 底座 + Mimi Audio Codec）</div>
+                <div class="muted-hint">参数量级：1B</div>
+              </td>
+              <td>
+                <div class="badge-row"><span class="badge badge-slate">英文为主</span></div>
+                <div class="sub-detail">英文对话场景效果极佳</div>
+              </td>
+              <td>
+                <div class="badge-row">
+                  <span class="badge badge-blue">上下文音频克隆</span>
+                  <span class="badge badge-slate">支持微调</span>
+                </div>
+                <div class="sub-detail">结合多轮历史音频提示克隆并适配对话语境</div>
+              </td>
+              <td>
+                <div class="badge-row">
+                  <span class="badge badge-green">对话流式优化</span>
+                  <span class="badge badge-slate">GPU 推理</span>
+                </div>
+                <div class="sub-detail">针对多轮全双工语音对话衔接延时优化</div>
+              </td>
+              <td>
+                <div class="badge-row"><span class="badge badge-green">Apache 2.0</span></div>
+                <div class="muted-hint">代码与权重商用友好</div>
+              </td>
+              <td>
+                <div class="sub-detail">能结合对话历史声学上下文动态调节语气节奏，全双工对话语音生成代表作。</div>
+              </td>
+              <td>
+                <div class="links-stack">
+                  <a class="ext-link ext-link-repo" data-link-role="repo" href="https://github.com/SesameAILabs/csm" target="_blank" rel="noopener noreferrer">GitHub 开源仓库</a>
+                  <a class="ext-link ext-link-doc" data-link-role="doc" href="https://github.com/SesameAILabs/csm#readme" target="_blank" rel="noopener noreferrer">README 说明文档</a>
+                </div>
+              </td>
+            </tr>
+
+            <!-- 46. StyleTTS 2 -->
+            <tr data-index="46" data-category="expressive" data-zh="0" data-zeroshot="1" data-finetune="1" data-cpuconc="0" data-gpuconc="1" data-streaming="0" data-commercial="1" data-name="StyleTTS 2" data-license-rank="1">
+              <td>
+                <div class="model-name">StyleTTS 2</div>
+                <div class="model-org">Aaron Yinghao Li</div>
+                <span class="cat-tag cat-expressive">韵律风格经典</span>
+              </td>
+              <td>
+                <div class="sub-detail">风格扩散（Style Diffusion）+ 语音大模型对抗训练</div>
+                <div class="muted-hint">体量级：轻量 ~ 中等</div>
+              </td>
+              <td>
+                <div class="badge-row"><span class="badge badge-slate">英文为主</span></div>
+                <div class="sub-detail">英文自然度极高，中文需自备前端与语料重训练</div>
+              </td>
+              <td>
+                <div class="badge-row">
+                  <span class="badge badge-blue">零样本风格迁移</span>
+                  <span class="badge badge-green">支持定制微调</span>
+                </div>
+                <div class="sub-detail">支持参考音频风格迁移及自定义说话人微调</div>
+              </td>
+              <td>
+                <div class="badge-row">
+                  <span class="badge badge-blue">GPU 高并发</span>
+                  <span class="badge badge-slate">推理速度快</span>
+                </div>
+                <div class="sub-detail">非自回归结构，为 Kokoro 等超轻量高并发模型的核心灵感来源</div>
+              </td>
+              <td>
+                <div class="badge-row"><span class="badge badge-green">MIT</span></div>
+                <div class="muted-hint">商用友好</div>
+              </td>
+              <td>
+                <div class="sub-detail">非 LLM 路线中韵律拟人度极高的经典代表，适合科研实验与英文定制训练底座。</div>
+              </td>
+              <td>
+                <div class="links-stack">
+                  <a class="ext-link ext-link-repo" data-link-role="repo" href="https://github.com/yl4579/StyleTTS2" target="_blank" rel="noopener noreferrer">GitHub 开源仓库</a>
+                  <a class="ext-link ext-link-doc" data-link-role="doc" href="https://github.com/yl4579/StyleTTS2#readme" target="_blank" rel="noopener noreferrer">README 说明文档</a>
+                </div>
+              </td>
+            </tr>
+
+            <!-- 47. Bark -->
+            <tr data-index="47" data-category="expressive" data-zh="0" data-zeroshot="0" data-finetune="0" data-cpuconc="0" data-gpuconc="0" data-streaming="0" data-commercial="1" data-name="Bark" data-license-rank="1">
+              <td>
+                <div class="model-name">Bark</div>
+                <div class="model-org">Suno AI</div>
+                <span class="cat-tag cat-expressive">通用音频生成</span>
+              </td>
+              <td>
+                <div class="sub-detail">纯 GPT 风格离散音频 Token（EnCodec）文本转音频模型</div>
+                <div class="muted-hint">参数量级：~1B 级</div>
+              </td>
+              <td>
+                <div class="badge-row"><span class="badge badge-slate">中文稳定性较弱</span></div>
+                <div class="sub-detail">支持多语言（含中文，但易受提示词影响产生口音漂移）</div>
+              </td>
+              <td>
+                <div class="badge-row"><span class="badge badge-slate">预设说话人提示</span></div>
+                <div class="sub-detail">通过预设音频提示引导音色，全量微调训练成本高</div>
+              </td>
+              <td>
+                <div class="badge-row"><span class="badge badge-slate">自回归推理较慢</span></div>
+                <div class="sub-detail">不适合高并发实时播报，适合离线创意生成</div>
+              </td>
+              <td>
+                <div class="badge-row"><span class="badge badge-green">MIT</span></div>
+                <div class="muted-hint">商用友好</div>
+              </td>
+              <td>
+                <div class="sub-detail">可生成音乐、背景音、笑声、叹气等非语音音频，音频大模型领域的开创性探索项目。</div>
+              </td>
+              <td>
+                <div class="links-stack">
+                  <a class="ext-link ext-link-repo" data-link-role="repo" href="https://github.com/suno-ai/bark" target="_blank" rel="noopener noreferrer">GitHub 开源仓库</a>
+                  <a class="ext-link ext-link-doc" data-link-role="doc" href="https://huggingface.co/docs/transformers/model_doc/bark" target="_blank" rel="noopener noreferrer">HF Transformers 文档</a>
+                </div>
+              </td>
+            </tr>
+
+            <!-- 48. VibeVoice (1.5B) -->
+            <tr data-index="48" data-category="expressive" data-zh="1" data-zeroshot="1" data-finetune="0" data-cpuconc="0" data-gpuconc="0" data-streaming="1" data-commercial="1" data-isnew="1" data-name="VibeVoice (1.5B)" data-license-rank="1">
+              <td>
+                <div class="model-name">VibeVoice（1.5B 长时对话版）<span class="badge-new">NEW</span></div>
+                <div class="model-org">Microsoft 微软</div>
+                <span class="cat-tag cat-expressive">长时对话 / 播客</span>
+              </td>
+              <td>
+                <div class="sub-detail">7.5Hz 超低帧率连续语义/声学 Tokenizer + LLM + Next-Token Diffusion</div>
+                <div class="muted-hint">1.5B 长对话主模型（0.5B 流式高并发版见独立条目 VibeVoice-Realtime-0.5B）</div>
+              </td>
+              <td>
+                <div class="badge-row"><span class="badge badge-green">支持中英双语</span></div>
+                <div class="sub-detail">中英双语播客与长对话均表现出色</div>
+              </td>
+              <td>
+                <div class="badge-row"><span class="badge badge-blue">最多 4 人音色提示克隆</span></div>
+                <div class="sub-detail">支持多角色音色提示，单次最多协调 4 个不同说话人</div>
+              </td>
+              <td>
+                <div class="badge-row">
+                  <span class="badge badge-green">最长 90 分钟对话</span>
+                  <span class="badge badge-slate">GPU 推理</span>
+                </div>
+                <div class="sub-detail">主打长时 4 人播客/对话离线生成（实时低延迟请选独立条目 VibeVoice-Realtime-0.5B）</div>
+              </td>
+              <td>
+                <div class="badge-row"><span class="badge badge-green">MIT</span></div>
+                <div class="muted-hint">商用友好</div>
+              </td>
+              <td>
+                <div class="sub-detail">微软开源的长时多角色播客与对话语音代表作，7.5Hz 超低帧率大幅拓展单次生成时长上限。</div>
+              </td>
+              <td>
+                <div class="links-stack">
+                  <a class="ext-link ext-link-repo" data-link-role="repo" href="https://github.com/microsoft/VibeVoice" target="_blank" rel="noopener noreferrer">GitHub 开源仓库</a>
+                  <a class="ext-link ext-link-doc" data-link-role="doc" href="https://huggingface.co/microsoft/VibeVoice-1.5B" target="_blank" rel="noopener noreferrer">HF 模型卡 (1.5B)</a>
+                </div>
+              </td>
+            </tr>
+
+            <!-- 49. MOSS-TTS / MOSS-TTSD -->
+            <tr data-index="49" data-category="expressive" data-zh="1" data-zeroshot="1" data-finetune="1" data-cpuconc="0" data-gpuconc="0" data-streaming="1" data-commercial="1" data-isnew="1" data-name="MOSS-TTS / MOSS-TTSD" data-license-rank="1">
+              <td>
+                <div class="model-name">MOSS-TTS / MOSS-TTSD<span class="badge-new">NEW</span></div>
+                <div class="model-org">复旦 OpenMOSS</div>
+                <span class="cat-tag cat-expressive">长时对话 / 播客</span>
+              </td>
+              <td>
+                <div class="sub-detail">模块化对话与长文语音生成家族（MOSS-TTS / 长对话 MOSS-TTSD；超轻量纯 CPU 版 MOSS-TTS-Nano 见“高并发 / 轻量 / CPU 端侧”独立条目）</div>
+              </td>
+              <td>
+                <div class="badge-row"><span class="badge badge-green">中文极强 · 支持拼音/IPA</span></div>
+                <div class="sub-detail">中英双语及多语种精准发音控制</div>
+              </td>
+              <td>
+                <div class="badge-row">
+                  <span class="badge badge-blue">跨语种零样本 / 音色设计</span>
+                  <span class="badge badge-slate">支持微调</span>
+                </div>
+                <div class="sub-detail">支持 1–5 人自然轮替与重叠对话生成</div>
+              </td>
+              <td>
+                <div class="badge-row">
+                  <span class="badge badge-green">单会话最长 60 分钟</span>
+                  <span class="badge badge-green">支持实时流式管线</span>
+                </div>
+                <div class="sub-detail">可接入本地全双工实时对话管线（GPU 部署）</div>
+              </td>
+              <td>
+                <div class="badge-row"><span class="badge badge-green">Apache 2.0</span></div>
+                <div class="muted-hint">商用友好</div>
+              </td>
+              <td>
+                <div class="sub-detail">在超长文播报、多角色自然打断/接话与中文韵律表现上极为突出，产品线覆盖完整。</div>
+              </td>
+              <td>
+                <div class="links-stack">
+                  <a class="ext-link ext-link-repo" data-link-role="repo" href="https://github.com/OpenMOSS/MOSS-TTS" target="_blank" rel="noopener noreferrer">GitHub 开源仓库</a>
+                  <a class="ext-link ext-link-doc" data-link-role="doc" href="https://huggingface.co/OpenMOSS-Team/MOSS-TTS" target="_blank" rel="noopener noreferrer">HF 模型卡 &amp; 说明</a>
+                  <a class="ext-link ext-link-extra" data-link-role="extra" href="https://github.com/OpenMOSS/MOSS-TTSD" target="_blank" rel="noopener noreferrer">MOSS-TTSD 对话仓库</a>
+                </div>
+              </td>
+            </tr>
+
+            <!-- 50. Step-Audio -->
+            <tr data-index="50" data-category="expressive" data-zh="1" data-zeroshot="1" data-finetune="1" data-cpuconc="0" data-gpuconc="0" data-streaming="1" data-commercial="1" data-isnew="1" data-name="Step-Audio" data-license-rank="1">
+              <td>
+                <div class="model-name">Step-Audio（含 Step-Audio2 / EditX）<span class="badge-new">NEW</span></div>
+                <div class="model-org">阶跃星辰 StepFun</div>
+                <span class="cat-tag cat-expressive">对话与音频编辑</span>
+              </td>
+              <td>
+                <div class="sub-detail">统一语音理解与离散 RVQ 音频生成框架（含 RL 驱动的 Step-Audio-EditX）</div>
+              </td>
+              <td>
+                <div class="badge-row"><span class="badge badge-green">中文极强 · 多方言</span></div>
+                <div class="sub-detail">原生支持普通话、粤语、四川话等方言与英文</div>
+              </td>
+              <td>
+                <div class="badge-row">
+                  <span class="badge badge-blue">零样本克隆</span>
+                  <span class="badge badge-green">RL 情绪/风格迭代编辑</span>
+                </div>
+                <div class="sub-detail">EditX 可对已有语音的情绪、风格与副语言进行迭代修改</div>
+              </td>
+              <td>
+                <div class="badge-row">
+                  <span class="badge badge-green">实时多模态流式</span>
+                  <span class="badge badge-slate">GPU 部署</span>
+                </div>
+                <div class="sub-detail">面向实时语音交互与高表现力内容制作</div>
+              </td>
+              <td>
+                <div class="badge-row"><span class="badge badge-green">Apache 2.0</span></div>
+                <div class="muted-hint">商用友好</div>
+              </td>
+              <td>
+                <div class="sub-detail">将零样本 TTS 拓展至“可控情绪与副语言原生迭代编辑”，中文方言与拟人对话能力强。</div>
+              </td>
+              <td>
+                <div class="links-stack">
+                  <a class="ext-link ext-link-repo" data-link-role="repo" href="https://github.com/stepfun-ai/Step-Audio" target="_blank" rel="noopener noreferrer">GitHub 开源仓库</a>
+                  <a class="ext-link ext-link-doc" data-link-role="doc" href="https://huggingface.co/stepfun-ai/Step-Audio-2-mini" target="_blank" rel="noopener noreferrer">HF 模型卡 (2-mini)</a>
+                  <a class="ext-link ext-link-extra" data-link-role="extra" href="https://github.com/stepfun-ai/Step-Audio-EditX" target="_blank" rel="noopener noreferrer">Step-Audio-EditX 编辑仓库</a>
+                </div>
+              </td>
+            </tr>
+
+            <!-- 51. SoulX-Podcast -->
+            <tr data-index="51" data-category="expressive" data-zh="1" data-zeroshot="1" data-finetune="0" data-cpuconc="0" data-gpuconc="0" data-streaming="0" data-commercial="1" data-isnew="1" data-name="SoulX-Podcast" data-license-rank="1">
+              <td>
+                <div class="model-name">SoulX-Podcast<span class="badge-new">NEW</span></div>
+                <div class="model-org">Soul-AILab</div>
+                <span class="cat-tag cat-expressive">长时对话 / 播客</span>
+              </td>
+              <td>
+                <div class="sub-detail">面向多轮播客对话优化的大模型语音合成架构</div>
+                <div class="muted-hint">参数量级：1.7B（另有方言专用变体）</div>
+              </td>
+              <td>
+                <div class="badge-row"><span class="badge badge-green">中文极强 · 方言播客</span></div>
+                <div class="sub-detail">普通话、英文 + 粤语、四川话、河南话等中文方言</div>
+              </td>
+              <td>
+                <div class="badge-row"><span class="badge badge-blue">多说话人零样本克隆</span></div>
+                <div class="sub-detail">支持多角色播客对话音色克隆</div>
+              </td>
+              <td>
+                <div class="badge-row"><span class="badge badge-slate">离线 / 批量 GPU 生成</span></div>
+                <div class="sub-detail">偏向多轮播客与对话内容自动化生产</div>
+              </td>
+              <td>
+                <div class="badge-row"><span class="badge badge-green">Apache 2.0</span></div>
+                <div class="muted-hint">商用友好</div>
+              </td>
+              <td>
+                <div class="sub-detail">中文多轮播客语境与地方方言演绎自然度高，适合中文播客与对话内容自动化生产。</div>
+              </td>
+              <td>
+                <div class="links-stack">
+                  <a class="ext-link ext-link-repo" data-link-role="repo" href="https://github.com/Soul-AILab/SoulX-Podcast" target="_blank" rel="noopener noreferrer">GitHub 开源仓库</a>
+                  <a class="ext-link ext-link-doc" data-link-role="doc" href="https://huggingface.co/Soul-AILab/SoulX-Podcast-1.7B" target="_blank" rel="noopener noreferrer">HF 模型卡 (1.7B)</a>
+                </div>
+              </td>
+            </tr>
+
+            <!-- 52. Echo-TTS -->
+            <tr data-index="52" data-category="expressive" data-zh="0" data-zeroshot="1" data-finetune="0" data-cpuconc="0" data-gpuconc="0" data-streaming="0" data-commercial="0" data-isnew="1" data-name="Echo-TTS" data-license-rank="3">
+              <td>
+                <div class="model-name">Echo-TTS<span class="badge-new">NEW</span></div>
+                <div class="model-org">jordandare / LAION-AI 开源分支</div>
+                <span class="cat-tag cat-expressive">高保真扩散</span>
+              </td>
+              <td>
+                <div class="sub-detail">基于 Fish Speech S1-DAC 隐空间的高保真扩散语音模型</div>
+              </td>
+              <td>
+                <div class="badge-row"><span class="badge badge-slate">英文为主</span></div>
+                <div class="sub-detail">零样本克隆可泛化处理多语种音频参考</div>
+              </td>
+              <td>
+                <div class="badge-row"><span class="badge badge-blue">高保真零样本克隆</span></div>
+                <div class="sub-detail">扩散隐空间还原度高</div>
+              </td>
+              <td>
+                <div class="badge-row"><span class="badge badge-slate">高质量离线 GPU</span></div>
+                <div class="sub-detail">偏离线高音质生成，社区亦有 LAION-AI 开源分支</div>
+              </td>
+              <td>
+                <div class="badge-row"><span class="badge badge-red">权重 CC-BY-NC-SA-4.0（严禁商用）</span></div>
+                <div class="muted-hint">代码 MIT；模型权重仅限非商业用途</div>
+              </td>
+              <td>
+                <div class="sub-detail">扩散隐空间音质细腻自然，社区生态活跃；企业商用务必注意权重不可商用。</div>
+              </td>
+              <td>
+                <div class="links-stack">
+                  <a class="ext-link ext-link-repo" data-link-role="repo" href="https://github.com/jordandare/echo-tts" target="_blank" rel="noopener noreferrer">GitHub 开源仓库</a>
+                  <a class="ext-link ext-link-doc" data-link-role="doc" href="https://huggingface.co/jordand/echo-tts-base" target="_blank" rel="noopener noreferrer">HF 模型卡 &amp; 说明</a>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div id="emptyState" class="empty-state">
+        <p style="font-size: 15px; font-weight: 600; color: #334155; margin: 0 0 6px;">没有找到符合当前筛选条件的开源模型</p>
+        <p style="margin: 0 0 14px;">可以尝试减少筛选标签、更换关键词，或点击下方按钮恢复全部 52 个项目。</p>
+        <button type="button" class="btn btn-primary" id="emptyResetBtn">显示全部模型</button>
+      </div>
+    </main>
+
+    <!-- Bottom Selection Guide & Compliance Alert -->
+    <section class="guide-section" aria-label="选型速查与合规提示">
+      <h2 class="section-title">工程选型速查指南</h2>
+      <div class="guide-grid">
+        <div class="guide-card">
+          <h3>1. 单实例高并发 + 固定/定制音色（低成本/CPU 端侧优先）</h3>
+          <p>若业务需要单节点极高并发、端侧/浏览器部署且成本敏感，优先选择超轻量 ONNX/CPU 方案或离线重训练专属音色。</p>
+          <div class="guide-picks">推荐：MOSS-TTS-Nano（纯 CPU + 中文零样本克隆）、Piper / VITS / MeloTTS / Matcha-TTS + Sherpa-ONNX，以及 Kokoro-82M、KittenTTS、Supertonic、Kyutai Pocket TTS、Soprano、Gradium Phonon、NeuTTS</div>
+        </div>
+        <div class="guide-card">
+          <h3>2. 中文生产落地 + 3秒零样本克隆 + 低延迟流式</h3>
+          <p>面向智能客服、实时语音助手或需要即时复刻音色的在线业务，具备 GPU 资源时优先选择生态成熟的新一代开源基座。</p>
+          <div class="guide-picks">推荐：CosyVoice 2/3、Qwen3-TTS、ZONOS3-Mini（100M 激活 MoE + mini-sglang 极高并发）、FireRedTTS3、ZipVoice（轻量快速）、CuteTTS（轻 GPU/端侧）、VoxCPM2</div>
+        </div>
+        <div class="guide-card">
+          <h3>3. 少语料精调 / 长时多角色播客与情感编辑</h3>
+          <p>适合仅几分钟录音定制音色，或对中文播客、多角色打断接话、情绪起伏与副语言编辑要求极高的场景。</p>
+          <div class="guide-picks">推荐：GPT-SoVITS（1分钟微调）、IndexTTS2、EmotiVoice、VibeVoice、MOSS-TTSD、Step-Audio-EditX、SoulX-Podcast</div>
+        </div>
+        <div class="guide-card">
+          <h3>4. 超多语种出海 / 英文拟人对话与全双工</h3>
+          <p>面向海外几十乃至数百语种配音、全双工英文互动对话或播客脚本直出场景。</p>
+          <div class="guide-picks">推荐：OmniVoice（600+ 语种）、Fish Audio S2-Pro &amp; Drama-3（注意权重协议）、Zonos、Higgs Audio、Kyutai TTS 1.6B、Orpheus-TTS、Dia、NVIDIA Magpie-TTS</div>
+        </div>
+      </div>
+
+      <div class="compliance-banner">
+        <strong>商用合规避坑提示：</strong>在开源 TTS 选型中，务必严格区分<strong>“推理代码协议”</strong>与<strong>“模型权重协议”</strong>以及预训练数据集授权范围。重点关注：
+        <strong>ChatTTS</strong> 与 <strong>Llasa</strong> 权重为 <strong>CC BY-NC 4.0（严禁直接商用）</strong>；
+        <strong>Echo-TTS</strong> 权重为 <strong>CC-BY-NC-SA-4.0</strong>（代码 MIT，权重严禁商用）；
+        <strong>OuteTTS</strong> 1B 版权重为 <strong>CC-BY-NC-SA-4.0</strong>（500M 版为 CC-BY-SA-4.0）；
+        <strong>Gradium Phonon 40M 多语种版</strong>为 <strong>CC BY-NC</strong>（31M 英文版为 Apache 2.0）；
+        <strong>Fish Speech / S2-Pro / Drama-3</strong> 代码为 BSD-3-Clause，权重按 Fish Audio 社区/研究许可分级商用（旧版含 CC-BY-NC-SA-4.0）；
+        <strong>OmniVoice</strong> 代码 Apache 2.0，预训练权重需核查具体 Checkpoint 许可；
+        <strong>XTTS-v2</strong> 为 <strong>CPML</strong> 公共模型许可；
+        <strong>Piper</strong> 新维护仓库 <code>OHF-Voice/piper1-gpl</code> 为 <strong>GPL-3.0</strong>（闭源集成建议评估原 <code>rhasspy/piper</code> MIT 分支及独立进程隔离）。
+      </div>
+
+      <div class="benchmark-bar" aria-label="权威评测榜单入口">
+        <div class="benchmark-info">
+          <strong>权威评测榜单与基准工具：</strong>选型前可结合人类盲测偏好（Elo）与客观指标（WER/CER、RTFx、TTFA、说话人相似度）交叉验证最新表现。
+        </div>
+        <div class="benchmark-links">
+          <a class="ext-link ext-link-doc" href="https://huggingface.co/spaces/TTS-AGI/TTS-Arena-V2" target="_blank" rel="noopener noreferrer">TTS Arena V2 盲测榜</a>
+          <a class="ext-link ext-link-doc" href="https://huggingface.co/spaces/hf-audio/open_tts_leaderboard" target="_blank" rel="noopener noreferrer">Open TTS Leaderboard</a>
+          <a class="ext-link ext-link-repo" href="https://github.com/huggingface/open-tts-leaderboard" target="_blank" rel="noopener noreferrer">评测框架代码仓</a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      const tbody = document.getElementById("ttsTbody");
+      const allRows = Array.from(tbody.querySelectorAll("tr"));
+      allRows.forEach((row, idx) => {
+        row.dataset.index = String(idx + 1);
+      });
+      const searchInput = document.getElementById("searchInput");
+      const catButtons = Array.from(document.querySelectorAll(".cat-btn"));
+      const chipButtons = Array.from(document.querySelectorAll(".chip-btn"));
+      const resetBtn = document.getElementById("resetBtn");
+      const emptyResetBtn = document.getElementById("emptyResetBtn");
+      const exportCsvBtn = document.getElementById("exportCsvBtn");
+      const emptyState = document.getElementById("emptyState");
+
+      const statTotal = document.getElementById("statTotal");
+      const statCommercial = document.getElementById("statCommercial");
+      const statZeroShot = document.getElementById("statZeroShot");
+      const statCpuConc = document.getElementById("statCpuConc");
+      const statGpuConc = document.getElementById("statGpuConc");
+      const statZh = document.getElementById("statZh");
+
+      const sortNameTh = document.getElementById("sortNameTh");
+      const sortNameIcon = document.getElementById("sortNameIcon");
+      const sortLicenseTh = document.getElementById("sortLicenseTh");
+      const sortLicenseIcon = document.getElementById("sortLicenseIcon");
+
+      let activeCategory = "all";
+      const activeFlags = new Set();
+      let sortState = { key: "default", dir: "asc" };
+
+      function normalizeText(text) {
+        return (text || "").replace(/\s+/g, " ").trim();
+      }
+
+      function applyFilters() {
+        const keyword = normalizeText(searchInput.value).toLowerCase();
+        let visibleCount = 0;
+        let commercialCount = 0;
+        let zeroShotCount = 0;
+        let cpuConcCount = 0;
+        let gpuConcCount = 0;
+        let zhCount = 0;
+
+        allRows.forEach((row) => {
+          const catMatch = activeCategory === "all" || row.dataset.category === activeCategory;
+          let flagsMatch = true;
+          activeFlags.forEach((flag) => {
+            if (row.dataset[flag] !== "1") {
+              flagsMatch = false;
+            }
+          });
+
+          const rowText = normalizeText(row.textContent).toLowerCase();
+          const searchMatch = !keyword || rowText.includes(keyword);
+
+          const isVisible = catMatch && flagsMatch && searchMatch;
+          row.classList.toggle("hidden-row", !isVisible);
+
+          if (isVisible) {
+            visibleCount += 1;
+            if (row.dataset.commercial === "1") commercialCount += 1;
+            if (row.dataset.zeroshot === "1") zeroShotCount += 1;
+            if (row.dataset.cpuconc === "1") cpuConcCount += 1;
+            if (row.dataset.gpuconc === "1") gpuConcCount += 1;
+            if (row.dataset.zh === "1") zhCount += 1;
+          }
+        });
+
+        statTotal.textContent = String(visibleCount);
+        statCommercial.textContent = String(commercialCount);
+        statZeroShot.textContent = String(zeroShotCount);
+        statCpuConc.textContent = String(cpuConcCount);
+        statGpuConc.textContent = String(gpuConcCount);
+        statZh.textContent = String(zhCount);
+
+        emptyState.classList.toggle("visible", visibleCount === 0);
+      }
+
+      function sortRows(key) {
+        if (sortState.key === key) {
+          if (sortState.dir === "asc") {
+            sortState.dir = "desc";
+          } else {
+            sortState = { key: "default", dir: "asc" };
+          }
+        } else {
+          sortState = { key: key, dir: "asc" };
+        }
+
+        const sorted = [...allRows].sort((a, b) => {
+          if (sortState.key === "default") {
+            return Number(a.dataset.index) - Number(b.dataset.index);
+          }
+          if (sortState.key === "name") {
+            const cmp = (a.dataset.name || "").localeCompare(b.dataset.name || "", "en", { sensitivity: "base" });
+            return sortState.dir === "asc" ? cmp : -cmp;
+          }
+          if (sortState.key === "license") {
+            const rankA = Number(a.dataset.licenseRank || 9);
+            const rankB = Number(b.dataset.licenseRank || 9);
+            if (rankA !== rankB) {
+              return sortState.dir === "asc" ? rankA - rankB : rankB - rankA;
+            }
+            return Number(a.dataset.index) - Number(b.dataset.index);
+          }
+          return 0;
+        });
+
+        const fragment = document.createDocumentFragment();
+        sorted.forEach((row) => fragment.appendChild(row));
+        tbody.appendChild(fragment);
+
+        sortNameIcon.textContent = sortState.key === "name" ? (sortState.dir === "asc" ? "↑" : "↓") : "↕";
+        sortLicenseIcon.textContent = sortState.key === "license" ? (sortState.dir === "asc" ? "↑" : "↓") : "↕";
+      }
+
+      function resetAllFilters() {
+        searchInput.value = "";
+        activeCategory = "all";
+        activeFlags.clear();
+        catButtons.forEach((btn) => btn.classList.toggle("active", btn.dataset.category === "all"));
+        chipButtons.forEach((btn) => btn.classList.remove("active"));
+        if (sortState.key !== "default") {
+          sortState = { key: "license", dir: "desc" };
+          sortRows("license");
+        }
+        applyFilters();
+      }
+
+      function escapeCsvField(value) {
+        const str = String(value == null ? "" : value);
+        if (/[",\r\n]/.test(str)) {
+          return '"' + str.replace(/"/g, '""') + '"';
+        }
+        return str;
+      }
+
+      function exportVisibleToCsv() {
+        const headers = [
+          "模型 / 框架",
+          "出品方",
+          "分类路线",
+          "架构路线 & 参数量级",
+          "语言支持",
+          "声音克隆 & 微调/重训练",
+          "流式 & 硬件/并发特点",
+          "高并发支持",
+          "开源协议",
+          "核心亮点、局限与适用场景",
+          "开源仓库地址",
+          "说明文档链接",
+          "补充参考链接"
+        ];
+
+        const currentOrderRows = Array.from(tbody.querySelectorAll("tr")).filter(
+          (row) => !row.classList.contains("hidden-row")
+        );
+
+        const lines = [headers.map(escapeCsvField).join(",")];
+
+        currentOrderRows.forEach((row) => {
+          const cells = row.querySelectorAll("td");
+          const modelName = normalizeText(cells[0].querySelector(".model-name")?.textContent);
+          const modelOrg = normalizeText(cells[0].querySelector(".model-org")?.textContent);
+          const catTag = normalizeText(cells[0].querySelector(".cat-tag")?.textContent);
+          const archText = normalizeText(cells[1].textContent);
+          const langText = normalizeText(cells[2].textContent);
+          const cloneText = normalizeText(cells[3].textContent);
+          const streamText = normalizeText(cells[4].textContent);
+          const isCpuConc = row.dataset.cpuconc === "1";
+          const isGpuConc = row.dataset.gpuconc === "1";
+          const concurrencyLabel =
+            isCpuConc && isGpuConc
+              ? "CPU 高并发 / GPU 高并发"
+              : isCpuConc
+                ? "CPU 高并发"
+                : isGpuConc
+                  ? "GPU 高并发"
+                  : "常规并发";
+          const licenseText = normalizeText(cells[5].textContent);
+          const notesText = normalizeText(cells[6].textContent);
+
+          const repoLink = cells[7].querySelector('a[data-link-role="repo"]')?.getAttribute("href") || "";
+          const docLink = cells[7].querySelector('a[data-link-role="doc"]')?.getAttribute("href") || "";
+          const extraLinks = Array.from(cells[7].querySelectorAll('a[data-link-role="extra"]'))
+            .map((a) => a.getAttribute("href") || "")
+            .filter(Boolean)
+            .join(" ; ");
+
+          const record = [
+            modelName,
+            modelOrg,
+            catTag,
+            archText,
+            langText,
+            cloneText,
+            streamText,
+            concurrencyLabel,
+            licenseText,
+            notesText,
+            repoLink,
+            docLink,
+            extraLinks
+          ];
+          lines.push(record.map(escapeCsvField).join(","));
+        });
+
+        const csvContent = "\uFEFF" + lines.join("\r\n");
+        const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = "open_source_tts_models_comparison.csv";
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+
+      searchInput.addEventListener("input", applyFilters);
+
+      catButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeCategory = btn.dataset.category || "all";
+          catButtons.forEach((b) => b.classList.toggle("active", b === btn));
+          applyFilters();
+        });
+      });
+
+      chipButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const flag = btn.dataset.flag;
+          if (!flag) return;
+          if (activeFlags.has(flag)) {
+            activeFlags.delete(flag);
+            btn.classList.remove("active");
+          } else {
+            activeFlags.add(flag);
+            btn.classList.add("active");
+          }
+          applyFilters();
+        });
+      });
+
+      sortNameTh.addEventListener("click", () => sortRows("name"));
+      sortLicenseTh.addEventListener("click", () => sortRows("license"));
+      resetBtn.addEventListener("click", resetAllFilters);
+      emptyResetBtn.addEventListener("click", resetAllFilters);
+      exportCsvBtn.addEventListener("click", exportVisibleToCsv);
+
+      applyFilters();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1188 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{PAGE_TITLE}}</title>
+  <style>
+    :root {
+      --bg-page: #f8fafc;
+      --bg-card: #ffffff;
+      --bg-subtle: #f1f5f9;
+      --bg-hover: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text-main: #0f172a;
+      --text-body: #334155;
+      --text-muted: #64748b;
+      --accent: #4f46e5;
+      --accent-hover: #4338ca;
+      --accent-soft: #eef2ff;
+      --accent-border: #c7d2fe;
+      --green-bg: #ecfdf5;
+      --green-text: #065f46;
+      --green-border: #a7f3d0;
+      --amber-bg: #fffbeb;
+      --amber-text: #92400e;
+      --amber-border: #fde68a;
+      --red-bg: #fef2f2;
+      --red-text: #991b1b;
+      --red-border: #fecaca;
+      --blue-bg: #eff6ff;
+      --blue-text: #1e40af;
+      --blue-border: #bfdbfe;
+      --purple-bg: #f5f3ff;
+      --purple-text: #5b21b6;
+      --purple-border: #ddd6fe;
+      --shadow-sm: 0 1px 2px 0 rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 12px -2px rgba(15, 23, 42, 0.06);
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --radius-sm: 6px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1620px;
+      margin: 0 auto;
+      padding: 24px 20px 48px;
+    }
+
+    /* Header */
+    .page-header {
+      background: linear-gradient(135deg, #ffffff 0%, #f1f5ff 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px 28px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 18px;
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .title-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 24px;
+      line-height: 1.3;
+      font-weight: 700;
+      color: var(--text-main);
+      letter-spacing: -0.01em;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--text-body);
+      font-size: 14px;
+      max-width: 980px;
+    }
+
+    .meta-note {
+      font-size: 12px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    /* Stat Cards */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .stat-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .stat-card:hover {
+      border-color: var(--accent-border);
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .stat-value-row {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+    }
+
+    .stat-value {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--text-main);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Toolbar */
+    .toolbar-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px 20px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1 1 300px;
+      max-width: 460px;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 9px 34px 9px 36px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      font-size: 13.5px;
+      color: var(--text-main);
+      background: #ffffff;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+    }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--text-body);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn:hover {
+      background: var(--bg-subtle);
+      color: var(--text-main);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+      color: #ffffff;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .filter-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-right: 2px;
+    }
+
+    .cat-btn {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text-body);
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .cat-btn:hover {
+      border-color: var(--border-strong);
+      background: #e2e8f0;
+    }
+
+    .cat-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .chip-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--text-body);
+      font-size: 12.5px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      user-select: none;
+    }
+
+    .chip-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .chip-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .chip-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--border-strong);
+    }
+
+    .chip-btn.active .chip-dot {
+      background: var(--accent);
+    }
+
+    /* Table Wrapper */
+    .table-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+    }
+
+    .table-scroll {
+      width: 100%;
+      overflow: auto;
+      max-height: 74vh;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      text-align: left;
+    }
+
+    thead th {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: #f1f5f9;
+      color: var(--text-main);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 12px 14px;
+      border-bottom: 2px solid var(--border-strong);
+      white-space: nowrap;
+      vertical-align: middle;
+    }
+
+    th.sortable {
+      cursor: pointer;
+      user-select: none;
+    }
+
+    th.sortable:hover {
+      background: #e2e8f0;
+    }
+
+    .sort-indicator {
+      display: inline-block;
+      margin-left: 4px;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    tbody tr {
+      transition: background-color 0.12s ease;
+    }
+
+    tbody tr:nth-child(even) {
+      background-color: #fcfdff;
+    }
+
+    tbody tr:hover {
+      background-color: #f4f6ff;
+    }
+
+    tbody td {
+      padding: 13px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      font-size: 13px;
+      color: var(--text-body);
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Column Widths */
+    .col-model { min-width: 175px; }
+    .col-arch { min-width: 195px; }
+    .col-lang { min-width: 150px; }
+    .col-clone { min-width: 185px; }
+    .col-stream { min-width: 190px; }
+    .col-license { min-width: 165px; }
+    .col-notes { min-width: 240px; }
+    .col-links { min-width: 170px; }
+
+    /* Cell Content Elements */
+    .model-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 3px;
+    }
+
+    .model-org {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 7px;
+    }
+
+    .cat-tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      border: 1px solid transparent;
+    }
+
+    .cat-foundation {
+      background: var(--blue-bg);
+      color: var(--blue-text);
+      border-color: var(--blue-border);
+    }
+
+    .cat-lightweight {
+      background: var(--green-bg);
+      color: var(--green-text);
+      border-color: var(--green-border);
+    }
+
+    .cat-toolkit {
+      background: var(--purple-bg);
+      color: var(--purple-text);
+      border-color: var(--purple-border);
+    }
+
+    .cat-expressive {
+      background: var(--amber-bg);
+      color: var(--amber-text);
+      border-color: var(--amber-border);
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-bottom: 6px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 7px;
+      border-radius: 5px;
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1.4;
+      border: 1px solid transparent;
+    }
+
+    .badge-green {
+      background: var(--green-bg);
+      color: var(--green-text);
+      border-color: var(--green-border);
+    }
+
+    .badge-amber {
+      background: var(--amber-bg);
+      color: var(--amber-text);
+      border-color: var(--amber-border);
+    }
+
+    .badge-red {
+      background: var(--red-bg);
+      color: var(--red-text);
+      border-color: var(--red-border);
+    }
+
+    .badge-blue {
+      background: var(--blue-bg);
+      color: var(--blue-text);
+      border-color: var(--blue-border);
+    }
+
+    .badge-slate {
+      background: var(--bg-subtle);
+      color: var(--text-body);
+      border-color: var(--border-strong);
+    }
+
+    .badge-new {
+      display: inline-flex;
+      align-items: center;
+      padding: 1px 6px;
+      margin-left: 6px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      vertical-align: middle;
+      background: #4f46e5;
+      color: #ffffff;
+    }
+
+    .badge-updated {
+      display: inline-flex;
+      align-items: center;
+      padding: 1px 6px;
+      margin-left: 6px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 700;
+      vertical-align: middle;
+      background: #fffbeb;
+      color: #b45309;
+      border: 1px solid #fcd34d;
+    }
+
+    .benchmark-bar {
+      margin-top: 14px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .benchmark-info {
+      font-size: 13px;
+      color: var(--text-body);
+    }
+
+    .benchmark-info strong {
+      color: var(--text-main);
+    }
+
+    .benchmark-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .sub-detail {
+      font-size: 12.5px;
+      color: var(--text-body);
+    }
+
+    .muted-hint {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* External Links */
+    .links-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .ext-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--border-strong);
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .ext-link-repo {
+      background: #ffffff;
+      color: var(--text-main);
+      border-color: var(--border-strong);
+    }
+
+    .ext-link-repo:hover {
+      background: #0f172a;
+      color: #ffffff;
+      border-color: #0f172a;
+    }
+
+    .ext-link-doc {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent-border);
+    }
+
+    .ext-link-doc:hover {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .ext-link-extra {
+      background: var(--bg-subtle);
+      color: var(--text-body);
+      border-color: var(--border);
+      font-weight: 500;
+    }
+
+    .ext-link-extra:hover {
+      background: #e2e8f0;
+      color: var(--text-main);
+    }
+
+    .empty-state {
+      display: none;
+      padding: 44px 20px;
+      text-align: center;
+      color: var(--text-muted);
+    }
+
+    .empty-state.visible {
+      display: block;
+    }
+
+    /* Bottom Selection Guide & Compliance */
+    .guide-section {
+      margin-top: 24px;
+    }
+
+    .section-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin: 0 0 12px;
+    }
+
+    .guide-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .guide-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .guide-card h3 {
+      margin: 0 0 8px;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .guide-card p {
+      margin: 0 0 8px;
+      font-size: 13px;
+      color: var(--text-body);
+    }
+
+    .guide-picks {
+      font-size: 12.5px;
+      color: var(--accent);
+      font-weight: 600;
+      background: var(--accent-soft);
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+    }
+
+    .compliance-banner {
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      border-left: 4px solid #d97706;
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      color: #78350f;
+      font-size: 13px;
+    }
+
+    .compliance-banner strong {
+      color: #451a03;
+    }
+
+    .hidden-row {
+      display: none !important;
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        padding: 14px 10px 32px;
+      }
+      .page-header {
+        padding: 16px;
+      }
+      h1 {
+        font-size: 20px;
+      }
+      .meta-note {
+        white-space: normal;
+      }
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+      }
+      .toolbar-card,
+      .btn {
+        display: none !important;
+      }
+      .table-card {
+        box-shadow: none;
+        border: 1px solid #cbd5e1;
+      }
+      .table-scroll {
+        max-height: none;
+        overflow: visible;
+      }
+      thead th {
+        position: static;
+      }
+      tr {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header & Stats -->
+    <header class="page-header">
+      <div class="header-top">
+        <div>
+          <span class="title-badge">{{META_BADGE}}</span>
+          <h1>{{PAGE_TITLE}}</h1>
+          <p class="subtitle">
+            {{META_SUBTITLE}}
+          </p>
+        </div>
+        <div class="meta-note">{{META_NOTE}}</div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span class="stat-label">当前显示模型数</span>
+          <div class="stat-value-row">
+            <span class="stat-value" id="statTotal">{{STAT_TOTAL}}</span>
+            <span class="stat-sub">/ {{STAT_TOTAL}} 个项目</span>
+          </div>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">商用友好协议</span>
+          <div class="stat-value-row">
+            <span class="stat-value" id="statCommercial">{{STAT_COMMERCIAL}}</span>
+            <span class="stat-sub">Apache 2.0 / MIT / 企业商用</span>
+          </div>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">支持零样本声音克隆</span>
+          <div class="stat-value-row">
+            <span class="stat-value" id="statZeroShot">{{STAT_ZEROSHOT}}</span>
+            <span class="stat-sub">短参考音频复刻音色</span>
+          </div>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">CPU 高并发</span>
+          <div class="stat-value-row">
+            <span class="stat-value" id="statCpuConc">{{STAT_CPUCONC}}</span>
+            <span class="stat-sub">纯 CPU / 端侧高吞吐</span>
+          </div>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">GPU 高并发</span>
+          <div class="stat-value-row">
+            <span class="stat-value" id="statGpuConc">{{STAT_GPUCONC}}</span>
+            <span class="stat-sub">单卡 / vLLM / TRT 高吞吐</span>
+          </div>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">原生中文强支持</span>
+          <div class="stat-value-row">
+            <span class="stat-value" id="statZh">{{STAT_ZH}}</span>
+            <span class="stat-sub">中文多音字 / 混读适配良好</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Interactive Filter Toolbar -->
+    <section class="toolbar-card" aria-label="筛选与工具栏">
+      <div class="toolbar-row">
+        <div class="search-box">
+          <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input
+            type="text"
+            id="searchInput"
+            class="search-input"
+            placeholder="搜索模型名、出品方、架构、语言、协议或适用场景（如：并发、克隆、Apache、Qwen）..."
+            aria-label="关键词搜索"
+          />
+        </div>
+
+        <div class="toolbar-actions">
+          <button type="button" class="btn" id="resetBtn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="1 4 1 10 7 10"></polyline>
+              <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+            </svg>
+            重置筛选
+          </button>
+          <button type="button" class="btn btn-primary" id="exportCsvBtn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            导出当前表格为 CSV
+          </button>
+        </div>
+      </div>
+
+      <div class="filter-group" role="group" aria-label="模型分类筛选">
+        <span class="filter-label">分类路线：</span>
+{{CATEGORY_BUTTONS}}
+      </div>
+
+      <div class="filter-group" role="group" aria-label="能力多选筛选">
+        <span class="filter-label">能力标签（可多选叠加）：</span>
+        <button type="button" class="chip-btn" data-flag="zh"><span class="chip-dot"></span>中文友好</button>
+        <button type="button" class="chip-btn" data-flag="zeroshot"><span class="chip-dot"></span>零样本克隆</button>
+        <button type="button" class="chip-btn" data-flag="finetune"><span class="chip-dot"></span>支持微调 / 重训练</button>
+        <button type="button" class="chip-btn" data-flag="cpuconc"><span class="chip-dot"></span>CPU 高并发</button>
+        <button type="button" class="chip-btn" data-flag="gpuconc"><span class="chip-dot"></span>GPU 高并发</button>
+        <button type="button" class="chip-btn" data-flag="streaming"><span class="chip-dot"></span>支持流式</button>
+        <button type="button" class="chip-btn" data-flag="commercial"><span class="chip-dot"></span>商用友好协议</button>
+{{NEW_CHIP_BUTTON}}
+      </div>
+    </section>
+
+    <!-- Comparison Table -->
+    <main class="table-card">
+      <div class="table-scroll">
+        <table id="ttsTable">
+          <thead>
+            <tr>
+              <th class="col-model sortable" id="sortNameTh" title="点击按模型名称排序">
+                模型 / 框架 <span class="sort-indicator" id="sortNameIcon">↕</span>
+              </th>
+              <th class="col-arch">架构路线 &amp; 参数量级</th>
+              <th class="col-lang">语言支持</th>
+              <th class="col-clone">声音克隆 &amp; 微调/重训练</th>
+              <th class="col-stream">流式 &amp; 硬件/并发特点</th>
+              <th class="col-license sortable" id="sortLicenseTh" title="点击按协议合规度排序">
+                开源协议 <span class="sort-indicator" id="sortLicenseIcon">↕</span>
+              </th>
+              <th class="col-notes">核心亮点、局限与适用场景</th>
+              <th class="col-links">开源地址 &amp; 说明文档</th>
+            </tr>
+          </thead>
+          <tbody id="ttsTbody">
+{{TABLE_ROWS}}
+          </tbody>
+        </table>
+      </div>
+
+      <div id="emptyState" class="empty-state">
+        <p style="font-size: 15px; font-weight: 600; color: #334155; margin: 0 0 6px;">没有找到符合当前筛选条件的开源模型</p>
+        <p style="margin: 0 0 14px;">可以尝试减少筛选标签、更换关键词，或点击下方按钮恢复全部 {{EMPTY_TOTAL}} 个项目。</p>
+        <button type="button" class="btn btn-primary" id="emptyResetBtn">显示全部模型</button>
+      </div>
+    </main>
+
+    <!-- Bottom Selection Guide & Compliance Alert -->
+    <section class="guide-section" aria-label="选型速查与合规提示">
+      <h2 class="section-title">工程选型速查指南</h2>
+      <div class="guide-grid">
+{{GUIDE_CARDS}}
+      </div>
+
+      <div class="compliance-banner">
+        {{COMPLIANCE_HTML}}
+      </div>
+
+      <div class="benchmark-bar" aria-label="权威评测榜单入口">
+        <div class="benchmark-info">
+          <strong>权威评测榜单与基准工具：</strong>选型前可结合人类盲测偏好（Elo）与客观指标（WER/CER、RTFx、TTFA、说话人相似度）交叉验证最新表现。
+        </div>
+        <div class="benchmark-links">
+{{BENCHMARK_LINKS}}
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      const tbody = document.getElementById("ttsTbody");
+      const allRows = Array.from(tbody.querySelectorAll("tr"));
+      allRows.forEach((row, idx) => {
+        row.dataset.index = String(idx + 1);
+      });
+      const searchInput = document.getElementById("searchInput");
+      const catButtons = Array.from(document.querySelectorAll(".cat-btn"));
+      const chipButtons = Array.from(document.querySelectorAll(".chip-btn"));
+      const resetBtn = document.getElementById("resetBtn");
+      const emptyResetBtn = document.getElementById("emptyResetBtn");
+      const exportCsvBtn = document.getElementById("exportCsvBtn");
+      const emptyState = document.getElementById("emptyState");
+
+      const statTotal = document.getElementById("statTotal");
+      const statCommercial = document.getElementById("statCommercial");
+      const statZeroShot = document.getElementById("statZeroShot");
+      const statCpuConc = document.getElementById("statCpuConc");
+      const statGpuConc = document.getElementById("statGpuConc");
+      const statZh = document.getElementById("statZh");
+
+      const sortNameTh = document.getElementById("sortNameTh");
+      const sortNameIcon = document.getElementById("sortNameIcon");
+      const sortLicenseTh = document.getElementById("sortLicenseTh");
+      const sortLicenseIcon = document.getElementById("sortLicenseIcon");
+
+      let activeCategory = "all";
+      const activeFlags = new Set();
+      let sortState = { key: "default", dir: "asc" };
+
+      function normalizeText(text) {
+        return (text || "").replace(/\s+/g, " ").trim();
+      }
+
+      function applyFilters() {
+        const keyword = normalizeText(searchInput.value).toLowerCase();
+        let visibleCount = 0;
+        let commercialCount = 0;
+        let zeroShotCount = 0;
+        let cpuConcCount = 0;
+        let gpuConcCount = 0;
+        let zhCount = 0;
+
+        allRows.forEach((row) => {
+          const catMatch = activeCategory === "all" || row.dataset.category === activeCategory;
+          let flagsMatch = true;
+          activeFlags.forEach((flag) => {
+            if (row.dataset[flag] !== "1") {
+              flagsMatch = false;
+            }
+          });
+
+          const rowText = normalizeText(row.textContent).toLowerCase();
+          const searchMatch = !keyword || rowText.includes(keyword);
+
+          const isVisible = catMatch && flagsMatch && searchMatch;
+          row.classList.toggle("hidden-row", !isVisible);
+
+          if (isVisible) {
+            visibleCount += 1;
+            if (row.dataset.commercial === "1") commercialCount += 1;
+            if (row.dataset.zeroshot === "1") zeroShotCount += 1;
+            if (row.dataset.cpuconc === "1") cpuConcCount += 1;
+            if (row.dataset.gpuconc === "1") gpuConcCount += 1;
+            if (row.dataset.zh === "1") zhCount += 1;
+          }
+        });
+
+        statTotal.textContent = String(visibleCount);
+        statCommercial.textContent = String(commercialCount);
+        statZeroShot.textContent = String(zeroShotCount);
+        statCpuConc.textContent = String(cpuConcCount);
+        statGpuConc.textContent = String(gpuConcCount);
+        statZh.textContent = String(zhCount);
+
+        emptyState.classList.toggle("visible", visibleCount === 0);
+      }
+
+      function sortRows(key) {
+        if (sortState.key === key) {
+          if (sortState.dir === "asc") {
+            sortState.dir = "desc";
+          } else {
+            sortState = { key: "default", dir: "asc" };
+          }
+        } else {
+          sortState = { key: key, dir: "asc" };
+        }
+
+        const sorted = [...allRows].sort((a, b) => {
+          if (sortState.key === "default") {
+            return Number(a.dataset.index) - Number(b.dataset.index);
+          }
+          if (sortState.key === "name") {
+            const cmp = (a.dataset.name || "").localeCompare(b.dataset.name || "", "en", { sensitivity: "base" });
+            return sortState.dir === "asc" ? cmp : -cmp;
+          }
+          if (sortState.key === "license") {
+            const rankA = Number(a.dataset.licenseRank || 9);
+            const rankB = Number(b.dataset.licenseRank || 9);
+            if (rankA !== rankB) {
+              return sortState.dir === "asc" ? rankA - rankB : rankB - rankA;
+            }
+            return Number(a.dataset.index) - Number(b.dataset.index);
+          }
+          return 0;
+        });
+
+        const fragment = document.createDocumentFragment();
+        sorted.forEach((row) => fragment.appendChild(row));
+        tbody.appendChild(fragment);
+
+        sortNameIcon.textContent = sortState.key === "name" ? (sortState.dir === "asc" ? "↑" : "↓") : "↕";
+        sortLicenseIcon.textContent = sortState.key === "license" ? (sortState.dir === "asc" ? "↑" : "↓") : "↕";
+      }
+
+      function resetAllFilters() {
+        searchInput.value = "";
+        activeCategory = "all";
+        activeFlags.clear();
+        catButtons.forEach((btn) => btn.classList.toggle("active", btn.dataset.category === "all"));
+        chipButtons.forEach((btn) => btn.classList.remove("active"));
+        if (sortState.key !== "default") {
+          sortState = { key: "license", dir: "desc" };
+          sortRows("license");
+        }
+        applyFilters();
+      }
+
+      function escapeCsvField(value) {
+        const str = String(value == null ? "" : value);
+        if (/[",\r\n]/.test(str)) {
+          return '"' + str.replace(/"/g, '""') + '"';
+        }
+        return str;
+      }
+
+      function exportVisibleToCsv() {
+        const headers = [
+          "模型 / 框架",
+          "出品方",
+          "分类路线",
+          "架构路线 & 参数量级",
+          "语言支持",
+          "声音克隆 & 微调/重训练",
+          "流式 & 硬件/并发特点",
+          "高并发支持",
+          "开源协议",
+          "核心亮点、局限与适用场景",
+          "开源仓库地址",
+          "说明文档链接",
+          "补充参考链接"
+        ];
+
+        const currentOrderRows = Array.from(tbody.querySelectorAll("tr")).filter(
+          (row) => !row.classList.contains("hidden-row")
+        );
+
+        const lines = [headers.map(escapeCsvField).join(",")];
+
+        currentOrderRows.forEach((row) => {
+          const cells = row.querySelectorAll("td");
+          const modelName = normalizeText(cells[0].querySelector(".model-name")?.textContent);
+          const modelOrg = normalizeText(cells[0].querySelector(".model-org")?.textContent);
+          const catTag = normalizeText(cells[0].querySelector(".cat-tag")?.textContent);
+          const archText = normalizeText(cells[1].textContent);
+          const langText = normalizeText(cells[2].textContent);
+          const cloneText = normalizeText(cells[3].textContent);
+          const streamText = normalizeText(cells[4].textContent);
+          const isCpuConc = row.dataset.cpuconc === "1";
+          const isGpuConc = row.dataset.gpuconc === "1";
+          const concurrencyLabel =
+            isCpuConc && isGpuConc
+              ? "CPU 高并发 / GPU 高并发"
+              : isCpuConc
+                ? "CPU 高并发"
+                : isGpuConc
+                  ? "GPU 高并发"
+                  : "常规并发";
+          const licenseText = normalizeText(cells[5].textContent);
+          const notesText = normalizeText(cells[6].textContent);
+
+          const repoLink = cells[7].querySelector('a[data-link-role="repo"]')?.getAttribute("href") || "";
+          const docLink = cells[7].querySelector('a[data-link-role="doc"]')?.getAttribute("href") || "";
+          const extraLinks = Array.from(cells[7].querySelectorAll('a[data-link-role="extra"]'))
+            .map((a) => a.getAttribute("href") || "")
+            .filter(Boolean)
+            .join(" ; ");
+
+          const record = [
+            modelName,
+            modelOrg,
+            catTag,
+            archText,
+            langText,
+            cloneText,
+            streamText,
+            concurrencyLabel,
+            licenseText,
+            notesText,
+            repoLink,
+            docLink,
+            extraLinks
+          ];
+          lines.push(record.map(escapeCsvField).join(","));
+        });
+
+        const csvContent = "\uFEFF" + lines.join("\r\n");
+        const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = "open_source_tts_models_comparison.csv";
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+
+      searchInput.addEventListener("input", applyFilters);
+
+      catButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeCategory = btn.dataset.category || "all";
+          catButtons.forEach((b) => b.classList.toggle("active", b === btn));
+          applyFilters();
+        });
+      });
+
+      chipButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const flag = btn.dataset.flag;
+          if (!flag) return;
+          if (activeFlags.has(flag)) {
+            activeFlags.delete(flag);
+            btn.classList.remove("active");
+          } else {
+            activeFlags.add(flag);
+            btn.classList.add("active");
+          }
+          applyFilters();
+        });
+      });
+
+      sortNameTh.addEventListener("click", () => sortRows("name"));
+      sortLicenseTh.addEventListener("click", () => sortRows("license"));
+      resetBtn.addEventListener("click", resetAllFilters);
+      emptyResetBtn.addEventListener("click", resetAllFilters);
+      exportCsvBtn.addEventListener("click", exportVisibleToCsv);
+
+      applyFilters();
+    })();
+  </script>
+</body>
+</html>

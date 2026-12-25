@@ -1,0 +1,4406 @@
+{
+  "meta": {
+    "badge": "开源语音合成（TTS）工程选型参考",
+    "title": "主流开源 TTS（语音合成）模型全景对比表",
+    "subtitle": "整理截至 2026 年主流开源 TTS 模型与推理框架（涵盖新一代语音大模型、高并发轻量 / CPU 模型、少样本微调工具与对话表现力模型），包含开源仓库与说明文档链接。",
+    "updated_at": "2026-12"
+  },
+  "categories": [
+    {
+      "id": "foundation",
+      "label": "新一代语音大模型 & 零样本克隆"
+    },
+    {
+      "id": "lightweight",
+      "label": "高并发 / 轻量 / CPU 端侧"
+    },
+    {
+      "id": "toolkit",
+      "label": "少样本微调 & 工业工具箱"
+    },
+    {
+      "id": "expressive",
+      "label": "对话与情感表现力"
+    }
+  ],
+  "models": [
+    {
+      "name": "Qwen3-TTS",
+      "display_name": "Qwen3-TTS",
+      "org": "阿里通义千问 (QwenLM)",
+      "category": "foundation",
+      "category_tag": "语音大模型 / 零样本",
+      "license_rank": 1,
+      "flags": {
+        "zh": true,
+        "zeroshot": true,
+        "finetune": true,
+        "cpuconc": false,
+        "gpuconc": true,
+        "streaming": true,
+        "commercial": true,
+        "isnew": false,
+        "updated": false
+      },
+      "architecture": {
+        "detail": "12Hz 语音 Tokenizer + Qwen3 双轨流式架构",
+        "hint": "参数量级：0.6B / 1.7B"
+      },
+      "language": {
+        "badges": [
+          {
+            "style": "green",
+            "text": "中文优秀"
+          }
+        ],
+        "detail": "支持 10+ 主流语言（中、英、日、韩等）",
+        "hint": ""
+      },
+      "cloning": {
+        "badges": [
+          {
+            "style": "blue",
+            "text": "3秒零样本克隆"
+          },
+          {
+            "style": "slate",
+            "text": "支持微调"
+          }
+        ],
+        "detail": "支持文本音色设计（Voice Design）与自定义音色微调",
+        "hint": ""
+      },
+      "concurrency": {
+        "badges": [
+          {
+            "style": "green",
+            "text": "双向极低延迟流式"
+          },
+          {
+            "style": "blue",
+            "text": "GPU 高并发"
+          }
+        ],
+        "detail": "配合 vLLM-Omni 首包延迟 ~100–150ms，需独立 GPU 加速",
+        "hint": ""
+      },
+      "license": {
+        "badges": [
+          {
+            "style": "green",
+            "text": "Apache 2.0"
+          }
+        ],
+        "detail": "",
+        "hint": "代码与权重均商用友好"
+      },
+      "notes": "实时语音对话、低延迟客服与音色设计标杆；对 CPU 裸跑不友好，需 GPU 服务化部署。",
+      "links": [
+        {
+          "role": "repo",
+          "label": "GitHub 开源仓库",
+          "url": "https://github.com/QwenLM/Qwen3-TTS"
+        },
+        {
+          "role": "doc",
+          "label": "HF 模型卡 & 文档",
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base"
+        }
+      ]
+    },
+    {
+      "name": "CosyVoice",
+      "display_name": "CosyVoice（含 v2 / Fun-CosyVoice 3）",
+      "org": "阿里通义实验室 (FunAudioLLM)",
+      "category": "foundation",
+      "category_tag": "语音大模型 / 零样本",
+      "license_rank": 1,
+      "flags": {
+        "zh": true,
+        "zeroshot": true,
+        "finetune": true,
+        "cpuconc": false,
+        "gpuconc": true,
+        "streaming": true,
+        "commercial": true,
+        "isnew": false,
+        "updated": false
+      },
+      "architecture": {
+        "detail": "LLM + 监督语义 Token + Flow Matching",
+        "hint": "参数量级：~0.5B"
+      },
+      "language": {
+        "badges": [
+          {
+            "style": "green",
+            "text": "中文极强"
+          }
+        ],
+        "detail": "中、英、日、韩 + 粤语、四川话等多种中文方言",
+        "hint": ""
+      },
+      "cloning": {
+        "badges": [
+          {
+            "style": "blue",
+            "text": "3秒零样本克隆"
+          },
+          {
+            "style": "slate",
+            "text": "支持 SFT 微调"
+          }
+        ],
+        "detail": "支持跨语种声音复刻、自然语言情感/方言指令控制",
+        "hint": ""
+      },
+      "concurrency": {
+        "badges": [
+          {
+            "style": "green",
+            "text": "原生双向流式"
+          },
+          {
+            "style": "blue",
+            "text": "GPU 高并发"
+          }
+        ],
+        "detail": "Docker / gRPC / FastAPI / vLLM 生态完善，首包延迟低",
+        "hint": ""
+      },
+      "license": {
+        "badges": [
+          {
+            "style": "green",
+            "text": "Apache 2.0"
+          }
+        ],
+        "detail": "",
+        "hint": "商用友好（部分旧子模块注意附带声明）"
+      },
+      "notes": "中文工业生产首选，方言、情感与指令控制稳健，容器化与工程工具链最成熟。",
+      "links": [
+        {
+          "role": "repo",
+          "label": "GitHub 开源仓库",
+          "url": "https://github.com/FunAudioLLM/CosyVoice"
+        },
+        {
+          "role": "doc",
+          "label": "官方项目主页",
+          "url": "https://funaudiollm.github.io/cosyvoice"
+        },
+        {
+          "role": "extra",
+          "label": "README 说明文档",
+          "url": "https://github.com/FunAudioLLM/CosyVoice#readme"
+        }
+      ]
+    },
+    {
+      "name": "IndexTTS / IndexTTS2",
+      "display_name": "IndexTTS / IndexTTS2",
+      "org": "哔哩哔哩 (IndexTeam)",
+      "category": "foundation",
+      "category_tag": "语音大模型 / 零样本",
+      "license_rank": 1,
+      "flags": {
+        "zh": true,
+        "zeroshot": true,
+        "finetune": false,
+        "cpuconc": false,
+        "gpuconc": true,
+        "streaming": false,
+        "commercial": true,
+        "isnew": false,
+        "updated": false
+      },
+      "architecture": {
+        "detail": "GPT 风格自回归 + 音色/情感解耦架构",
+        "hint": "参数量级：~1.5B 级"
+      },
+      "language": {
+        "badges": [
+          {
+            "style": "green",
+            "text": "中文极强"
+          }
+        ],
+        "detail": "中文深度优化 + 英文（拼音纠偏能力突出）",
+        "hint": ""
+      },
+      "cloning": {
+        "badges": [
+          {
+            "style": "blue",
+            "text": "3秒零样本克隆"
+          }
+        ],
+        "detail": "3秒短音频高相似度复刻；主打零样本与情感解耦控制",
+        "hint": ""
+      },
+      "concurrency": {
+        "badges": [
+          {
+            "style": "blue",
+            "text": "GPU 高并发 (vLLM)"
+          },
+          {
+            "style": "slate",
+            "text": "偏离线 / 流式封装"
+          }
+        ],
+        "detail": "配合 index-tts-vllm / vLLM-Omni 解耦 GPT 阶段，RTX 4090 单路 RTF ~0.1、~5GB 显存可扛 16+ 并发（高并发需优化下游 S2Mel/声码器瓶颈）",
+        "hint": ""
+      },
+      "license": {
+        "badges": [
+          {
+            "style": "green",
+            "text": "Apache 2.0"
+          }
+        ],
+        "detail": "",
+        "hint": "允许商业使用"
+      },
+      "notes": "中文多音字极稳，IndexTTS2 支持 7 种情感自由组合与精确时长控制，适合有声书与广播剧。",
+      "links": [
+        {
+          "role": "repo",
+          "label": "GitHub 开源仓库",
+          "url": "https://github.com/index-tts/index-tts"
+        },
+        {
+          "role": "doc",
+          "label": "IndexTTS-2 文档",
+          "url": "https://huggingface.co/IndexTeam/IndexTTS-2"
+        }
+      ]
+    },
+    {
+      "name": "Fish Speech",
+      "display_name": "Fish Speech（含 v1.5 / S2-Pro / Drama-3）",
+      "org": "Fish Audio",
+      "category": "foundation",
+      "category_tag": "语音大模型 / 零样本",
+      "license_rank": 2,
+      "flags": {
+        "zh": true,
+        "zeroshot": true,
+        "finetune": true,
+        "cpuconc": false,
+        "gpuconc": true,
+        "streaming": true,
+        "commercial": false,
+        "isnew": false,
+        "updated": true
+      },
+      "architecture": {
+        "detail": "双自回归 (Dual-AR) + 多码本 MTP 解码，44.1kHz",
+        "hint": "v1.5 (~0.5B) / S2-Pro (4B) / Drama-3 (35B MoE, 3B 激活)"
+      },
+      "language": {
+        "badges": [
+          {
+            "style": "green",
+            "text": "中文优秀 · 80+ 语言"
+          }
+        ],
+        "detail": "支持 [whisper] / [laughing] / [pause] 等句内控制标签",
+        "hint": ""
+      },
+      "cloning": {
+        "badges": [
+          {
+            "style": "blue",
+            "text": "~10秒零样本克隆"
+          },
+          {
+            "style": "slate",
+            "text": "支持 LoRA 微调"
+          }
+        ],
+        "detail": "Drama-3 支持 <|speaker:0|>~<|speaker:15|> 最多 16 角色剧场音频生成",
+        "hint": ""
+      },
+      "concurrency": {
+        "badges": [
+          {
+            "style": "green",
+            "text": "支持流式 API"
+          },
+          {
+            "style": "blue",
+            "text": "GPU 高并发 (SGLang/vLLM)"
+          }
+        ],
+        "detail": "配合 SGLang (RadixAttention 前缀缓存命中 86%–90%) / vLLM-Omni 吞吐可达 3,000+ tok/s、8 并发扩展 ~12×（Drama-3 需高显存）",
+        "hint": ""
+      },
+      "license": {
+        "badges": [
+          {
+            "style": "amber",
+            "text": "权重协议需核查"
+          }
+        ],
+        "detail": "代码 BSD-3-Clause；权重采用 Fish Audio 社区/研究许可",
+        "hint": "按年营收分级免费商用；旧版含 CC-BY-NC-SA-4.0"
+      },
+      "notes": "多语言出海与跨语种混读标杆，2026 年新增 S2-Pro 与 Drama-3 旗舰多角色长剧场版本；商用前请核查对应权重条款。",
+      "links": [
+        {
+          "role": "repo",
+          "label": "GitHub 开源仓库",
+          "url": "https://github.com/fishaudio/fish-speech"
+        },
+        {
+          "role": "doc",
+          "label": "Fish Audio 官方文档",
+          "url": "https://docs.fish.audio"
+        },
+        {
+          "role": "extra",
+          "label": "S2-Pro 模型卡",
+          "url": "https://huggingface.co/fishaudio/s2-pro"
+        },
+        {
+          "role": "extra",
+          "label": "Drama-3 模型卡",
+          "url": "https://huggingface.co/fishaudio/drama-3"
+        }
+      ]
+    },
+    {
+      "name": "F5-TTS",
+      "display_name": "F5-TTS",
+      "org": "开源社区 (SWivid)",
+      "category": "foundation",
+      "category_tag": "语音大模型 / 零样本",
+      "license_rank": 1,
+      "flags": {
+        "zh": true,
+        "zeroshot": true,
+        "finetune": true,
+        "cpuconc": false,
+        "gpuconc": true,
+        "streaming": true,
+        "commercial": true,
+        "isnew": false,
+        "updated": false
+      },
+      "architecture": {
+        "detail": "非自回归 Flow Matching + DiT + ConvNeXt",
+        "hint": "参数量级：~335M"
+      },
+      "language": {
+        "badges": [
+          {
+            "style": "green",
+            "text": "中文优秀"
+          }
+        ],
+        "detail": "中、英双语为主（社区已扩展多语种）",
+        "hint": ""
+      },
+      "cloning": {
+        "badges": [
+          {
+            "style": "blue",
+            "text": "零样本克隆"
+          },
+          {
+            "style": "slate",
+            "text": "支持微调"
+          }
+        ],
+        "detail": "社区微调脚本完善，无需音素对齐即可快速克隆",
+        "hint": ""
+      },
+      "concurrency": {
+        "badges": [
+          {
+            "style": "green",
+            "text": "支持流式封装"
+          },
+          {
+            "style": "blue",
+            "text": "GPU 高并发"
+          }
+        ],
+        "detail": "非自回归推理极快（低 RTF），Sway Sampling 加速明显",
+        "hint": ""
+      },
+      "license": {
+        "badges": [
+          {
+            "style": "green",
+            "text": "MIT"
+          }
+        ],
+        "detail": "",
+        "hint": "代码 MIT 宽松（权重商用建议核对训练数据合规）"
+      },
+      "notes": "结构简洁、克隆自然度高、二次开发友好；缺乏显式情感指令控制，长句需精细切分。",
+      "links": [
+        {
+          "role": "repo",
+          "label": "GitHub 开源仓库",
+          "url": "https://github.com/SWivid/F5-TTS"
+        },
+        {
+          "role": "doc",
+          "label": "HF 模型卡 & 说明",
+          "url": "https://huggingface.co/SWivid/F5-TTS"
+        }
+      ]
+    },
+    {
+      "name": "VoxCPM / VoxCPM2",
+      "display_name": "VoxCPM / VoxCPM2",
+      "org": "面壁智能 OpenBMB / 清华",
+      "category": "foundation",
+      "category_tag": "语音大模型 / 零样本",
+      "license_rank": 1,
+      "flags": {
+        "zh": true,
+        "zeroshot": true,
+        "finetune": true,
+        "cpuconc": false,
+        "gpuconc": true,
+        "streaming": true,
+        "commercial": true,
+        "isnew": false,
+        "updated": false
+      },
+      "architecture": {
+        "detail": "无 Tokenizer 端到端连续扩散自回归（MiniCPM 底座）",
+        "hint": "参数量级：0.5B / 2B"
+      },
+      "language": {
+        "badges": [
+          {
+            "style": "green",
+            "text": "中文极强"
+          }
+        ],
+        "detail": "中英原生百万小时核心语料，VoxCPM2 扩展至 30+ 语言",
+        "hint": ""
+      },
+      "cloning": {
+        "badges": [
+          {
+            "style": "blue",
+            "text": "零样本克隆"
+          },
+          {
+            "style": "slate",
+            "text": "支持微调"
+          }
+        ],
+        "detail": "支持参考音频零样本克隆、文本音色设计及风格标签",
+        "hint": ""
+      },
+      "concurrency": {
+        "badges": [
+          {
+            "style": "green",
+            "text": "48kHz 流式输出"
+          },
+          {
+            "style": "blue",
+            "text": "GPU 高并发"
+          }
+        ],
+        "detail": "输出录音棚级 48kHz 音频，支持 vLLM 等推理生态接入",
+        "hint": ""
+      },
+      "license": {
+        "badges": [
+          {
+            "style": "green",
+            "text": "Apache 2.0"
+          }
+        ],
+        "detail": "",
+        "hint": "开源商用友好"
+      },
+      "notes": "摒弃离散 Codec 避免音质损失，48kHz 高保真音质与中文韵律自然度表现突出。",
+      "links": [
+        {
+          "role": "repo",
+          "label": "GitHub 开源仓库",
+          "url": "https://github.com/OpenBMB/VoxCPM"
+        },
+        {
+          "role": "doc",
+          "label": "ReadTheDocs 官方文档",
+          "url": "https://voxcpm.readthedocs.io/"
+        }
+      ]
+    },
+    {
+      "name": "CuteTTS",
+      "display_name": "CuteTTS",
+      "org": "OPPO Mente Lab",
+      "category": "foundation",
+      "category_tag": "语音大模型 / 零样本",
+      "license_rank": 1,
+      "flags": {
+        "zh": true,
+        "zeroshot": true,
+        "finetune": false,
+        "cpuconc": false,
+        "gpuconc": true,
+        "streaming": true,
+        "commercial": true,
+        "isnew": false,
+        "updated": false
+      },
+      "architecture": {
+        "detail": "连续隐空间自回归（提供 Distill 蒸馏版）",
+        "hint": "参数量级：~230M"
+      },
+      "language": {
+        "badges": [
+          {
+            "style": "green",
+            "text": "中文良好"
+          }
+        ],
+        "detail": "中、英、法、德、西五语种",
+        "hint": ""
+      },
+      "cloning": {
+        "badges": [
+          {
+            "style": "blue",
+            "text": "高相似度零样本克隆"
+          }
+        ],
+        "detail": "在紧凑参数下实现高质量零样本音色复刻",
+        "hint": ""
+      },
+      "concurrency": {
+        "badges": [
+          {
+            "style": "green",
+            "text": "~40ms 超低首包流式"
+          },
+          {
+            "style": "blue",
+            "text": "GPU 高并发"
+          }
+        ],
+        "detail": "消费级 GPU 并发极高，Apple Silicon 端侧可流畅运行",
+        "hint": ""
+      },
+      "license": {
+        "badges": [
+          {
+            "style": "green",
+            "text": "Apache 2.0"
+          }
+        ],
+        "detail": "",
+        "hint": "商用友好"
+      },
+      "notes": "无离散编码伪影且体量紧凑，在低延迟交互与零样本克隆之间取得了出色平衡。",
+      "links": [
+        {
+          "role": "repo",
+          "label": "GitHub 开源仓库",
+          "url": "https://github.com/OPPO-Mente-Lab/CuteTTS"
+        },
+        {
+          "role": "doc",
+          "label": "README 说明文档",
+          "url": "https://github.com/OPPO-Mente-Lab/CuteTTS#readme"
+        }
+      ]
+    },
+    {
+      "name": "Spark-TTS",
+      "display_name": "Spark-TTS",
+      "org": "SparkAudio",
+      "category": "foundation",
+      "category_tag": "语音大模型 / 零样本",
+      "license_rank": 1,
+      "flags": {
+        "zh": true,
+        "zeroshot": true,
+        "finetune": false,
+        "cpuconc": false,
+        "gpuconc": true,
+        "streaming": false,
+        "commercial": true,
+        "isnew": false,
+        "updated": false
+      },
+      "architecture": {
+        "detail": "单流解耦 BiCodec + Qwen2.5 LLM 底座",
+        "hint": "参数量级：~0.5B"
+      },
+      "language": {
+        "badges": [
+          {
+            "style": "green",
+            "text": "中文优秀"
+          }
+        ],
+        "detail": "中文、英文双语",
+        "hint": ""
+      },
+      "cloning": {
+        "badges": [
+          {
+            "style": "blue",
+            "text": "零样本克隆"
+          }
+        ],
+        "detail": "支持参考音频克隆，且支持性别、音高、语速属性可控",
+        "hint": ""
+      },
+      "concurrency": {
+        "badges": [
+          {
+            "style": "blue",
+            "text": "GPU 高并发"
+          },
+          {
+            "style": "slate",
+            "text": "vLLM / Triton 加速"
+          }
+        ],
+        "detail": "社区支持 vLLM / Triton 加速，适合中英文 GPU 服务",
+        "hint": ""
+      },
+      "license": {
+        "badges": [
+          {
+            "style": "green",
+            "text": "Apache 2.0"
+          }
+        ],
+        "detail": "",
+        "hint": "商用友好"
+      },
+      "notes": "单流架构简洁，无需额外扩散声学模型即可直接从 LLM 产出高质量中英语音。",
+      "links": [
+        {
+          "role": "repo",
+          "label": "GitHub 开源仓库",
+          "url": "https://github.com/SparkAudio/Spark-TTS"
+        },
+        {
+          "role": "doc",
+          "label": "HF 模型卡 & 说明",
+          "url": "https://huggingface.co/SparkAudio/Spark-TTS-0.5B"
+        }
+      ]
+    },
+    {
+      "name": "MegaTTS3",
+      "display_name": "MegaTTS3",
+      "org": "字节跳动 (ByteDance)",
+      "category": "foundation",
+      "category_tag": "语音大模型 / 零样本",
+      "license_rank": 1,
+      "flags": {
+        "zh": true,
+        "zeroshot": true,
+        "finetune": false,
+        "cpuconc": false,
+        "gpuconc": false,
+        "streaming": false,
+        "commercial": true,
+        "isnew": false,
+        "updated": false
+      },
+      "architecture": {
+        "detail": "稀疏对齐 Latent Diffusion Transformer",
+        "hint": "参数量级：~0.45B"
+      },
+      "language": {
+        "badges": [
+          {
+            "style": "green",
+            "text": "中文优秀"
+          }
+        ],
+        "detail": "中文、英文（中英混读表现自然）",
+        "hint": ""
+      },
+      "cloning": {
+        "badges": [
+          {
+            "style": "blue",
+            "text": "零样本克隆"
+          }
+        ],
+        "detail": "支持零样本音色克隆与细粒度韵律、口音强度调节",
+        "hint": ""
+      },
+      "concurrency": {
+        "badges": [
+          {
+            "style": "slate",
+            "text": "GPU 推理"
+          }
+        ],
+        "detail": "中短文本韵律表现细腻，偏向 GPU 端生成服务",
+        "hint": ""
+      },
+      "license": {
+        "badges": [
+          {
+            "style": "green",
+            "text": "Apache 2.0"
+          }
+        ],
+        "detail": "",
+        "hint": "部分音色编码组件需按官方指引合规使用"
+      },
+      "notes": "口音迁移和韵律控制出色，中英混读自然；克隆需遵循官方 WaveVAE 音色特征提取规范。",
+      "links": [
+        {
+          "role": "repo",
+          "label": "GitHub 开源仓库",
+          "url": "https://github.com/bytedance/MegaTTS3"
+        },
+        {
+          "role": "doc",
+          "label": "HF 模型卡 & 说明",
+          "url": "https://huggingface.co/ByteDance/MegaTTS3"
+        }
+      ]
+    },
+    {
+      "name": "Zonos (v0.1 / ZONOS2)",
+      "display_name": "Zonos（v0.1 / ZONOS2）",
+      "org": "Zyphra",
+      "category": "foundation",
+      "category_tag": "语音大模型 / 零样本",
+      "license_rank": 1,
+      "flags": {
+        "zh": true,
+        "zeroshot": true,
+        "finetune": false,
+        "cpuconc": false,
+        "gpuconc": false,
+        "streaming": true,
+        "commercial": true,
+        "isnew": false,
+        "updated": false
+      },
+      "architecture": {
+        "detail": "Transformer / Hybrid (v0.1, 1.6B) 及稀疏 MoE (ZONOS2, 8B / 900M 激活)",
+        "hint": ""
+      },
+      "language": {
+        "badges": [
+          {
+            "style": "green",
+            "text": "中文一线支持"
+          }
+        ],
+        "detail": "英、日、中、法、德等主流语种",
+        "hint": ""
+      },
+      "cloning": {
+        "badges": [
+          {
+            "style": "blue",
+            "text": "2–30秒零样本克隆"
+          }
+        ],
+        "detail": "支持 8 维情感向量、语速、音高及耳语音频前缀控制",
+        "hint": ""
+      },
+      "concurrency": {
+        "badges": [
+          {
+            "style": "green",
+            "text": "44.1kHz 流式"
+          },
+          {
+            "style": "slate",
+            "text": "GPU 部署"
+          }
+        ],
+        "detail": "MoE 轻量激活版本推理速度较快，音质采样率高",
+        "hint": ""
+      },
+      "license": {
+        "badges": [
+          {
+            "style": "green",
+            "text": "Apache 2.0"
+          }
+        ],
+        "detail": "",
+        "hint": "权重 Apache 2.0 商用友好"
+      },
+      "notes": "声学与情绪控制维度极为丰富、音质高，适合配音、播客与高表现力多媒体内容（超轻量高并发的 ZONOS3-Mini 见下方独立条目）。",
+      "links": [
+        {
+          "role": "repo",
+          "label": "GitHub 开源仓库",
+          "url": "https://github.com/Zyphra/Zonos"
+        },
+        {
+          "role": "doc",
+          "label": "README 说明文档",
+          "url": "https://github.com/Zyphra/Zonos#readme"
+        }
+      ]
+    },
+    {
+      "name": "ZONOS3-Mini",
+      "display_name": "ZONOS3-Mini",
+      "org": "Zyphra",
+      "category": "foundation",
+      "category_tag": "语音大模型 / 轻量 MoE",
+      "license_rank": 1,
+      "flags": {
+        "zh": true,
+        "zeroshot": true,
+        "finetune": false,
+        "cpuconc": false,
+        "gpuconc": true,
+        "streaming": true,
+        "commercial": true,
+        "isnew": true,
+        "updated": false
+      },
+      "architecture": {
+        "detail": "11 层 Gated-DeltaNet + 全局注意力 (4:1) 稀疏 MoE + ZAC-1 (15Hz → 44.1kHz)",
+        "hint": "总参数 ~886M，单 Token 仅激活 ~100M"
+      },
+      "language": {
+        "badges": [
+          {
+            "style": "green",
+            "text": "中文可用 · 43 种语言"
+          }
+        ],
+        "detail": "覆盖欧亚主流语种，ZTTS2-Eval 多语种 WER ~6.7%–7.8%",
+        "hint": ""
+      },
+      "cloning": {
+        "badges": [
+          {
+            "style": "blue",
+            "text": "零样本声音克隆"
+          }
+        ],
+        "detail": "44.1kHz 高保真因果流式输出",
+        "hint": ""
+      },
+      "concurrency": {
+        "badges": [
+          {
+            "style": "green",
+            "text": "~80ms 首包流式"
+          },
+          {
+            "style": "blue",
+            "text": "GPU 高并发 (mini-sglang)"
+          }
+        ],
+        "detail": "官方自带 mini-sglang 动态批处理（H100 峰值 ~457× 实时）、ggml / MLX / WebGPU 后端；GGUF 最低仅 ~1.16GB",
+        "hint": ""
+      },
+      "license": {
+        "badges": [
+          {
+            "style": "green",
+            "text": "Apache 2.0"
+          }
+        ],
+        "detail": "",
+        "hint": "代码 MIT / 权重 Apache 2.0，商用友好"
+      },
+      "notes": "高音质 44.1kHz + 极高单卡 GPU 并发兼顾的标杆，端侧笔记本与浏览器亦可单路实时运行；中文细节建议实测对比。",
+      "links": [
+        {
+          "role": "repo",
+          "label": "GitHub 开源仓库",
+          "url": "https://github.com/Zyphra/ZONOS3-Mini"
+        },
+        {
+          "role": "doc",
+          "label": "HF 模型卡 & 说明",
+          "url": "https://huggingface.co/Zyphra/ZONOS3-Mini"
+        }
+      ]
+    },
+    {
+      "name": "Higgs Audio",
+      "display_name": "Higgs Audio（含 v2 / v3）",
+      "org": "Boson AI",
+      "category": "foundation",
+      "category_tag": "语音大模型 / 零样本",
+      "license_rank": 2,
+      "flags": {
+        "zh": true,
+        "zeroshot": true,
+        "finetune": false,
+        "cpuconc": false,
+        "gpuconc": false,
+        "streaming": true,
+        "commercial": false,
+        "isnew": false,
+        "updated": false
+      },
+      "architecture": {
+        "detail": "对话式多模态音频基础模型",
+        "hint": "参数量级：3B / 4B"
+      },
+      "language": {
+        "badges": [
+          {
+            "style": "green",
+            "text": "含流畅中文 · 100+ 语言"
+          }
+        ],
+        "detail": "多语种对话场景覆盖广",
+        "hint": ""
+      },
+      "cloning": {
+        "badges": [
+          {
+            "style": "blue",
+            "text": "短音频零样本克隆"
+          }
+        ],
+        "detail": "支持文本流内嵌控制标签（句中停顿、情绪、音效切换）",
+        "hint": ""
+      },
+      "concurrency": {
+        "badges": [
+          {
+            "style": "green",
+            "text": "实时对话流式"
+          },
+          {
+            "style": "slate",
+            "text": "高显存 GPU"
+          }
+        ],
+        "detail": "面向实时交互对话优化（24kHz），3B–4B 体量对显存要求较高",
+        "hint": ""
+      },
+      "license": {
+        "badges": [
+          {
+            "style": "amber",
+            "text": "Open Weights"
+          }
+        ],
+        "detail": "",
+        "hint": "Boson AI 开源权重许可，商用前需查阅条款"
+      },
+      "notes": "专为实时互动语音对话设计，句中动态调控语气和音效表现抢眼，硬件门槛相对较高。",
+      "links": [
+        {
+          "role": "repo",
+          "label": "GitHub 开源仓库",
+          "url": "https://github.com/boson-ai/higgs-audio"
+        },
+        {
+          "role": "doc",
+          "label": "HF 模型卡 & 说明",
+          "url": "https://huggingface.co/bosonai/higgs-audio-v3-tts-4b"
+        }
+      ]
+    },
+    {
+      "name": "NVIDIA Magpie-TTS",
+      "display_name": "NVIDIA Magpie-TTS（Multilingual）",
+      "org": "NVIDIA (NeMo)",
+      "category": "foundation",
+      "category_tag": "语音大模型 / 企业级",
+      "license_rank": 2,
+      "flags": {
+        "zh": false,
+        "zeroshot": false,
+        "finetune": true,
+        "cpuconc": false,
+        "gpuconc": true,
+        "streaming": true,
+        "commercial": true,
+        "isnew": false,
+        "updated": false
+      },
+      "architecture": {
+        "detail": "Transformer + NanoCodec + 单调对齐约束",
+        "hint": "参数量级：~357M"
+      },
+      "language": {
+        "badges": [
+          {
+            "style": "slate",
+            "text": "中文需自扩展"
+          }
+        ],
+        "detail": "内置 9–12 种多语种（英、西、法、德、日、韩、印、阿等）",
+        "hint": ""
+      },
+      "cloning": {
+        "badges": [
+          {
+            "style": "slate",
+            "text": "支持 NeMo 微调"
+          }
+        ],
+        "detail": "支持基于 NeMo 框架进行多说话人定制与微调训练",
+        "hint": ""
+      },
+      "concurrency": {
+        "badges": [
+          {
+            "style": "green",
+            "text": "低延迟流式"
+          },
+          {
+            "style": "blue",
+            "text": "GPU 高并发"
+          },
+          {
+            "style": "slate",
+            "text": "NeMo / TensorRT"
+          }
+        ],
+        "detail": "采用 CTC/注意先验单调对齐，抗跳字、复读幻觉能力极强",
+        "hint": ""
+      },
+      "license": {
+        "badges": [
+          {
+            "style": "amber",
+            "text": "NVIDIA Open Model License"
+          }
+        ],
+        "detail": "",
+        "hint": "允许商业使用，企业法务合规条款清晰"
+      },
+      "notes": "极低幻觉率与明确的企业合规性，适合多语种实时语音 Agent 与海外企业级生产部署。",
+      "links": [
+        {
+          "role": "repo",
+          "label": "NeMo 开源仓库",
+          "url": "https://github.com/NVIDIA/NeMo"
+        },
+        {
+          "role": "doc",
+          "label": "HF 模型卡 & 说明",
+          "url": "https://huggingface.co/nvidia/magpie_tts_multilingual_357m"
+        },
+        {
+          "role": "extra",
+          "label": "NeMo 官方文档",
+          "url": "https://docs.nvidia.com/nemo-framework"
+        }
+      ]
+    },
+    {
+      "name": "FireRedTTS2 / FireRedTTS3",
+      "display_name": "FireRedTTS2 / FireRedTTS3",
+      "org": "小红书 FireRedTeam",
+      "category": "foundation",
+      "category_tag": "语音大模型 / 零样本",
+      "license_rank": 1,
+      "flags": {
+        "zh": true,
+        "zeroshot": true,
+        "finetune": true,
+        "cpuconc": false,
+        "gpuconc": false,
+        "streaming": true,
+        "commercial": true,
+        "isnew": true,
+        "updated": false
+      },
+      "architecture": {
+        "detail": "语义感知语音 Tokenizer + 语言模型基座 + 两阶段波形生成",
+        "hint": ""
+      },
+      "language": {
+        "badges": [
+          {
+            "style": "green",
+            "text": "中文极强 · 21 种方言"
+          }
+        ],
+        "detail": "支持多语言与 21 种中文方言",
+        "hint": ""
+      },
+      "cloning": {
+        "badges": [
+          {
+            "style": "blue",
+            "text": "零样本克隆"
+          },
+          {
+            "style": "green",
+            "text": "少样本适配 / 指令微调"
+          }
+        ],
+        "detail": "支持录音棚级少样本音色适配及指令对话微调",
+        "hint": ""
+      },
+      "concurrency": {
+        "badges": [
+          {
+            "style": "green",
+            "text": "长时流式对话"
+          },
+          {
+            "style": "slate",
+            "text": "GPU 部署"
+          }
+        ],
+        "detail": "面向长时流式与多说话人播客/对话合成优化",
+        "hint": ""
+      },
+      "license": {
+        "badges": [
+          {
+            "style": "green",
+            "text": "Apache 2.0"
+          }
+        ],
+        "detail": "",
+        "hint": "商用友好"
+      },
+      "notes": "小红书开源工业级基座 TTS，兼顾方言覆盖、长对话流式与高保真克隆。",
+      "links": [
+        {
+          "role": "repo",
+          "label": "GitHub 开源仓库",
+          "url": "https://github.com/FireRedTeam/FireRedTTS3"
+        },
+        {
+          "role": "doc",
+          "label": "HF 模型卡 & 说明",
+          "url": "https://huggingface.co/FireRedTeam/FireRedTTS3"
+        },
+        {
+          "role": "extra",
+          "label": "FireRedTTS2 仓库",
+          "url": "https://github.com/FireRedTeam/FireRedTTS2"
+        }
+      ]
+    },
+    {
+      "name": "OmniVoice",
+      "display_name": "OmniVoice",
+      "org": "Next-gen Kaldi (k2-fsa)",
+      "category": "foundation",
+      "category_tag": "语音大模型 / 零样本",
+      "license_rank": 2,
+      "flags": {
+        "zh": true,
+        "zeroshot": true,
+        "finetune": false,
+        "cpuconc": false,
+        "gpuconc": true,
+        "streaming": false,
+        "commercial": false,
+        "isnew": true,
+        "updated": false
+      },
+      "architecture": {
+        "detail": "单阶段非自回归扩散语言模型（双向 Transformer 直接映射到多码本声学 Token）",
+        "hint": "参数量级：~0.6B"
+      },
+      "language": {
+        "badges": [
+          {
+            "style": "green",
+            "text": "中文优秀 · 600+ 语种"
+          }
+        ],
+        "detail": "覆盖 600+ 语言与方言，含普通话及中文方言",
+        "hint": ""
+      },
+      "cloning": {
+        "badges": [
+          {
+            "style": "blue",
+            "text": "零样本声音克隆"
+          },
+          {
+            "style": "slate",
+            "text": "文本音色设计"
+          }
+        ],
+        "detail": "支持参考音频零样本克隆及 Voice Design 文本控声",
+        "hint": ""
+      },
+      "concurrency": {
+        "badges": [
+          {
+            "style": "blue",
+            "text": "GPU 批量高并发"
+          },
+          {
+            "style": "slate",
+            "text": "~40× 实时 NAR"
+          }
+        ],
+        "detail": "单卡 GPU 推理可达 ~40× 实时，官方原生提供分布式批处理工具 omnivoice-infer-batch（偏批量高吞吐，原生块流式较复杂）",
+        "hint": ""
+      },
+      "license": {
+        "badges": [
+          {
+            "style": "amber",
+            "text": "权重许可需核查"
+          }
+        ],
+        "detail": "",
+        "hint": "代码 Apache 2.0；预训练权重需核查对应 Checkpoint 条款"
+      },
+      "notes": "摒弃两阶段级联瓶颈，超广 600+ 语种与方言覆盖，适合超多语种零样本克隆。",
+      "links": [
+        {
+          "role": "repo",
+          "label": "GitHub 开源仓库",
+          "url": "https://github.com/k2-fsa/OmniVoice"
+        },
+        {
+          "role": "doc",
+          "label": "HF 模型卡 & 说明",
+          "url": "https://huggingface.co/k2-fsa/OmniVoice"
+        }
+      ]
+    },
+    {
+      "name": "ZipVoice",
+      "display_name": "ZipVoice（含 Distill / Dialog）",
+      "org": "Next-gen Kaldi (k2-fsa)",
+      "category": "foundation",
+      "category_tag": "语音大模型 / 轻量克隆",
+      "license_rank": 1,
+      "flags": {
+        "zh": true,
+        "zeroshot": true,
+        "finetune": true,
+        "cpuconc": false,
+        "gpuconc": true,
+        "streaming": false,
+        "commercial": true,
+        "isnew": true,
+        "updated": false
+      },
+      "architecture": {
+        "detail": "基于 Zipformer 的紧凑非自回归 Flow Matching",
+        "hint": "提供蒸馏极速版 ZipVoice-Distill 与双人对话版 ZipVoice-Dialog"
+      },
+      "language": {
+        "badges": [
+          {
+            "style": "green",
+            "text": "中文良好"
+          }
+        ],
+        "detail": "中英双语（Emilia 等大规模语料训练）",
+        "hint": ""
+      },
+      "cloning": {
+        "badges": [
+          {
+            "style": "blue",
+            "text": "跨语种零样本克隆"
+          },
+          {
+            "style": "slate",
+            "text": "支持微调 / 双人对话"
+          }
+        ],
+        "detail": "单人跨语种克隆、支持微调训练与双人对话合成",
+        "hint": ""
+      },
+      "concurrency": {
+        "badges": [
+          {
+            "style": "blue",
+            "text": "GPU 高并发"
+          },
+          {
+            "style": "slate",
+            "text": "非自回归极速推理"
+          }
+        ],
+        "detail": "蒸馏版显存与计算开销显著低于重型 DiT 模型",
+        "hint": ""
+      },
+      "license": {
+        "badges": [
+          {
+            "style": "green",
+            "text": "Apache 2.0"
+          }
+        ],
+        "detail": "",
+        "hint": "商用友好"
+      },
+      "notes": "把轻量高效的 Zipformer 引入 Flow Matching 零样本 TTS，兼顾克隆速度与部署成本。",
+      "links": [
+        {
+          "role": "repo",
+          "label": "GitHub 开源仓库",
+          "url": "https://github.com/k2-fsa/ZipVoice"
+        },
+        {
+          "role": "doc",
+          "label": "HF 模型卡 & 说明",
+          "url": "https://huggingface.co/k2-fsa/ZipVoice"
+        }
+      ]
+    },
+    {
+      "name": "MaskGCT",
+      "display_name": "MaskGCT",
+      "org": "Amphion / OpenMMLab",
+      "category": "foundation",
+      "category_tag": "语音大模型 / 零样本",
+      "license_rank": 1,
+      "flags": {
+        "zh": true,
+        "zeroshot": true,
+        "finetune": true,
+        "cpuconc": false,
+        "gpuconc": false,
+        "streaming": false,
+        "commercial": true,
+        "isnew": true,
+        "updated": false
+      },
+      "architecture": {
+        "detail": "全非自回归掩码生成编解码 Transformer（语义 Token → 声学 Token，免显式对齐与时长预测）",
+        "hint": ""
+      },
+      "language": {
+        "badges": [
+          {
+            "style": "green",
+            "text": "中文良好"
+          }
+        ],
+        "detail": "中、英等多语言跨语种合成（基于 Emilia 数据体系）",
+        "hint": ""
+      },
+      "cloning": {
+        "badges": [
+          {
+            "style": "blue",
+            "text": "高保真零样本克隆"
+          },
+          {
+            "style": "slate",
+            "text": "支持训练微调"
+          }
+        ],
+        "detail": "依托 Amphion 工具链支持自定义训练与微调",
+        "hint": ""
+      },
+      "concurrency": {
+        "badges": [
+          {
+            "style": "slate",
+            "text": "NAR 并行解码 / GPU"
+          }
+        ],
+        "detail": "非自回归并行生成，无需强制对齐预处理",
+        "hint": ""
+      },
+      "license": {
+        "badges": [
+          {
+            "style": "green",
+            "text": "MIT"
+          }
+        ],
+        "detail": "",
+        "hint": "商用友好"
+      },
+      "notes": "彻底消除传统音素时长预测与强制对齐依赖，生成质量与跨语种相似度出色。",
+      "links": [
+        {
+          "role": "repo",
+          "label": "MaskGCT 代码目录",
+          "url": "https://github.com/open-mmlab/Amphion/tree/main/models/tts/maskgct"
+        },
+        {
+          "role": "doc",
+          "label": "HF 模型卡 & 说明",
+          "url": "https://huggingface.co/amphion/MaskGCT"
+        },
+        {
+          "role": "extra",
+          "label": "Amphion 完整工具箱",
+          "url": "https://github.com/open-mmlab/Amphion"
+        }
+      ]
+    },
+    {
+      "name": "Llasa",
+      "display_name": "Llasa（1B / 3B / 8B & Llasa+）",
+      "org": "港科大 HKUSTAudio",
+      "category": "foundation",
+      "category_tag": "语音大模型 / 零样本",
+      "license_rank": 3,
+      "flags": {
+        "zh": true,
+        "zeroshot": true,
+        "finetune": true,
+        "cpuconc": false,
+        "gpuconc": false,
+        "streaming": true,
+        "commercial": false,
+        "isnew": true,
+        "updated": false
+      },
+      "architecture": {
+        "detail": "Llama 架构 + X-Codec2 单层离散向量量化 Token",
+        "hint": "1B / 3B / 8B；Llasa+ 引入 MTP 多词预测"
+      },
+      "language": {
+        "badges": [
+          {
+            "style": "green",
+            "text": "中文优秀"
+          }
+        ],
+        "detail": "中英双语原生海量语音语料训练",
+        "hint": ""
+      },
+      "cloning": {
+        "badges": [
+          {
+            "style": "blue",
+            "text": "零样本克隆"
+          },
+          {
+            "style": "slate",
+            "text": "开源训练/微调脚本"
+          }
+        ],
+        "detail": "社区支持 GGUF / GRPO 训练与推理适配",
+        "hint": ""
+      },
+      "concurrency": {
+        "badges": [
+          {
+            "style": "green",
+            "text": "Llasa+ 流式 MTP"
+          },
+          {
+            "style": "slate",
+            "text": "1B–8B GPU 推理"
+          }
+        ],
+        "detail": "多 Token 预测大幅降低首包延迟与解码耗时",
+        "hint": ""
+      },
+      "license": {
+        "badges": [
+          {
+            "style": "red",
+            "text": "CC-BY-NC-4.0（仅非商用）"
+          }
+        ],
+        "detail": "",
+        "hint": "严禁直接用于商业场景"
+      },
+      "notes": "将语音合成统一为标准单层 LLM Next-Token 预测并验证缩放定律；注意不可直接商用。",
+      "links": [
+        {
+          "role": "repo",
+          "label": "训练代码仓库",
+          "url": "https://github.com/zhenye234/LLaSA_training"
+        },
+        {
+          "role": "doc",
+          "label": "HF 模型卡 (3B)",
+          "url": "https://huggingface.co/HKUSTAudio/Llasa-3B"
+        }
+      ]
+    },
+    {
+      "name": "Kyutai TTS 1.6B",
+      "display_name": "Kyutai TTS 1.6B（Delayed Streams）",
+      "org": "Kyutai Labs",
+      "category": "foundation",
+      "category_tag": "语音大模型 / 零样本",
+      "license_rank": 1,
+      "flags": {
+        "zh": false,
+        "zeroshot": true,
+        "finetune": false,
+        "cpuconc": false,
+        "gpuconc": false,
+        "streaming": true,
+        "commercial": true,
+        "isnew": true,
+        "updated": false
+      },
+      "architecture": {
+        "detail": "延迟流建模（Delayed-Streams Modeling，Unmute 实时对话系统底座）",
+        "hint": "参数量级：1.6B"
+      },
+      "language": {
+        "badges": [
+          {
+            "style": "slate",
+            "text": "英 / 法（无原生中文）"
+          }
+        ],
+        "detail": "专注英文与法文低延迟实时对话",
+        "hint": ""
+      },
+      "cloning": {
+        "badges": [
+          {
+            "style": "blue",
+            "text": "零样本音色克隆"
+          }
+        ],
+        "detail": "支持参考音色克隆",
+        "hint": ""
+      },
+      "concurrency": {
+        "badges": [
+          {
+            "style": "green",
+            "text": "极低延迟实时流式"
+          },
+          {
+            "style": "slate",
+            "text": "GPU 驻留 / Docker"
+          }
+        ],
+        "detail": "支持文本流输入边生成边播报，社区 Docker 生态完善",
+        "hint": ""
+      },
+      "license": {
+        "badges": [
+          {
+            "style": "green",
+            "text": "CC BY 4.0"
+          }
+        ],
+        "detail": "",
+        "hint": "允许商用（需保留署名）"
+      },
+      "notes": "专为全双工实时对话 LLM 设计，英法流式延迟极低。",
+      "links": [
+        {
+          "role": "repo",
+          "label": "GitHub 开源仓库",
+          "url": "https://github.com/kyutai-labs/delayed-streams-modeling"
+        },
+        {
+          "role": "doc",
+          "label": "HF 模型卡 & 说明",
+          "url": "https://huggingface.co/kyutai/tts-1.6b-en_fr"
+        }
+      ]
+    },
+    {
+      "name": "VibeVoice-Realtime-0.5B",
+      "display_name": "VibeVoice-Realtime-0.5B",
+      "org": "Microsoft 微软",
+      "category": "foundation",
+      "category_tag": "语音大模型 / 实时流式",
+      "license_rank": 1,
+      "flags": {
+        "zh": false,
+        "zeroshot": true,
+        "finetune": false,
+        "cpuconc": false,
+        "gpuconc": true,
+        "streaming": true,
+        "commercial": true,
+        "isnew": true,
+        "updated": false
+      },
+      "architecture": {
+        "detail": "精简纯声学 7.5Hz Tokenizer + 流式文本输入扩散解码（移除语义 Tokenizer）",
+        "hint": "参数量级：0.5B"
+      },
+      "language": {
+        "badges": [
+          {
+            "style": "slate",
+            "text": "英文为主"
+          }
+        ],
+        "detail": "开箱以英文为主，含部分实验性多语种预设",
+        "hint": ""
+      },
+      "cloning": {
+        "badges": [
+          {
+            "style": "blue",
+            "text": "音频提示克隆"
+          }
+        ],
+        "detail": "面向实时流式语音代理优化",
+        "hint": ""
+      },
+      "concurrency": {
+        "badges": [
+          {
+            "style": "green",
+            "text": "~300ms 首包流式"
+          },
+          {
+            "style": "blue",
+            "text": "GPU 高并发 (Triton/TRT-LLM)"
+          }
+        ],
+        "detail": "适配 Triton 与 TensorRT-LLM（如 L20 GPU 高并发部署），社区亦有 .NET/ONNX 封装",
+        "hint": ""
+      },
+      "license": {
+        "badges": [
+          {
+            "style": "green",
+            "text": "MIT"
+          }
+        ],
+        "detail": "",
+        "hint": "代码与权重均 MIT，商用友好"
+      },
+      "notes": "微软 VibeVoice 家族专攻低延迟实时交互与 GPU 高并发服务的 0.5B 精简版。",
+      "links": [
+        {
+          "role": "repo",
+          "label": "GitHub 开源仓库",
+          "url": "https://github.com/microsoft/VibeVoice"
+        },
+        {
+          "role": "doc",
+          "label": "HF 模型卡 (0.5B)",
+          "url": "https://huggingface.co/microsoft/VibeVoice-Realtime-0.5B"
+        }
+      ]
+    },
+    {
+      "name": "Kokoro",
+      "display_name": "Kokoro（Kokoro-82M）",
+      "org": "hexgrad",
+      "category": "lightweight",
+      "category_tag": "高并发 / CPU 轻量",
+      "license_rank": 1,
+      "flags": {
+        "zh": true,
+        "zeroshot": false,
+        "finetune": true,
+        "cpuconc": true,
+        "gpuconc": true,
+        "streaming": true,
+        "commercial": true,
+        "isnew": false,
+        "updated": false
+      },
+      "architecture": {
+        "detail": "轻量化 Transformer 声学模型（借鉴 StyleTTS2 思路）",
+        "hint": "参数量级：82M"
+      },
+      "language": {
+        "badges": [
+          {
+            "style": "green",
+            "text": "含中文 · 英文顶级"
+          }
+        ],
+        "detail": "约 8 种语言（英、中、日、法、西等，英文自然度极高）",
+        "hint": ""
+      },
+      "cloning": {
+        "badges": [
+          {
+            "style": "slate",
+            "text": "无零样本克隆"
+          },
+          {
+            "style": "slate",
+            "text": "支持再训练"
+          }
+        ],
+        "detail": "内置 54+ 音色，支持音色插值混合及自备数据集再训练",
+        "hint": ""
+      },
+      "concurrency": {
+        "badges": [
+          {
+            "style": "green",
+            "text": "CPU 高并发"
+          },
+          {
+            "style": "green",
+            "text": "GPU 高并发"
+          },
+          {
+            "style": "slate",
+            "text": "支持流式"
+          }
+        ],
+        "detail": "ONNX / Kokoro-FastAPI / Go 运行时生态成熟，低端 GPU 与 CPU 表现优异",
+        "hint": ""
+      },
+      "license": {
+        "badges": [
+          {
+            "style": "green",
+            "text": "Apache 2.0"
+          }
+        ],
+        "detail": "",
+        "hint": "商用友好"
+      },
+      "notes": "以 82M 超小体积换取接近大模型的自然度，高吞吐在线播报性价比之王。",
+      "links": [
+        {
+          "role": "repo",
+          "label": "GitHub 开源仓库",
+          "url": "https://github.com/hexgrad/kokoro"
+        },
+        {
+          "role": "doc",
+          "label": "HF 模型卡 & 说明",
+          "url": "https://huggingface.co/hexgrad/Kokoro-82M"
+        }
+      ]
+    },
+    {
+      "name": "Piper",
+      "display_name": "Piper（OHF-Voice / Rhasspy）",
+      "org": "Rhasspy / Open Home Foundation",
+      "category": "lightweight",
+      "category_tag": "高并发 / CPU 轻量",
+      "license_rank": 3,
+      "flags": {
+        "zh": true,
+        "zeroshot": false,
+        "finetune": true,
+        "cpuconc": true,
+        "gpuconc": true,
+        "streaming": true,
+        "commercial": false,
+        "isnew": false,
+        "updated": false
+      },
+      "architecture": {
+        "detail": "基于 VITS 的极致轻量 ONNX 端到端模型（C++ / Python）",
+        "hint": "参数量级：~15M–60M"
+      },
+      "language": {
+        "badges": [
+          {
+            "style": "green",
+            "text": "含中文音色模型"
+          }
+        ],
+        "detail": "30+ 语言（含普通话及大量多语种预训练音色包）",
+        "hint": ""
+      },
+      "cloning": {
+        "badges": [
+          {
+            "style": "slate",
+            "text": "无零样本克隆"
+          },
+          {
+            "style": "green",
+            "text": "支持重训练定制"
+          }
+        ],
+        "detail": "不支持零样本复刻，但可针对固定专属音色重新训练导出 ONNX",
+        "hint": ""
+      },
+      "concurrency": {
+        "badges": [
+          {
+            "style": "green",
+            "text": "CPU 高并发"
+          },
+          {
+            "style": "green",
+            "text": "GPU 高并发"
+          },
+          {
+            "style": "slate",
+            "text": "树莓派超实时"
+          }
+        ],
+        "detail": "支持流式输出，内存占用极低，适合大规模 CPU 容器横向扩展",
+        "hint": ""
+      },
+      "license": {
+        "badges": [
+          {
+            "style": "red",
+            "text": "新分支 GPL-3.0"
+          }
+        ],
+        "detail": "原版 rhasspy/piper 为 MIT；新维护分支 piper1-gpl 为 GPL-3.0",
+        "hint": "另需注意单音色模型数据协议"
+      },
+      "notes": "边缘设备、离线播报、CPU 集群高并发固定音色播报利器；闭源商用建议评估原 MIT 分支或隔离进程调用。",
+      "links": [
+        {
+          "role": "repo",
+          "label": "OHF 新维护仓库",
+          "url": "https://github.com/OHF-Voice/piper1-gpl"
+        },
+        {
+          "role": "doc",
+          "label": "README 说明文档",
+          "url": "https://github.com/OHF-Voice/piper1-gpl#readme"
+        },
+        {
+          "role": "extra",
+          "label": "原版仓库 (MIT)",
+          "url": "https://github.com/rhasspy/piper"
+        }
+      ]
+    },
+    {
+      "name": "MeloTTS",
+      "display_name": "MeloTTS",
+      "org": "MyShell AI",
+      "category": "lightweight",
+      "category_tag": "高并发 / CPU 轻量",
+      "license_rank": 1,
+      "flags": {
+        "zh": true,
+        "zeroshot": false,
+        "finetune": true,
+        "cpuconc": true,
+        "gpuconc": true,
+        "streaming": true,
+        "commercial": true,
+        "isnew": false,
+        "updated": false
+      },
+      "architecture": {
+        "detail": "基于 VITS + BERT 的轻量多语种端到端模型",
+        "hint": "体量级：CPU 实时级轻量架构"
+      },
+      "language": {
+        "badges": [
+          {
+            "style": "green",
+            "text": "中文良好（支持中英混读）"
+          }
+        ],
+        "detail": "中、英（多口音）、日、韩、法、西",
+        "hint": ""
+      },
+      "cloning": {
+        "badges": [
+          {
+            "style": "slate",
+            "text": "无原生零样本"
+          },
+          {
+            "style": "green",
+            "text": "支持重训练/微调"
+          }
+        ],
+        "detail": "可搭配 OpenVoice 换声，或直接通过重训练定制专属音色",
+        "hint": ""
+      },
+      "concurrency": {
+        "badges": [
+          {
+            "style": "green",
+            "text": "CPU 高并发"
+          },
+          {
+            "style": "green",
+            "text": "GPU 高并发"
+          },
+          {
+            "style": "slate",
+            "text": "纯 CPU 实时"
+          }
+        ],
+        "detail": "社区提供 C++ / ONNX / WebSocket 流式封装，部署开销低",
+        "hint": ""
+      },
+      "license": {
+        "badges": [
+          {
+            "style": "green",
+            "text": "MIT"
+          }
+        ],
+        "detail": "",
+        "hint": "完全商用友好"
+      },
+      "notes": "中英混读自然、部署轻量；通过重新训练可在无高端 GPU 环境下稳定输出高并发定制音色。",
+      "links": [
+        {
+          "role": "repo",
+          "label": "GitHub 开源仓库",
+          "url": "https://github.com/myshell-ai/MeloTTS"
+        },
+        {
+          "role": "doc",
+          "label": "README 说明文档",
+          "url": "https://github.com/myshell-ai/MeloTTS#readme"
+        }
+      ]
+    },
+    {
+      "name": "KittenTTS",
+      "display_name": "KittenTTS",
+      "org": "KittenML",
+      "category": "lightweight",
+      "category_tag": "高并发 / CPU 轻量",
+      "license_rank": 1,
+      "flags": {
+        "zh": false,
+        "zeroshot": false,
+        "finetune": false,
+        "cpuconc": true,
+        "gpuconc": true,
+        "streaming": true,
+        "commercial": true,
+        "isnew": false,
+        "updated": false
+      },
+      "architecture": {
+        "detail": "超微型前沿语音模型（支持 llama.cpp / Rust 后端）",
+        "hint": "体量级：<80MB 超小模型档位起步"
+      },
+      "language": {
+        "badges": [
+          {
+            "style": "slate",
+            "text": "英文为主"
+          }
+        ],
+        "detail": "目前以英文为主，多语言持续扩展中",
+        "hint": ""
+      },
+      "cloning": {
+        "badges": [
+          {
+            "style": "slate",
+            "text": "内置多音色（非克隆）"
+          }
+        ],
+        "detail": "偏极轻量固定音色快速合成，不主打零样本声音克隆",
+        "hint": ""
+      },
+      "concurrency": {
+        "badges": [
+          {
+            "style": "green",
+            "text": "CPU 高并发"
+          },
+          {
+            "style": "green",
+            "text": "GPU 高并发"
+          },
+          {
+            "style": "slate",
+            "text": "支持流式 API"
+          }
+        ],
+        "detail": "内存占用极低，自带 OpenAI 兼容 API 封装，几乎零延迟启动",
+        "hint": ""
+      },
+      "license": {
+        "badges": [
+          {
+            "style": "green",
+            "text": "Apache 2.0"
+          }
+        ],
+        "detail": "",
+        "hint": "商用友好"
+      },
+      "notes": "专为极端硬件限制与超高并发轻量英文微服务设计，响应近乎瞬时。",
+      "links": [
+        {
+          "role": "repo",
+          "label": "GitHub 开源仓库",
+          "url": "https://github.com/KittenML/KittenTTS"
+        },
+        {
+          "role": "doc",
+          "label": "README 说明文档",
+          "url": "https://github.com/KittenML/KittenTTS#readme"
+        }
+      ]
+    },
+    {
+      "name": "VITS",
+      "display_name": "VITS（及中文社区变体）",
+      "org": "JayWalnut310",
+      "category": "lightweight",
+      "category_tag": "高并发 / CPU 轻量",
+      "license_rank": 1,
+      "flags": {
+        "zh": true,
+        "zeroshot": false,
+        "finetune": true,
+        "cpuconc": true,
+        "gpuconc": true,
+        "streaming": true,
+        "commercial": true,
+        "isnew": false,
+        "updated": false
+      },
+      "architecture": {
+        "detail": "条件 VAE + 标准化流 + 对抗训练端到端单阶段模型",
+        "hint": "参数量级：~30M–80M"
+      },
+      "language": {
+        "badges": [
+          {
+            "style": "green",
+            "text": "中文生态极繁荣"
+          }
+        ],
+        "detail": "多语言通用，中文社区衍生出 Bert-VITS2 等成熟分支",
+        "hint": ""
+      },
+      "cloning": {
+        "badges": [
+          {
+            "style": "slate",
+            "text": "非零样本"
+          },
+          {
+            "style": "green",
+            "text": "全流程重训练极成熟"
+          }
+        ],
+        "detail": "不支持零样本复刻，但重训练定制固定音色流程极其稳健",
+        "hint": ""
+      },
+      "concurrency": {
+        "badges": [
+          {
+            "style": "green",
+            "text": "CPU 高并发"
+          },
+          {
+            "style": "green",
+            "text": "GPU 高并发"
+          },
+          {
+            "style": "slate",
+            "text": "ONNX / TRT 流式"
+          }
+        ],
+        "detail": "单次前向无自回归瓶颈，导出 ONNX / TensorRT 后并发极高",
+        "hint": ""
+      },
+      "license": {
+        "badges": [
+          {
+            "style": "green",
+            "text": "MIT"
+          }
+        ],
+        "detail": "",
+        "hint": "完全商用友好"
+      },
+      "notes": "轻量端到端 TTS 基石，是“需要单实例高并发 + 可接受离线重训练定制音色”的经典工程解。",
+      "links": [
+        {
+          "role": "repo",
+          "label": "GitHub 开源仓库",
+          "url": "https://github.com/jaywalnut310/vits"
+        },
+        {
+          "role": "doc",
+          "label": "README 说明文档",
+          "url": "https://github.com/jaywalnut310/vits#readme"
+        }
+      ]
+    },
+    {
+      "name": "Matcha-TTS",
+      "display_name": "Matcha-TTS",
+      "org": "KTH (Shivam Mehta)",
+      "category": "lightweight",
+      "category_tag": "高并发 / CPU 轻量",
+      "license_rank": 1,
+      "flags": {
+        "zh": true,
+        "zeroshot": false,
+        "finetune": true,
+        "cpuconc": true,
+        "gpuconc": true,
+        "streaming": true,
+        "commercial": true,
+        "isnew": false,
+        "updated": false
+      },
+      "architecture": {
+        "detail": "最优传输条件流匹配（OT-CFM）非自回归声学模型",
+        "hint": "参数量级：~18M–40M"
+      },
+      "language": {
+        "badges": [
+          {
+            "style": "green",
+            "text": "可配前端适配中文"
+          }
+        ],
+        "detail": "英文原生，搭配中文前端可稳定适配中文（如 sherpa-onnx 集成版）",
+        "hint": ""
+      },
+      "cloning": {
+        "badges": [
+          {
+            "style": "slate",
+            "text": "非零样本"
+          },
+          {
+            "style": "green",
+            "text": "训练收敛快 / 易重训练"
+          }
+        ],
+        "detail": "OT-CFM 训练收敛效率高，适合从头或微调重训练定制音色",
+        "hint": ""
+      },
+      "concurrency": {
+        "badges": [
+          {
+            "style": "green",
+            "text": "CPU 高并发"
+          },
+          {
+            "style": "green",
+            "text": "GPU 高并发"
+          },
+          {
+            "style": "slate",
+            "text": "低延迟流式"
+          }
+        ],
+        "detail": "非自回归 ODE 极速求解，内存与显存占用均很小",
+        "hint": ""
+      },
+      "license": {
+        "badges": [
+          {
+            "style": "green",
+            "text": "MIT"
+          }
+        ],
+        "detail": "",
+        "hint": "商用友好"
+      },
+      "notes": "推理速度、内存效率与音质均衡，非常适合作为自训练高并发定制声学底座。",
+      "links": [
+        {
+          "role": "repo",
+          "label": "GitHub 开源仓库",
+          "url": "https://github.com/shivammehta25/Matcha-TTS"
+        },
+        {
+          "role": "doc",
+          "label": "README 说明文档",
+          "url": "https://github.com/shivammehta25/Matcha-TTS#readme"
+        }
+      ]
+    },
+    {
+      "name": "Sherpa-ONNX",
+      "display_name": "Sherpa-ONNX（高并发推理框架）",
+      "org": "Next-gen Kaldi (k2-fsa)",
+      "category": "lightweight",
+      "category_tag": "高并发推理框架",
+      "license_rank": 1,
+      "flags": {
+        "zh": true,
+        "zeroshot": false,
+        "finetune": true,
+        "cpuconc": true,
+        "gpuconc": true,
+        "streaming": true,
+        "commercial": true,
+        "isnew": false,
+        "updated": false
+      },
+      "architecture": {
+        "detail": "跨平台 ONNX 推理引擎（统一运行 VITS / Piper / Kokoro / Matcha / MeloTTS）",
+        "hint": ""
+      },
+      "language": {
+        "badges": [
+          {
+            "style": "green",
+            "text": "中文预训练模型丰富"
+          }
+        ],
+        "detail": "支持中、英及数十种多语言即用模型包",
+        "hint": ""
+      },
+      "cloning": {
+        "badges": [
+          {
+            "style": "green",
+            "text": "支持导入自训练 ONNX"
+          }
+        ],
+        "detail": "推理部署框架，可无缝加载自己重训练导出的 ONNX 音色模型",
+        "hint": ""
+      },
+      "concurrency": {
+        "badges": [
+          {
+            "style": "green",
+            "text": "CPU 高并发"
+          },
+          {
+            "style": "green",
+            "text": "GPU 高并发"
+          },
+          {
+            "style": "slate",
+            "text": "流式 / 跨端 SDK"
+          }
+        ],
+        "detail": "支持 Linux / Windows / ARM / Android / iOS / Web 及多语言服务化部署",
+        "hint": ""
+      },
+      "license": {
+        "badges": [
+          {
+            "style": "green",
+            "text": "Apache 2.0"
+          }
+        ],
+        "detail": "",
+        "hint": "框架商用友好（注意各模型包各自许可）"
+      },
+      "notes": "私有化部署、无 GPU 服务器与端侧离线高并发播报的工程落地首选底座。",
+      "links": [
+        {
+          "role": "repo",
+          "label": "GitHub 开源仓库",
+          "url": "https://github.com/k2-fsa/sherpa-onnx"
+        },
+        {
+          "role": "doc",
+          "label": "Sherpa-ONNX 文档",
+          "url": "https://k2-fsa.github.io/sherpa-onnx/"
+        }
+      ]
+    },
+    {
+      "name": "Supertonic",
+      "display_name": "Supertonic（Supertonic 2 / 3）",
+      "org": "Supertone",
+      "category": "lightweight",
+      "category_tag": "高并发 / CPU 轻量",
+      "license_rank": 2,
+      "flags": {
+        "zh": false,
+        "zeroshot": false,
+        "finetune": false,
+        "cpuconc": true,
+        "gpuconc": true,
+        "streaming": true,
+        "commercial": true,
+        "isnew": true,
+        "updated": false
+      },
+      "architecture": {
+        "detail": "超轻量 Flow Matching + ConvNeXt 端侧 ONNX 模型（免 G2P 音素模块）",
+        "hint": "v3 参数量级：~99M"
+      },
+      "language": {
+        "badges": [
+          {
+            "style": "slate",
+            "text": "31 种语言（v3）"
+          }
+        ],
+        "detail": "v2 支持 5 语种，v3 扩展至 31 语种（中文表现以模型卡清单为准）",
+        "hint": ""
+      },
+      "cloning": {
+        "badges": [
+          {
+            "style": "slate",
+            "text": "预置音色极速合成"
+          }
+        ],
+        "detail": "主打免 GPU 端侧高速播报，非零样本克隆路线",
+        "hint": ""
+      },
+      "concurrency": {
+        "badges": [
+          {
+            "style": "green",
+            "text": "CPU 高并发"
+          },
+          {
+            "style": "green",
+            "text": "GPU 高并发"
+          },
+          {
+            "style": "slate",
+            "text": "ONNX 极速"
+          }
+        ],
+        "detail": "无需重型 GPU，内存占用低，支持流式与端侧实时运行",
+        "hint": ""
+      },
+      "license": {
+        "badges": [
+          {
+            "style": "amber",
+            "text": "OpenRAIL"
+          }
+        ],
+        "detail": "",
+        "hint": "允许商用，需遵守负责任使用约束条款"
+      },
+      "notes": "完全跳过复杂 G2P 模块，在普通 CPU 与端侧设备上实现极高吞吐与低内存占用。",
+      "links": [
+        {
+          "role": "repo",
+          "label": "GitHub 开源仓库",
+          "url": "https://github.com/supertone-inc/supertonic"
+        },
+        {
+          "role": "doc",
+          "label": "HF 模型卡 & 说明",
+          "url": "https://huggingface.co/Supertone/supertonic"
+        }
+      ]
+    },
+    {
+      "name": "Kyutai Pocket TTS",
+      "display_name": "Kyutai Pocket TTS",
+      "org": "Kyutai Labs",
+      "category": "lightweight",
+      "category_tag": "高并发 / CPU 轻量",
+      "license_rank": 1,
+      "flags": {
+        "zh": false,
+        "zeroshot": true,
+        "finetune": true,
+        "cpuconc": true,
+        "gpuconc": true,
+        "streaming": true,
+        "commercial": true,
+        "isnew": true,
+        "updated": false
+      },
+      "architecture": {
+        "detail": "极致轻量化端侧零样本语音模型（支持 PocketTTS.cpp / OpenAI 兼容封装）",
+        "hint": ""
+      },
+      "language": {
+        "badges": [
+          {
+            "style": "slate",
+            "text": "官方英文"
+          }
+        ],
+        "detail": "官方仅支持英文（社区已有 pocket-tts-zh 中文微调分支）",
+        "hint": ""
+      },
+      "cloning": {
+        "badges": [
+          {
+            "style": "blue",
+            "text": "纯 CPU 零样本克隆"
+          },
+          {
+            "style": "slate",
+            "text": "支持社区微调"
+          }
+        ],
+        "detail": "仅需数秒参考音频即可在纯 CPU 上完成声音克隆",
+        "hint": ""
+      },
+      "concurrency": {
+        "badges": [
+          {
+            "style": "green",
+            "text": "CPU 高并发"
+          },
+          {
+            "style": "green",
+            "text": "GPU 高并发"
+          },
+          {
+            "style": "slate",
+            "text": "边缘低延迟流式"
+          }
+        ],
+        "detail": "极适合本地 Docker 容器与无 GPU 边缘节点部署",
+        "hint": ""
+      },
+      "license": {
+        "badges": [
+          {
+            "style": "green",
+            "text": "MIT"
+          }
+        ],
+        "detail": "",
+        "hint": "商用友好"
+      },
+      "notes": "少见的“纯 CPU + MIT 协议 + 零样本克隆”轻量模型，边缘侧英文克隆性价比极高。",
+      "links": [
+        {
+          "role": "repo",
+          "label": "GitHub 开源仓库",
+          "url": "https://github.com/kyutai-labs/pocket-tts"
+        },
+        {
+          "role": "doc",
+          "label": "HF 模型卡 & 说明",
+          "url": "https://huggingface.co/kyutai/pocket-tts"
+        }
+      ]
+    },
+    {
+      "name": "Soprano",
+      "display_name": "Soprano（Soprano-80M / 1.1）",
+      "org": "ekwek1",
+      "category": "lightweight",
+      "category_tag": "高并发 / CPU 轻量",
+      "license_rank": 1,
+      "flags": {
+        "zh": false,
+        "zeroshot": false,
+        "finetune": true,
+        "cpuconc": true,
+        "gpuconc": true,
+        "streaming": true,
+        "commercial": true,
+        "isnew": true,
+        "updated": false
+      },
+      "architecture": {
+        "detail": "超轻量高速端侧语音架构（借鉴 Vocos / XTTS 思路，<1GB 内存/显存）",
+        "hint": "参数量级：~80M"
+      },
+      "language": {
+        "badges": [
+          {
+            "style": "slate",
+            "text": "英文为主"
+          }
+        ],
+        "detail": "面向英文高速高保真语音合成",
+        "hint": ""
+      },
+      "cloning": {
+        "badges": [
+          {
+            "style": "green",
+            "text": "Soprano-Factory 微调"
+          }
+        ],
+        "detail": "配套本地微调工具，便于定制专属音色与风格",
+        "hint": ""
+      },
+      "concurrency": {
+        "badges": [
+          {
+            "style": "green",
+            "text": "CPU 高并发"
+          },
+          {
+            "style": "green",
+            "text": "GPU 高并发"
+          },
+          {
+            "style": "slate",
+            "text": "无损流式 (<15ms GPU)"
+          }
+        ],
+        "detail": "内置 WebUI / CLI / OpenAI 兼容 API，高并发友好",
+        "hint": ""
+      },
+      "license": {
+        "badges": [
+          {
+            "style": "green",
+            "text": "Apache 2.0"
+          }
+        ],
+        "detail": "",
+        "hint": "商用友好"
+      },
+      "notes": "80M 体量同时做到极低延迟无损流式与开箱即用本地微调工具链，适合英文高并发定制播报。",
+      "links": [
+        {
+          "role": "repo",
+          "label": "GitHub 开源仓库",
+          "url": "https://github.com/ekwek1/soprano"
+        },
+        {
+          "role": "doc",
+          "label": "HF 模型卡 & 说明",
+          "url": "https://huggingface.co/ekwek/Soprano-80M"
+        }
+      ]
+    },
+    {
+      "name": "Gradium Phonon",
+      "display_name": "Gradium Phonon（13M–40M）",
+      "org": "Gradium AI",
+      "category": "lightweight",
+      "category_tag": "高并发 / CPU 轻量",
+      "license_rank": 2,
+      "flags": {
+        "zh": false,
+        "zeroshot": false,
+        "finetune": false,
+        "cpuconc": true,
+        "gpuconc": false,
+        "streaming": true,
+        "commercial": false,
+        "isnew": true,
+        "updated": false
+      },
+      "architecture": {
+        "detail": "超微型端侧/浏览器语音合成系列（支持 WebAssembly）",
+        "hint": "13.3M / 31M 英文版，40M 多语种版"
+      },
+      "language": {
+        "badges": [
+          {
+            "style": "slate",
+            "text": "英文为主"
+          }
+        ],
+        "detail": "40M 扩展多语种，中文能力有限",
+        "hint": ""
+      },
+      "cloning": {
+        "badges": [
+          {
+            "style": "slate",
+            "text": "轻量预置音色"
+          }
+        ],
+        "detail": "克隆能力有限，专注极速轻量化合成",
+        "hint": ""
+      },
+      "concurrency": {
+        "badges": [
+          {
+            "style": "green",
+            "text": "CPU / WASM 高并发"
+          },
+          {
+            "style": "green",
+            "text": "<100ms 启动流式"
+          }
+        ],
+        "detail": "支持浏览器 WebAssembly 运行，单机超高并发",
+        "hint": ""
+      },
+      "license": {
+        "badges": [
+          {
+            "style": "amber",
+            "text": "分版本协议"
+          }
+        ],
+        "detail": "",
+        "hint": "31M 英文 Apache 2.0；40M 多语种 CC BY-NC（需核对）"
+      },
+      "notes": "2026 年代表性超微型 CPU/浏览器端侧 TTS，几乎零硬件门槛即可跑通实时语音合成。",
+      "links": [
+        {
+          "role": "repo",
+          "label": "GitHub 开源仓库",
+          "url": "https://github.com/gradium-ai/xn-ptts"
+        },
+        {
+          "role": "doc",
+          "label": "HF 模型卡 (31M)",
+          "url": "https://huggingface.co/gradium/phonon-31m-en"
+        }
+      ]
+    },
+    {
+      "name": "NeuTTS",
+      "display_name": "NeuTTS（NeuTTS-Mini / Air）",
+      "org": "Neuphonic",
+      "category": "lightweight",
+      "category_tag": "高并发 / CPU 轻量",
+      "license_rank": 2,
+      "flags": {
+        "zh": true,
+        "zeroshot": true,
+        "finetune": false,
+        "cpuconc": true,
+        "gpuconc": true,
+        "streaming": true,
+        "commercial": true,
+        "isnew": true,
+        "updated": false
+      },
+      "architecture": {
+        "detail": "端侧极轻量即时克隆模型系列（Python / Swift / Android / C 跨端部署）",
+        "hint": ""
+      },
+      "language": {
+        "badges": [
+          {
+            "style": "green",
+            "text": "含中文 · 9 种语言"
+          }
+        ],
+        "detail": "NeuTTS-Mini-1 支持中、日、韩等 9 语种，内置数字/日期/货币正则化",
+        "hint": ""
+      },
+      "cloning": {
+        "badges": [
+          {
+            "style": "blue",
+            "text": "端侧即时零样本克隆"
+          }
+        ],
+        "detail": "无需重训练即可在端侧即时复刻音色",
+        "hint": ""
+      },
+      "concurrency": {
+        "badges": [
+          {
+            "style": "green",
+            "text": "CPU 高并发"
+          },
+          {
+            "style": "green",
+            "text": "GPU 高并发"
+          },
+          {
+            "style": "slate",
+            "text": "端侧低延迟流式"
+          }
+        ],
+        "detail": "面向移动端与桌面端优化，原生跨平台 SDK 完备",
+        "hint": ""
+      },
+      "license": {
+        "badges": [
+          {
+            "style": "amber",
+            "text": "Apache 2.0 / NeuTTS Open"
+          }
+        ],
+        "detail": "",
+        "hint": "按 Mini / Air 具体变体核查 1.0–1.1 许可条款"
+      },
+      "notes": "自带多语言文本正则化且支持移动端/桌面端原生部署，兼顾端侧轻量与含中文的即时克隆。",
+      "links": [
+        {
+          "role": "repo",
+          "label": "GitHub 开源仓库",
+          "url": "https://github.com/neuphonic/neutts"
+        },
+        {
+          "role": "doc",
+          "label": "HF 模型卡 (Mini-1)",
+          "url": "https://huggingface.co/neuphonic/neutts-mini-1"
+        }
+      ]
+    },
+    {
+      "name": "MOSS-TTS-Nano",
+      "display_name": "MOSS-TTS-Nano",
+      "org": "复旦 OpenMOSS",
+      "category": "lightweight",
+      "category_tag": "高并发 / CPU 轻量",
+      "license_rank": 1,
+      "flags": {
+        "zh": true,
+        "zeroshot": true,
+        "finetune": false,
+        "cpuconc": true,
+        "gpuconc": true,
+        "streaming": true,
+        "commercial": true,
+        "isnew": true,
+        "updated": false
+      },
+      "architecture": {
+        "detail": "纯自回归轻量语言模型 + MOSS-Audio-Tokenizer-Nano（原生 48kHz 立体声）",
+        "hint": "参数量级：~0.1B (100M)"
+      },
+      "language": {
+        "badges": [
+          {
+            "style": "green",
+            "text": "中文优秀 · ~20 种语言"
+          }
+        ],
+        "detail": "覆盖中、英、日、韩、法、阿等约 20 语种",
+        "hint": ""
+      },
+      "cloning": {
+        "badges": [
+          {
+            "style": "blue",
+            "text": "零样本声音克隆"
+          }
+        ],
+        "detail": "支持长文本分块与参考音频即时克隆",
+        "hint": ""
+      },
+      "concurrency": {
+        "badges": [
+          {
+            "style": "green",
+            "text": "CPU 高并发"
+          },
+          {
+            "style": "green",
+            "text": "GPU 高并发"
+          },
+          {
+            "style": "slate",
+            "text": "~120ms 流式"
+          }
+        ],
+        "detail": "普通 4 核 x86 CPU 上 ONNX/FP32 RTF 约 0.25–0.35（3–4× 实时），支持 INT8 ONNX 与 GGUF 端侧加速",
+        "hint": ""
+      },
+      "license": {
+        "badges": [
+          {
+            "style": "green",
+            "text": "Apache 2.0"
+          }
+        ],
+        "detail": "",
+        "hint": "商用友好"
+      },
+      "notes": "极少见的“仅 100M 参数 + 纯 CPU 3–4× 实时 + 48kHz + 中文零样本克隆 + Apache 2.0”全能轻量模型。",
+      "links": [
+        {
+          "role": "repo",
+          "label": "GitHub 开源仓库",
+          "url": "https://github.com/OpenMOSS/MOSS-TTS-Nano"
+        },
+        {
+          "role": "doc",
+          "label": "README 说明文档",
+          "url": "https://github.com/OpenMOSS/MOSS-TTS-Nano#readme"
+        },
+        {
+          "role": "extra",
+          "label": "HF 在线体验 Space",
+          "url": "https://huggingface.co/spaces/OpenMOSS-Team/MOSS-TTS-Nano"
+        }
+      ]
+    },
+    {
+      "name": "GPT-SoVITS",
+      "display_name": "GPT-SoVITS",
+      "org": "RVC-Boss 社区",
+      "category": "toolkit",
+      "category_tag": "少样本微调工具箱",
+      "license_rank": 1,
+      "flags": {
+        "zh": true,
+        "zeroshot": true,
+        "finetune": true,
+        "cpuconc": false,
+        "gpuconc": false,
+        "streaming": true,
+        "commercial": true,
+        "isnew": false,
+        "updated": false
+      },
+      "architecture": {
+        "detail": "GPT 语义预测 + SoVITS 声学合成",
+        "hint": "体量级：中等体量，消费级 GPU 可训练与推理"
+      },
+      "language": {
+        "badges": [
+          {
+            "style": "green",
+            "text": "中文极强"
+          }
+        ],
+        "detail": "中文（含粤语）、英文、日文、韩文",
+        "hint": ""
+      },
+      "cloning": {
+        "badges": [
+          {
+            "style": "blue",
+            "text": "5秒零样本克隆"
+          },
+          {
+            "style": "green",
+            "text": "1分钟极速微调"
+          }
+        ],
+        "detail": "少样本音色定制行业标杆，WebUI 与一键训练流水线成熟",
+        "hint": ""
+      },
+      "concurrency": {
+        "badges": [
+          {
+            "style": "green",
+            "text": "内置流式 API"
+          },
+          {
+            "style": "slate",
+            "text": "GPU 部署"
+          }
+        ],
+        "detail": "支持 API streaming_mode 流式输出，并发低于纯 ONNX 轻量模型",
+        "hint": ""
+      },
+      "license": {
+        "badges": [
+          {
+            "style": "green",
+            "text": "MIT"
+          }
+        ],
+        "detail": "",
+        "hint": "完全商用友好"
+      },
+      "notes": "仅需极少语料即可高精度定制专属音色，社区生态最全；需配套训练数据清洗流程。",
+      "links": [
+        {
+          "role": "repo",
+          "label": "GitHub 开源仓库",
+          "url": "https://github.com/RVC-Boss/GPT-SoVITS"
+        },
+        {
+          "role": "doc",
+          "label": "官方 Wiki 教程",
+          "url": "https://github.com/RVC-Boss/GPT-SoVITS/wiki"
+        }
+      ]
+    },
+    {
+      "name": "OpenVoice",
+      "display_name": "OpenVoice（v1 / v2）",
+      "org": "MyShell AI",
+      "category": "toolkit",
+      "category_tag": "解耦音色克隆",
+      "license_rank": 1,
+      "flags": {
+        "zh": true,
+        "zeroshot": true,
+        "finetune": false,
+        "cpuconc": true,
+        "gpuconc": true,
+        "streaming": true,
+        "commercial": true,
+        "isnew": false,
+        "updated": false
+      },
+      "architecture": {
+        "detail": "基础 TTS + 零样本音色转换器（Tone Color Converter）解耦架构",
+        "hint": ""
+      },
+      "language": {
+        "badges": [
+          {
+            "style": "green",
+            "text": "中文良好"
+          }
+        ],
+        "detail": "中、英、日、韩、法、西等（v2 原生搭配 MeloTTS）",
+        "hint": ""
+      },
+      "cloning": {
+        "badges": [
+          {
+            "style": "blue",
+            "text": "瞬时零样本音色克隆"
+          }
+        ],
+        "detail": "无需重训练，可直接将目标音色迁移至任意基础 TTS 语音上",
+        "hint": ""
+      },
+      "concurrency": {
+        "badges": [
+          {
+            "style": "green",
+            "text": "CPU 高并发"
+          },
+          {
+            "style": "green",
+            "text": "GPU 高并发"
+          },
+          {
+            "style": "slate",
+            "text": "可分块流式"
+          }
+        ],
+        "detail": "推理轻量快速，单实例资源成本远低于重型语音大模型",
+        "hint": ""
+      },
+      "license": {
+        "badges": [
+          {
+            "style": "green",
+            "text": "MIT"
+          }
+        ],
+        "detail": "",
+        "hint": "商用友好"
+      },
+      "notes": "解耦韵律风格控制与音色复刻，兼具较高吞吐与灵活换声能力，音色还原极细腻场景略逊于大模型。",
+      "links": [
+        {
+          "role": "repo",
+          "label": "GitHub 开源仓库",
+          "url": "https://github.com/myshell-ai/OpenVoice"
+        },
+        {
+          "role": "doc",
+          "label": "README 说明文档",
+          "url": "https://github.com/myshell-ai/OpenVoice#readme"
+        }
+      ]
+    },
+    {
+      "name": "XTTS-v2",
+      "display_name": "XTTS-v2（Coqui TTS / Idiap 版）",
+      "org": "Coqui AI / Idiap 社区",
+      "category": "toolkit",
+      "category_tag": "经典多语种工具箱",
+      "license_rank": 2,
+      "flags": {
+        "zh": true,
+        "zeroshot": true,
+        "finetune": true,
+        "cpuconc": false,
+        "gpuconc": false,
+        "streaming": true,
+        "commercial": false,
+        "isnew": false,
+        "updated": false
+      },
+      "architecture": {
+        "detail": "自回归 GPT + HiFi-GAN 声码器",
+        "hint": "参数量级：~467M"
+      },
+      "language": {
+        "badges": [
+          {
+            "style": "green",
+            "text": "支持中文 · 17 语种"
+          }
+        ],
+        "detail": "中、英、西、法、德、日、韩等 17 种语言",
+        "hint": ""
+      },
+      "cloning": {
+        "badges": [
+          {
+            "style": "blue",
+            "text": "6秒跨语种克隆"
+          },
+          {
+            "style": "slate",
+            "text": "支持 LoRA / 全量微调"
+          }
+        ],
+        "detail": "微调脚本生态非常成熟，支持跨语言音色迁移",
+        "hint": ""
+      },
+      "concurrency": {
+        "badges": [
+          {
+            "style": "green",
+            "text": "流式 <200ms 首包"
+          },
+          {
+            "style": "slate",
+            "text": "GPU 部署"
+          }
+        ],
+        "detail": "支持低延迟流式，需 GPU 以维持实时并发",
+        "hint": ""
+      },
+      "license": {
+        "badges": [
+          {
+            "style": "amber",
+            "text": "CPML 需核对"
+          }
+        ],
+        "detail": "",
+        "hint": "Coqui 公共模型许可（有特定商用限制条件）"
+      },
+      "notes": "经典多语种克隆框架，原厂停运后由 Idiap 持续维护，文档完备；中文自然度已被新一代国产模型超越。",
+      "links": [
+        {
+          "role": "repo",
+          "label": "GitHub 开源仓库",
+          "url": "https://github.com/idiap/coqui-ai-TTS"
+        },
+        {
+          "role": "doc",
+          "label": "ReadTheDocs 官方文档",
+          "url": "https://coqui-tts.readthedocs.io/"
+        }
+      ]
+    },
+    {
+      "name": "PaddleSpeech",
+      "display_name": "PaddleSpeech",
+      "org": "百度飞桨 (PaddlePaddle)",
+      "category": "toolkit",
+      "category_tag": "工业语音工具箱",
+      "license_rank": 1,
+      "flags": {
+        "zh": true,
+        "zeroshot": false,
+        "finetune": true,
+        "cpuconc": true,
+        "gpuconc": true,
+        "streaming": true,
+        "commercial": true,
+        "isnew": false,
+        "updated": false
+      },
+      "architecture": {
+        "detail": "全栈语音工具箱（FastSpeech2 / VITS / SpeedSpeech / HiFi-GAN）",
+        "hint": ""
+      },
+      "language": {
+        "badges": [
+          {
+            "style": "green",
+            "text": "中文前端极成熟"
+          }
+        ],
+        "detail": "中文、英文（数字/日期/多音字/标点文本正则化极稳）",
+        "hint": ""
+      },
+      "cloning": {
+        "badges": [
+          {
+            "style": "slate",
+            "text": "非主流零样本"
+          },
+          {
+            "style": "green",
+            "text": "支持全套微调训练"
+          }
+        ],
+        "detail": "支持多说话人训练、自定义语料微调及流式声学模型训练",
+        "hint": ""
+      },
+      "concurrency": {
+        "badges": [
+          {
+            "style": "green",
+            "text": "CPU 高并发"
+          },
+          {
+            "style": "green",
+            "text": "GPU 高并发"
+          },
+          {
+            "style": "slate",
+            "text": "ONNX / C++ 流式"
+          }
+        ],
+        "detail": "支持 ONNX 与 C++ 服务化部署，非常适合工业高并发生产",
+        "hint": ""
+      },
+      "license": {
+        "badges": [
+          {
+            "style": "green",
+            "text": "Apache 2.0"
+          }
+        ],
+        "detail": "",
+        "hint": "商用友好"
+      },
+      "notes": "传统工业级中文语音工具箱，中文前端规整与稳定播报扎实；拟人表现力不如新一代大模型。",
+      "links": [
+        {
+          "role": "repo",
+          "label": "GitHub 开源仓库",
+          "url": "https://github.com/PaddlePaddle/PaddleSpeech"
+        },
+        {
+          "role": "doc",
+          "label": "ReadTheDocs 官方文档",
+          "url": "https://paddlespeech.readthedocs.io"
+        }
+      ]
+    },
+    {
+      "name": "OuteTTS",
+      "display_name": "OuteTTS",
+      "org": "OuteAI",
+      "category": "toolkit",
+      "category_tag": "LLM 生态微调工具",
+      "license_rank": 3,
+      "flags": {
+        "zh": true,
+        "zeroshot": true,
+        "finetune": true,
+        "cpuconc": false,
+        "gpuconc": false,
+        "streaming": false,
+        "commercial": false,
+        "isnew": true,
+        "updated": false
+      },
+      "architecture": {
+        "detail": "纯语言模型 TTS（基于 Qwen 等小参数 LLM 底座，支持 GGUF / EXL2 / llama.cpp）",
+        "hint": "参数量级：500M / 1B"
+      },
+      "language": {
+        "badges": [
+          {
+            "style": "green",
+            "text": "支持中文（v0.2+）"
+          }
+        ],
+        "detail": "v0.2/v0.3 起引入多语种含中文，延续至 v1.0",
+        "hint": ""
+      },
+      "cloning": {
+        "badges": [
+          {
+            "style": "blue",
+            "text": "音频提示零样本克隆"
+          },
+          {
+            "style": "slate",
+            "text": "标准 LLM 微调"
+          }
+        ],
+        "detail": "可沿用标准 LLM 微调流程定制音色",
+        "hint": ""
+      },
+      "concurrency": {
+        "badges": [
+          {
+            "style": "slate",
+            "text": "llama.cpp / GGUF 量化"
+          }
+        ],
+        "detail": "兼容 ComfyUI 生态，消费级硬件部署门槛低",
+        "hint": ""
+      },
+      "license": {
+        "badges": [
+          {
+            "style": "red",
+            "text": "1B 非商用 / SA 传染"
+          }
+        ],
+        "detail": "",
+        "hint": "500M: CC-BY-SA-4.0；1B: CC-BY-NC-SA-4.0"
+      },
+      "notes": "无缝融入 GGUF / llama.cpp 推理工具生态，适合熟悉纯 LLM 工具链的开发者快速集成。",
+      "links": [
+        {
+          "role": "repo",
+          "label": "GitHub 开源仓库",
+          "url": "https://github.com/edwko/OuteTTS"
+        },
+        {
+          "role": "doc",
+          "label": "HF 模型卡 (500M)",
+          "url": "https://huggingface.co/OuteAI/OuteTTS-0.2-500M"
+        }
+      ]
+    },
+    {
+      "name": "Parler-TTS",
+      "display_name": "Parler-TTS",
+      "org": "Hugging Face",
+      "category": "toolkit",
+      "category_tag": "全开源训练工具箱",
+      "license_rank": 1,
+      "flags": {
+        "zh": false,
+        "zeroshot": false,
+        "finetune": true,
+        "cpuconc": false,
+        "gpuconc": false,
+        "streaming": true,
+        "commercial": true,
+        "isnew": true,
+        "updated": false
+      },
+      "architecture": {
+        "detail": "基于文本描述提示词的轻量可控语音模型（全套训练与数据处理代码开源）",
+        "hint": ""
+      },
+      "language": {
+        "badges": [
+          {
+            "style": "slate",
+            "text": "英文核心版为主"
+          }
+        ],
+        "detail": "另有官方/社区多语种变体，中文非主力",
+        "hint": ""
+      },
+      "cloning": {
+        "badges": [
+          {
+            "style": "green",
+            "text": "文本提示词控声 / 全量开源"
+          }
+        ],
+        "detail": "用自然语言控制性别、音高、语速、混响与音质，支持完整复现与微调",
+        "hint": ""
+      },
+      "concurrency": {
+        "badges": [
+          {
+            "style": "green",
+            "text": "社区流式 / Transformers"
+          },
+          {
+            "style": "slate",
+            "text": "GPU 轻量推理"
+          }
+        ],
+        "detail": "原生集成 Hugging Face Transformers 推理生态",
+        "hint": ""
+      },
+      "license": {
+        "badges": [
+          {
+            "style": "green",
+            "text": "Apache 2.0"
+          }
+        ],
+        "detail": "",
+        "hint": "完全开源商用友好"
+      },
+      "notes": "完全公开训练脚本与数据标注流水线的教科书级可控 TTS 项目，适合科研复现与提示词控制实践。",
+      "links": [
+        {
+          "role": "repo",
+          "label": "GitHub 开源仓库",
+          "url": "https://github.com/huggingface/parler-tts"
+        },
+        {
+          "role": "doc",
+          "label": "HF 官方合集文档",
+          "url": "https://huggingface.co/collections/parler-tts/parler-tts-fully-open-source-high-quality-tts-66164ad285ba03e8ffde214c"
+        }
+      ]
+    },
+    {
+      "name": "ChatTTS",
+      "display_name": "ChatTTS",
+      "org": "2noise",
+      "category": "expressive",
+      "category_tag": "对话与情感表现力",
+      "license_rank": 3,
+      "flags": {
+        "zh": true,
+        "zeroshot": false,
+        "finetune": false,
+        "cpuconc": false,
+        "gpuconc": false,
+        "streaming": false,
+        "commercial": false,
+        "isnew": false,
+        "updated": false
+      },
+      "architecture": {
+        "detail": "面向对话场景的自回归语言模型 TTS",
+        "hint": "参数量级：~400M 级"
+      },
+      "language": {
+        "badges": [
+          {
+            "style": "green",
+            "text": "中文口语极自然"
+          }
+        ],
+        "detail": "中文、英文（基于 10万+ 小时对话数据训练）",
+        "hint": ""
+      },
+      "cloning": {
+        "badges": [
+          {
+            "style": "slate",
+            "text": "音色种子采样为主"
+          }
+        ],
+        "detail": "通过音色 Seed 采样控制音色，官方未主打微调或零样本克隆",
+        "hint": ""
+      },
+      "concurrency": {
+        "badges": [
+          {
+            "style": "slate",
+            "text": "GPU 推理"
+          }
+        ],
+        "detail": "原生流式较弱（需借助社区封装），中低并发",
+        "hint": ""
+      },
+      "license": {
+        "badges": [
+          {
+            "style": "red",
+            "text": "权重 CC BY-NC 4.0（严禁商用）"
+          }
+        ],
+        "detail": "",
+        "hint": "代码 AGPLv3；模型权重仅限非商业用途"
+      },
+      "notes": "中文口语、笑声、停顿、语气词拟人度极高；企业落地务必注意权重不可直接商用限制。",
+      "links": [
+        {
+          "role": "repo",
+          "label": "GitHub 开源仓库",
+          "url": "https://github.com/2noise/ChatTTS"
+        },
+        {
+          "role": "doc",
+          "label": "README 说明文档",
+          "url": "https://github.com/2noise/ChatTTS#readme"
+        }
+      ]
+    },
+    {
+      "name": "EmotiVoice",
+      "display_name": "EmotiVoice",
+      "org": "网易有道",
+      "category": "expressive",
+      "category_tag": "对话与情感表现力",
+      "license_rank": 1,
+      "flags": {
+        "zh": true,
+        "zeroshot": false,
+        "finetune": true,
+        "cpuconc": false,
+        "gpuconc": true,
+        "streaming": false,
+        "commercial": true,
+        "isnew": false,
+        "updated": false
+      },
+      "architecture": {
+        "detail": "Prompt 驱动情感声学模型 + HiFi-GAN",
+        "hint": "体量级：轻量 ~ 中等"
+      },
+      "language": {
+        "badges": [
+          {
+            "style": "green",
+            "text": "中文优秀"
+          }
+        ],
+        "detail": "中文、英文双语",
+        "hint": ""
+      },
+      "cloning": {
+        "badges": [
+          {
+            "style": "slate",
+            "text": "内置 2000+ 音色"
+          },
+          {
+            "style": "green",
+            "text": "支持自定义训练"
+          }
+        ],
+        "detail": "支持通过 Prompt 控制显式情感标签，可自定义训练新音色",
+        "hint": ""
+      },
+      "concurrency": {
+        "badges": [
+          {
+            "style": "blue",
+            "text": "GPU 高并发"
+          },
+          {
+            "style": "slate",
+            "text": "中高配 CPU 可用"
+          }
+        ],
+        "detail": "推理速度较快，官方提供 Docker 一键镜像",
+        "hint": ""
+      },
+      "license": {
+        "badges": [
+          {
+            "style": "green",
+            "text": "Apache 2.0"
+          }
+        ],
+        "detail": "",
+        "hint": "商用友好"
+      },
+      "notes": "通过提示词直接控制喜怒哀乐情绪，中文开箱即用且合规清晰。",
+      "links": [
+        {
+          "role": "repo",
+          "label": "GitHub 开源仓库",
+          "url": "https://github.com/netease-youdao/EmotiVoice"
+        },
+        {
+          "role": "doc",
+          "label": "README 说明文档",
+          "url": "https://github.com/netease-youdao/EmotiVoice#readme"
+        }
+      ]
+    },
+    {
+      "name": "Orpheus-TTS",
+      "display_name": "Orpheus-TTS",
+      "org": "Canopy Labs",
+      "category": "expressive",
+      "category_tag": "对话与情感表现力",
+      "license_rank": 1,
+      "flags": {
+        "zh": false,
+        "zeroshot": true,
+        "finetune": true,
+        "cpuconc": false,
+        "gpuconc": true,
+        "streaming": true,
+        "commercial": true,
+        "isnew": false,
+        "updated": false
+      },
+      "architecture": {
+        "detail": "基于 Llama 3.2 的 LLM-Native 语音合成",
+        "hint": "参数量级：~3B"
+      },
+      "language": {
+        "badges": [
+          {
+            "style": "slate",
+            "text": "英文为主"
+          }
+        ],
+        "detail": "英文极强，扩展多语种",
+        "hint": ""
+      },
+      "cloning": {
+        "badges": [
+          {
+            "style": "blue",
+            "text": "零样本克隆"
+          },
+          {
+            "style": "slate",
+            "text": "支持微调"
+          }
+        ],
+        "detail": "支持文本内嵌情绪标签（笑、叹气、耳语等）",
+        "hint": ""
+      },
+      "concurrency": {
+        "badges": [
+          {
+            "style": "green",
+            "text": "vLLM 流式 (~200ms)"
+          },
+          {
+            "style": "blue",
+            "text": "GPU 高并发"
+          }
+        ],
+        "detail": "可直接复用现有 vLLM 大模型推理栈部署",
+        "hint": ""
+      },
+      "license": {
+        "badges": [
+          {
+            "style": "green",
+            "text": "Apache 2.0"
+          }
+        ],
+        "detail": "",
+        "hint": "商用友好"
+      },
+      "notes": "英文情感与副语言表现力突出，与标准 LLM vLLM 服务体系天然兼容。",
+      "links": [
+        {
+          "role": "repo",
+          "label": "GitHub 开源仓库",
+          "url": "https://github.com/canopyai/Orpheus-TTS"
+        },
+        {
+          "role": "doc",
+          "label": "README 说明文档",
+          "url": "https://github.com/canopyai/Orpheus-TTS#readme"
+        }
+      ]
+    },
+    {
+      "name": "Dia",
+      "display_name": "Dia（含 Dia2）",
+      "org": "Nari Labs",
+      "category": "expressive",
+      "category_tag": "对话与情感表现力",
+      "license_rank": 1,
+      "flags": {
+        "zh": false,
+        "zeroshot": true,
+        "finetune": false,
+        "cpuconc": false,
+        "gpuconc": false,
+        "streaming": false,
+        "commercial": true,
+        "isnew": false,
+        "updated": false
+      },
+      "architecture": {
+        "detail": "Encoder-Decoder Transformer 多说话人对话模型",
+        "hint": "参数量级：1.6B"
+      },
+      "language": {
+        "badges": [
+          {
+            "style": "slate",
+            "text": "英文为主"
+          }
+        ],
+        "detail": "专注英文多角色自然对话",
+        "hint": ""
+      },
+      "cloning": {
+        "badges": [
+          {
+            "style": "blue",
+            "text": "音频提示克隆"
+          }
+        ],
+        "detail": "支持原生多角色 [S1]/[S2] 对话生成与非语言标签",
+        "hint": ""
+      },
+      "concurrency": {
+        "badges": [
+          {
+            "style": "slate",
+            "text": "GPU 推理"
+          }
+        ],
+        "detail": "偏向播客、内容生成与对话原型构建",
+        "hint": ""
+      },
+      "license": {
+        "badges": [
+          {
+            "style": "green",
+            "text": "Apache 2.0"
+          }
+        ],
+        "detail": "",
+        "hint": "商用友好"
+      },
+      "notes": "单次推理即可生成自然双人轮替对话与笑声、咳嗽等互动效果，播客原型利器。",
+      "links": [
+        {
+          "role": "repo",
+          "label": "GitHub 开源仓库",
+          "url": "https://github.com/nari-labs/dia"
+        },
+        {
+          "role": "doc",
+          "label": "README 说明文档",
+          "url": "https://github.com/nari-labs/dia#readme"
+        }
+      ]
+    },
+    {
+      "name": "Chatterbox",
+      "display_name": "Chatterbox",
+      "org": "Resemble AI",
+      "category": "expressive",
+      "category_tag": "对话与情感表现力",
+      "license_rank": 1,
+      "flags": {
+        "zh": true,
+        "zeroshot": true,
+        "finetune": false,
+        "cpuconc": false,
+        "gpuconc": false,
+        "streaming": false,
+        "commercial": true,
+        "isnew": false,
+        "updated": false
+      },
+      "architecture": {
+        "detail": "Llama 底座 + 情感夸张度可控神经语音模型",
+        "hint": "标准版 ~500M；另有 350M 单步解码版 Chatterbox-Turbo（4GB+ 显存可跑，RTX 4090 单路 RTF ~0.5）"
+      },
+      "language": {
+        "badges": [
+          {
+            "style": "green",
+            "text": "多语种版含中文"
+          }
+        ],
+        "detail": "覆盖 23+ 语言（多语种扩展版支持中文）",
+        "hint": ""
+      },
+      "cloning": {
+        "badges": [
+          {
+            "style": "blue",
+            "text": "零样本克隆"
+          }
+        ],
+        "detail": "支持情绪夸张度平滑调节与副语言标签（如笑声、咳嗽）",
+        "hint": ""
+      },
+      "concurrency": {
+        "badges": [
+          {
+            "style": "slate",
+            "text": "GPU 推理"
+          }
+        ],
+        "detail": "社区提供 OpenAI 兼容 API 封装服务",
+        "hint": ""
+      },
+      "license": {
+        "badges": [
+          {
+            "style": "green",
+            "text": "MIT"
+          }
+        ],
+        "detail": "",
+        "hint": "MIT 商用友好（注：原厂已归档停止活跃维护）"
+      },
+      "notes": "情感张力强且支持多语种，但选型需注意上游已归档状态（可评估社区活跃封装分支）。",
+      "links": [
+        {
+          "role": "repo",
+          "label": "GitHub 开源仓库",
+          "url": "https://github.com/resemble-ai/chatterbox"
+        },
+        {
+          "role": "doc",
+          "label": "README 说明文档",
+          "url": "https://github.com/resemble-ai/chatterbox#readme"
+        }
+      ]
+    },
+    {
+      "name": "Sesame CSM",
+      "display_name": "Sesame CSM（CSM-1B）",
+      "org": "Sesame AI Labs",
+      "category": "expressive",
+      "category_tag": "对话与情感表现力",
+      "license_rank": 1,
+      "flags": {
+        "zh": false,
+        "zeroshot": true,
+        "finetune": true,
+        "cpuconc": false,
+        "gpuconc": false,
+        "streaming": true,
+        "commercial": true,
+        "isnew": false,
+        "updated": false
+      },
+      "architecture": {
+        "detail": "上下文对话语音模型（Llama 底座 + Mimi Audio Codec）",
+        "hint": "参数量级：1B"
+      },
+      "language": {
+        "badges": [
+          {
+            "style": "slate",
+            "text": "英文为主"
+          }
+        ],
+        "detail": "英文对话场景效果极佳",
+        "hint": ""
+      },
+      "cloning": {
+        "badges": [
+          {
+            "style": "blue",
+            "text": "上下文音频克隆"
+          },
+          {
+            "style": "slate",
+            "text": "支持微调"
+          }
+        ],
+        "detail": "结合多轮历史音频提示克隆并适配对话语境",
+        "hint": ""
+      },
+      "concurrency": {
+        "badges": [
+          {
+            "style": "green",
+            "text": "对话流式优化"
+          },
+          {
+            "style": "slate",
+            "text": "GPU 推理"
+          }
+        ],
+        "detail": "针对多轮全双工语音对话衔接延时优化",
+        "hint": ""
+      },
+      "license": {
+        "badges": [
+          {
+            "style": "green",
+            "text": "Apache 2.0"
+          }
+        ],
+        "detail": "",
+        "hint": "代码与权重商用友好"
+      },
+      "notes": "能结合对话历史声学上下文动态调节语气节奏，全双工对话语音生成代表作。",
+      "links": [
+        {
+          "role": "repo",
+          "label": "GitHub 开源仓库",
+          "url": "https://github.com/SesameAILabs/csm"
+        },
+        {
+          "role": "doc",
+          "label": "README 说明文档",
+          "url": "https://github.com/SesameAILabs/csm#readme"
+        }
+      ]
+    },
+    {
+      "name": "StyleTTS 2",
+      "display_name": "StyleTTS 2",
+      "org": "Aaron Yinghao Li",
+      "category": "expressive",
+      "category_tag": "韵律风格经典",
+      "license_rank": 1,
+      "flags": {
+        "zh": false,
+        "zeroshot": true,
+        "finetune": true,
+        "cpuconc": false,
+        "gpuconc": true,
+        "streaming": false,
+        "commercial": true,
+        "isnew": false,
+        "updated": false
+      },
+      "architecture": {
+        "detail": "风格扩散（Style Diffusion）+ 语音大模型对抗训练",
+        "hint": "体量级：轻量 ~ 中等"
+      },
+      "language": {
+        "badges": [
+          {
+            "style": "slate",
+            "text": "英文为主"
+          }
+        ],
+        "detail": "英文自然度极高，中文需自备前端与语料重训练",
+        "hint": ""
+      },
+      "cloning": {
+        "badges": [
+          {
+            "style": "blue",
+            "text": "零样本风格迁移"
+          },
+          {
+            "style": "green",
+            "text": "支持定制微调"
+          }
+        ],
+        "detail": "支持参考音频风格迁移及自定义说话人微调",
+        "hint": ""
+      },
+      "concurrency": {
+        "badges": [
+          {
+            "style": "blue",
+            "text": "GPU 高并发"
+          },
+          {
+            "style": "slate",
+            "text": "推理速度快"
+          }
+        ],
+        "detail": "非自回归结构，为 Kokoro 等超轻量高并发模型的核心灵感来源",
+        "hint": ""
+      },
+      "license": {
+        "badges": [
+          {
+            "style": "green",
+            "text": "MIT"
+          }
+        ],
+        "detail": "",
+        "hint": "商用友好"
+      },
+      "notes": "非 LLM 路线中韵律拟人度极高的经典代表，适合科研实验与英文定制训练底座。",
+      "links": [
+        {
+          "role": "repo",
+          "label": "GitHub 开源仓库",
+          "url": "https://github.com/yl4579/StyleTTS2"
+        },
+        {
+          "role": "doc",
+          "label": "README 说明文档",
+          "url": "https://github.com/yl4579/StyleTTS2#readme"
+        }
+      ]
+    },
+    {
+      "name": "Bark",
+      "display_name": "Bark",
+      "org": "Suno AI",
+      "category": "expressive",
+      "category_tag": "通用音频生成",
+      "license_rank": 1,
+      "flags": {
+        "zh": false,
+        "zeroshot": false,
+        "finetune": false,
+        "cpuconc": false,
+        "gpuconc": false,
+        "streaming": false,
+        "commercial": true,
+        "isnew": false,
+        "updated": false
+      },
+      "architecture": {
+        "detail": "纯 GPT 风格离散音频 Token（EnCodec）文本转音频模型",
+        "hint": "参数量级：~1B 级"
+      },
+      "language": {
+        "badges": [
+          {
+            "style": "slate",
+            "text": "中文稳定性较弱"
+          }
+        ],
+        "detail": "支持多语言（含中文，但易受提示词影响产生口音漂移）",
+        "hint": ""
+      },
+      "cloning": {
+        "badges": [
+          {
+            "style": "slate",
+            "text": "预设说话人提示"
+          }
+        ],
+        "detail": "通过预设音频提示引导音色，全量微调训练成本高",
+        "hint": ""
+      },
+      "concurrency": {
+        "badges": [
+          {
+            "style": "slate",
+            "text": "自回归推理较慢"
+          }
+        ],
+        "detail": "不适合高并发实时播报，适合离线创意生成",
+        "hint": ""
+      },
+      "license": {
+        "badges": [
+          {
+            "style": "green",
+            "text": "MIT"
+          }
+        ],
+        "detail": "",
+        "hint": "商用友好"
+      },
+      "notes": "可生成音乐、背景音、笑声、叹气等非语音音频，音频大模型领域的开创性探索项目。",
+      "links": [
+        {
+          "role": "repo",
+          "label": "GitHub 开源仓库",
+          "url": "https://github.com/suno-ai/bark"
+        },
+        {
+          "role": "doc",
+          "label": "HF Transformers 文档",
+          "url": "https://huggingface.co/docs/transformers/model_doc/bark"
+        }
+      ]
+    },
+    {
+      "name": "VibeVoice (1.5B)",
+      "display_name": "VibeVoice（1.5B 长时对话版）",
+      "org": "Microsoft 微软",
+      "category": "expressive",
+      "category_tag": "长时对话 / 播客",
+      "license_rank": 1,
+      "flags": {
+        "zh": true,
+        "zeroshot": true,
+        "finetune": false,
+        "cpuconc": false,
+        "gpuconc": false,
+        "streaming": true,
+        "commercial": true,
+        "isnew": true,
+        "updated": false
+      },
+      "architecture": {
+        "detail": "7.5Hz 超低帧率连续语义/声学 Tokenizer + LLM + Next-Token Diffusion",
+        "hint": "1.5B 长对话主模型（0.5B 流式高并发版见独立条目 VibeVoice-Realtime-0.5B）"
+      },
+      "language": {
+        "badges": [
+          {
+            "style": "green",
+            "text": "支持中英双语"
+          }
+        ],
+        "detail": "中英双语播客与长对话均表现出色",
+        "hint": ""
+      },
+      "cloning": {
+        "badges": [
+          {
+            "style": "blue",
+            "text": "最多 4 人音色提示克隆"
+          }
+        ],
+        "detail": "支持多角色音色提示，单次最多协调 4 个不同说话人",
+        "hint": ""
+      },
+      "concurrency": {
+        "badges": [
+          {
+            "style": "green",
+            "text": "最长 90 分钟对话"
+          },
+          {
+            "style": "slate",
+            "text": "GPU 推理"
+          }
+        ],
+        "detail": "主打长时 4 人播客/对话离线生成（实时低延迟请选独立条目 VibeVoice-Realtime-0.5B）",
+        "hint": ""
+      },
+      "license": {
+        "badges": [
+          {
+            "style": "green",
+            "text": "MIT"
+          }
+        ],
+        "detail": "",
+        "hint": "商用友好"
+      },
+      "notes": "微软开源的长时多角色播客与对话语音代表作，7.5Hz 超低帧率大幅拓展单次生成时长上限。",
+      "links": [
+        {
+          "role": "repo",
+          "label": "GitHub 开源仓库",
+          "url": "https://github.com/microsoft/VibeVoice"
+        },
+        {
+          "role": "doc",
+          "label": "HF 模型卡 (1.5B)",
+          "url": "https://huggingface.co/microsoft/VibeVoice-1.5B"
+        }
+      ]
+    },
+    {
+      "name": "MOSS-TTS / MOSS-TTSD",
+      "display_name": "MOSS-TTS / MOSS-TTSD",
+      "org": "复旦 OpenMOSS",
+      "category": "expressive",
+      "category_tag": "长时对话 / 播客",
+      "license_rank": 1,
+      "flags": {
+        "zh": true,
+        "zeroshot": true,
+        "finetune": true,
+        "cpuconc": false,
+        "gpuconc": false,
+        "streaming": true,
+        "commercial": true,
+        "isnew": true,
+        "updated": false
+      },
+      "architecture": {
+        "detail": "模块化对话与长文语音生成家族（MOSS-TTS / 长对话 MOSS-TTSD；超轻量纯 CPU 版 MOSS-TTS-Nano 见“高并发 / 轻量 / CPU 端侧”独立条目）",
+        "hint": ""
+      },
+      "language": {
+        "badges": [
+          {
+            "style": "green",
+            "text": "中文极强 · 支持拼音/IPA"
+          }
+        ],
+        "detail": "中英双语及多语种精准发音控制",
+        "hint": ""
+      },
+      "cloning": {
+        "badges": [
+          {
+            "style": "blue",
+            "text": "跨语种零样本 / 音色设计"
+          },
+          {
+            "style": "slate",
+            "text": "支持微调"
+          }
+        ],
+        "detail": "支持 1–5 人自然轮替与重叠对话生成",
+        "hint": ""
+      },
+      "concurrency": {
+        "badges": [
+          {
+            "style": "green",
+            "text": "单会话最长 60 分钟"
+          },
+          {
+            "style": "green",
+            "text": "支持实时流式管线"
+          }
+        ],
+        "detail": "可接入本地全双工实时对话管线（GPU 部署）",
+        "hint": ""
+      },
+      "license": {
+        "badges": [
+          {
+            "style": "green",
+            "text": "Apache 2.0"
+          }
+        ],
+        "detail": "",
+        "hint": "商用友好"
+      },
+      "notes": "在超长文播报、多角色自然打断/接话与中文韵律表现上极为突出，产品线覆盖完整。",
+      "links": [
+        {
+          "role": "repo",
+          "label": "GitHub 开源仓库",
+          "url": "https://github.com/OpenMOSS/MOSS-TTS"
+        },
+        {
+          "role": "doc",
+          "label": "HF 模型卡 & 说明",
+          "url": "https://huggingface.co/OpenMOSS-Team/MOSS-TTS"
+        },
+        {
+          "role": "extra",
+          "label": "MOSS-TTSD 对话仓库",
+          "url": "https://github.com/OpenMOSS/MOSS-TTSD"
+        }
+      ]
+    },
+    {
+      "name": "Step-Audio",
+      "display_name": "Step-Audio（含 Step-Audio2 / EditX）",
+      "org": "阶跃星辰 StepFun",
+      "category": "expressive",
+      "category_tag": "对话与音频编辑",
+      "license_rank": 1,
+      "flags": {
+        "zh": true,
+        "zeroshot": true,
+        "finetune": true,
+        "cpuconc": false,
+        "gpuconc": false,
+        "streaming": true,
+        "commercial": true,
+        "isnew": true,
+        "updated": false
+      },
+      "architecture": {
+        "detail": "统一语音理解与离散 RVQ 音频生成框架（含 RL 驱动的 Step-Audio-EditX）",
+        "hint": ""
+      },
+      "language": {
+        "badges": [
+          {
+            "style": "green",
+            "text": "中文极强 · 多方言"
+          }
+        ],
+        "detail": "原生支持普通话、粤语、四川话等方言与英文",
+        "hint": ""
+      },
+      "cloning": {
+        "badges": [
+          {
+            "style": "blue",
+            "text": "零样本克隆"
+          },
+          {
+            "style": "green",
+            "text": "RL 情绪/风格迭代编辑"
+          }
+        ],
+        "detail": "EditX 可对已有语音的情绪、风格与副语言进行迭代修改",
+        "hint": ""
+      },
+      "concurrency": {
+        "badges": [
+          {
+            "style": "green",
+            "text": "实时多模态流式"
+          },
+          {
+            "style": "slate",
+            "text": "GPU 部署"
+          }
+        ],
+        "detail": "面向实时语音交互与高表现力内容制作",
+        "hint": ""
+      },
+      "license": {
+        "badges": [
+          {
+            "style": "green",
+            "text": "Apache 2.0"
+          }
+        ],
+        "detail": "",
+        "hint": "商用友好"
+      },
+      "notes": "将零样本 TTS 拓展至“可控情绪与副语言原生迭代编辑”，中文方言与拟人对话能力强。",
+      "links": [
+        {
+          "role": "repo",
+          "label": "GitHub 开源仓库",
+          "url": "https://github.com/stepfun-ai/Step-Audio"
+        },
+        {
+          "role": "doc",
+          "label": "HF 模型卡 (2-mini)",
+          "url": "https://huggingface.co/stepfun-ai/Step-Audio-2-mini"
+        },
+        {
+          "role": "extra",
+          "label": "Step-Audio-EditX 编辑仓库",
+          "url": "https://github.com/stepfun-ai/Step-Audio-EditX"
+        }
+      ]
+    },
+    {
+      "name": "SoulX-Podcast",
+      "display_name": "SoulX-Podcast",
+      "org": "Soul-AILab",
+      "category": "expressive",
+      "category_tag": "长时对话 / 播客",
+      "license_rank": 1,
+      "flags": {
+        "zh": true,
+        "zeroshot": true,
+        "finetune": false,
+        "cpuconc": false,
+        "gpuconc": false,
+        "streaming": false,
+        "commercial": true,
+        "isnew": true,
+        "updated": false
+      },
+      "architecture": {
+        "detail": "面向多轮播客对话优化的大模型语音合成架构",
+        "hint": "参数量级：1.7B（另有方言专用变体）"
+      },
+      "language": {
+        "badges": [
+          {
+            "style": "green",
+            "text": "中文极强 · 方言播客"
+          }
+        ],
+        "detail": "普通话、英文 + 粤语、四川话、河南话等中文方言",
+        "hint": ""
+      },
+      "cloning": {
+        "badges": [
+          {
+            "style": "blue",
+            "text": "多说话人零样本克隆"
+          }
+        ],
+        "detail": "支持多角色播客对话音色克隆",
+        "hint": ""
+      },
+      "concurrency": {
+        "badges": [
+          {
+            "style": "slate",
+            "text": "离线 / 批量 GPU 生成"
+          }
+        ],
+        "detail": "偏向多轮播客与对话内容自动化生产",
+        "hint": ""
+      },
+      "license": {
+        "badges": [
+          {
+            "style": "green",
+            "text": "Apache 2.0"
+          }
+        ],
+        "detail": "",
+        "hint": "商用友好"
+      },
+      "notes": "中文多轮播客语境与地方方言演绎自然度高，适合中文播客与对话内容自动化生产。",
+      "links": [
+        {
+          "role": "repo",
+          "label": "GitHub 开源仓库",
+          "url": "https://github.com/Soul-AILab/SoulX-Podcast"
+        },
+        {
+          "role": "doc",
+          "label": "HF 模型卡 (1.7B)",
+          "url": "https://huggingface.co/Soul-AILab/SoulX-Podcast-1.7B"
+        }
+      ]
+    },
+    {
+      "name": "Echo-TTS",
+      "display_name": "Echo-TTS",
+      "org": "jordandare / LAION-AI 开源分支",
+      "category": "expressive",
+      "category_tag": "高保真扩散",
+      "license_rank": 3,
+      "flags": {
+        "zh": false,
+        "zeroshot": true,
+        "finetune": false,
+        "cpuconc": false,
+        "gpuconc": false,
+        "streaming": false,
+        "commercial": false,
+        "isnew": true,
+        "updated": false
+      },
+      "architecture": {
+        "detail": "基于 Fish Speech S1-DAC 隐空间的高保真扩散语音模型",
+        "hint": ""
+      },
+      "language": {
+        "badges": [
+          {
+            "style": "slate",
+            "text": "英文为主"
+          }
+        ],
+        "detail": "零样本克隆可泛化处理多语种音频参考",
+        "hint": ""
+      },
+      "cloning": {
+        "badges": [
+          {
+            "style": "blue",
+            "text": "高保真零样本克隆"
+          }
+        ],
+        "detail": "扩散隐空间还原度高",
+        "hint": ""
+      },
+      "concurrency": {
+        "badges": [
+          {
+            "style": "slate",
+            "text": "高质量离线 GPU"
+          }
+        ],
+        "detail": "偏离线高音质生成，社区亦有 LAION-AI 开源分支",
+        "hint": ""
+      },
+      "license": {
+        "badges": [
+          {
+            "style": "red",
+            "text": "权重 CC-BY-NC-SA-4.0（严禁商用）"
+          }
+        ],
+        "detail": "",
+        "hint": "代码 MIT；模型权重仅限非商业用途"
+      },
+      "notes": "扩散隐空间音质细腻自然，社区生态活跃；企业商用务必注意权重不可商用。",
+      "links": [
+        {
+          "role": "repo",
+          "label": "GitHub 开源仓库",
+          "url": "https://github.com/jordandare/echo-tts"
+        },
+        {
+          "role": "doc",
+          "label": "HF 模型卡 & 说明",
+          "url": "https://huggingface.co/jordand/echo-tts-base"
+        }
+      ]
+    }
+  ],
+  "guides": [
+    {
+      "title": "1. 单实例高并发 + 固定/定制音色（低成本/CPU 端侧优先）",
+      "description": "若业务需要单节点极高并发、端侧/浏览器部署且成本敏感，优先选择超轻量 ONNX/CPU 方案或离线重训练专属音色。",
+      "picks": "推荐：MOSS-TTS-Nano（纯 CPU + 中文零样本克隆）、Piper / VITS / MeloTTS / Matcha-TTS + Sherpa-ONNX，以及 Kokoro-82M、KittenTTS、Supertonic、Kyutai Pocket TTS、Soprano、Gradium Phonon、NeuTTS"
+    },
+    {
+      "title": "2. 中文生产落地 + 3秒零样本克隆 + 低延迟流式",
+      "description": "面向智能客服、实时语音助手或需要即时复刻音色的在线业务，具备 GPU 资源时优先选择生态成熟的新一代开源基座。",
+      "picks": "推荐：CosyVoice 2/3、Qwen3-TTS、ZONOS3-Mini（100M 激活 MoE + mini-sglang 极高并发）、FireRedTTS3、ZipVoice（轻量快速）、CuteTTS（轻 GPU/端侧）、VoxCPM2"
+    },
+    {
+      "title": "3. 少语料精调 / 长时多角色播客与情感编辑",
+      "description": "适合仅几分钟录音定制音色，或对中文播客、多角色打断接话、情绪起伏与副语言编辑要求极高的场景。",
+      "picks": "推荐：GPT-SoVITS（1分钟微调）、IndexTTS2、EmotiVoice、VibeVoice、MOSS-TTSD、Step-Audio-EditX、SoulX-Podcast"
+    },
+    {
+      "title": "4. 超多语种出海 / 英文拟人对话与全双工",
+      "description": "面向海外几十乃至数百语种配音、全双工英文互动对话或播客脚本直出场景。",
+      "picks": "推荐：OmniVoice（600+ 语种）、Fish Audio S2-Pro & Drama-3（注意权重协议）、Zonos、Higgs Audio、Kyutai TTS 1.6B、Orpheus-TTS、Dia、NVIDIA Magpie-TTS"
+    }
+  ],
+  "compliance_html": "<strong>商用合规避坑提示：</strong>在开源 TTS 选型中，务必严格区分<strong>“推理代码协议”</strong>与<strong>“模型权重协议”</strong>以及预训练数据集授权范围。重点关注：\n        <strong>ChatTTS</strong> 与 <strong>Llasa</strong> 权重为 <strong>CC BY-NC 4.0（严禁直接商用）</strong>；\n        <strong>Echo-TTS</strong> 权重为 <strong>CC-BY-NC-SA-4.0</strong>（代码 MIT，权重严禁商用）；\n        <strong>OuteTTS</strong> 1B 版权重为 <strong>CC-BY-NC-SA-4.0</strong>（500M 版为 CC-BY-SA-4.0）；\n        <strong>Gradium Phonon 40M 多语种版</strong>为 <strong>CC BY-NC</strong>（31M 英文版为 Apache 2.0）；\n        <strong>Fish Speech / S2-Pro / Drama-3</strong> 代码为 BSD-3-Clause，权重按 Fish Audio 社区/研究许可分级商用（旧版含 CC-BY-NC-SA-4.0）；\n        <strong>OmniVoice</strong> 代码 Apache 2.0，预训练权重需核查具体 Checkpoint 许可；\n        <strong>XTTS-v2</strong> 为 <strong>CPML</strong> 公共模型许可；\n        <strong>Piper</strong> 新维护仓库 <code>OHF-Voice/piper1-gpl</code> 为 <strong>GPL-3.0</strong>（闭源集成建议评估原 <code>rhasspy/piper</code> MIT 分支及独立进程隔离）。",
+  "benchmarks": [
+    {
+      "style": "doc",
+      "url": "https://huggingface.co/spaces/TTS-AGI/TTS-Arena-V2",
+      "label": "TTS Arena V2 盲测榜"
+    },
+    {
+      "style": "doc",
+      "url": "https://huggingface.co/spaces/hf-audio/open_tts_leaderboard",
+      "label": "Open TTS Leaderboard"
+    },
+    {
+      "style": "repo",
+      "url": "https://github.com/huggingface/open-tts-leaderboard",
+      "label": "评测框架代码仓"
+    }
+  ]
+}
