@@ -14,6 +14,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA_PATH = ROOT / "data" / "models.json"
+IGNORED_PATH = ROOT / "data" / "ignored.json"
 INDEX_PATH = ROOT / "index.html"
 
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -120,7 +121,20 @@ def validate_json(data: dict) -> dict:
     return {"stats": stats, "cat_counts": cat_counts, "total_links": total_links}
 
 
+def validate_ignored_json() -> None:
+    if not IGNORED_PATH.exists():
+        return
+    ignored = json.loads(IGNORED_PATH.read_text(encoding="utf-8"))
+    assert isinstance(ignored, dict), "data/ignored.json must be a JSON object"
+    for key in ("github_repos", "huggingface_ids"):
+        val = ignored.get(key, [])
+        assert isinstance(val, list) and all(isinstance(x, str) for x in val), (
+            f"data/ignored.json field {key} must be a list of strings"
+        )
+
+
 def main() -> int:
+    validate_ignored_json()
     data = json.loads(DATA_PATH.read_text(encoding="utf-8"))
     summary = validate_json(data)
     stats = summary["stats"]

@@ -1,0 +1,8 @@
+{
+  "description": "在此列出确认不收录的 GitHub 仓库 (owner/repo) 或 Hugging Face 模型 ID (org/model)，discover.py 会自动跳过。",
+  "github_repos": [
+    "unslothai/unsloth",
+    "cboard-org/cboard"
+  ],
+  "huggingface_ids": []
+}

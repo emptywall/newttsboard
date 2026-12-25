@@ -1,0 +1,156 @@
+name: Daily Discover & Publish TTS Models
+
+on:
+  schedule:
+    # 每天 UTC 14:00 = 北京时间 22:00（GitHub 定时任务可能有数分钟延迟）
+    - cron: '0 14 * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: '仅试跑 LLM 审核与校验，不写入文件、不发布'
+        required: false
+        type: boolean
+        default: false
+      max_candidates:
+        description: '每次最多审核的候选模型数量'
+        required: false
+        type: string
+        default: '8'
+      min_hf_likes:
+        description: 'Hugging Face 最低 Likes 门槛'
+        required: false
+        type: string
+        default: '80'
+      min_gh_stars:
+        description: 'GitHub 最低 Stars 门槛'
+        required: false
+        type: string
+        default: '350'
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.check.outputs.changed }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Set up Node.js (for inline JS syntax check)
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Restore candidate review cache
+        uses: actions/cache@v4
+        with:
+          path: .cache
+          key: tts-discover-cache-${{ github.run_id }}
+          restore-keys: |
+            tts-discover-cache-
+
+      - name: Discover new TTS models via HF/GitHub API + LLM
+        env:
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          LLM_BASE_URL: ${{ secrets.LLM_BASE_URL || vars.LLM_BASE_URL || 'https://api.openai.com/v1' }}
+          LLM_MODEL: ${{ secrets.LLM_MODEL || vars.LLM_MODEL || 'gpt-4o-mini' }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          MAX_CANDIDATES: ${{ inputs.max_candidates || '8' }}
+          MIN_HF_LIKES: ${{ inputs.min_hf_likes || '80' }}
+          MIN_GH_STARS: ${{ inputs.min_gh_stars || '350' }}
+        run: |
+          EXTRA_ARGS=""
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            EXTRA_ARGS="--dry-run"
+          fi
+          python3 scripts/discover.py $EXTRA_ARGS --summary-file "$GITHUB_STEP_SUMMARY"
+
+      - name: Check for updates, rebuild, validate, and push to main
+        id: check
+        run: |
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            echo "Dry run mode enabled; skipping commit and deploy."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          if git diff --quiet data/models.json; then
+            echo "No updates to data/models.json."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          python3 scripts/build.py
+          python3 scripts/validate.py
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add data/models.json index.html
+          if git diff --cached --quiet; then
+            echo "Nothing staged to commit."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          NEW_MODELS="$(python3 -c '
+          import json, subprocess
+          old = json.loads(subprocess.check_output(["git", "show", "HEAD:data/models.json"]).decode("utf-8"))
+          new = json.loads(open("data/models.json", encoding="utf-8").read())
+          old_names = {m["name"] for m in old["models"]}
+          added = [m["display_name"] for m in new["models"] if m["name"] not in old_names]
+          print(", ".join(added[:5]) + ("..." if len(added) > 5 else ""))
+          ')"
+
+          if [ -n "$NEW_MODELS" ]; then
+            MSG="chore(data): auto-add TTS models ($NEW_MODELS)"
+          else
+            MSG="chore(data): refresh TTS model NEW flags"
+          fi
+
+          git commit -m "$MSG"
+          git pull --rebase origin main
+          git push origin main
+
+          mkdir -p site
+          cp index.html .nojekyll site/
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Setup GitHub Pages
+        if: steps.check.outputs.changed == 'true'
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        if: steps.check.outputs.changed == 'true'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: discover
+    if: needs.discover.outputs.changed == 'true'
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
