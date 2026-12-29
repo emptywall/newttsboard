@@ -772,15 +772,15 @@
             整理截至 2026 年主流开源 TTS 模型与推理框架（涵盖新一代语音大模型、高并发轻量 / CPU 模型、少样本微调工具与对话表现力模型），包含开源仓库与说明文档链接。
           </p>
         </div>
-        <div class="meta-note">共收录 52 个开源项目（2026-12 更新，新增 21 个）· 离线可用 · 支持筛选与 CSV 导出</div>
+        <div class="meta-note">共收录 53 个开源项目（2026-12-30 更新，新增 22 个）· 离线可用 · 支持筛选与 CSV 导出</div>
       </div>
 
       <div class="stats-grid">
         <div class="stat-card">
           <span class="stat-label">当前显示模型数</span>
           <div class="stat-value-row">
-            <span class="stat-value" id="statTotal">52</span>
-            <span class="stat-sub">/ 52 个项目</span>
+            <span class="stat-value" id="statTotal">53</span>
+            <span class="stat-sub">/ 53 个项目</span>
           </div>
         </div>
         <div class="stat-card">
@@ -793,7 +793,7 @@
         <div class="stat-card">
           <span class="stat-label">支持零样本声音克隆</span>
           <div class="stat-value-row">
-            <span class="stat-value" id="statZeroShot">36</span>
+            <span class="stat-value" id="statZeroShot">37</span>
             <span class="stat-sub">短参考音频复刻音色</span>
           </div>
         </div>
@@ -814,7 +814,7 @@
         <div class="stat-card">
           <span class="stat-label">原生中文强支持</span>
           <div class="stat-value-row">
-            <span class="stat-value" id="statZh">37</span>
+            <span class="stat-value" id="statZh">38</span>
             <span class="stat-sub">中文多音字 / 混读适配良好</span>
           </div>
         </div>
@@ -859,8 +859,8 @@
 
       <div class="filter-group" role="group" aria-label="模型分类筛选">
         <span class="filter-label">分类路线：</span>
-        <button type="button" class="cat-btn active" data-category="all">全部 (52)</button>
-        <button type="button" class="cat-btn" data-category="foundation">新一代语音大模型 &amp; 零样本克隆 (20)</button>
+        <button type="button" class="cat-btn active" data-category="all">全部 (53)</button>
+        <button type="button" class="cat-btn" data-category="foundation">新一代语音大模型 &amp; 零样本克隆 (21)</button>
         <button type="button" class="cat-btn" data-category="lightweight">高并发 / 轻量 / CPU 端侧 (13)</button>
         <button type="button" class="cat-btn" data-category="toolkit">少样本微调 &amp; 工业工具箱 (6)</button>
         <button type="button" class="cat-btn" data-category="expressive">对话与情感表现力 (13)</button>
@@ -875,7 +875,7 @@
         <button type="button" class="chip-btn" data-flag="gpuconc"><span class="chip-dot"></span>GPU 高并发</button>
         <button type="button" class="chip-btn" data-flag="streaming"><span class="chip-dot"></span>支持流式</button>
         <button type="button" class="chip-btn" data-flag="commercial"><span class="chip-dot"></span>商用友好协议</button>
-        <button type="button" class="chip-btn" data-flag="isnew"><span class="chip-dot"></span>仅看本次新增 (21)</button>
+        <button type="button" class="chip-btn" data-flag="isnew"><span class="chip-dot"></span>仅看本次新增 (22)</button>
       </div>
     </section>
 
@@ -1749,8 +1749,60 @@
               </td>
             </tr>
 
-            <!-- 21. Kokoro -->
-            <tr data-index="21" data-category="lightweight" data-zh="1" data-zeroshot="0" data-finetune="1" data-cpuconc="1" data-gpuconc="1" data-streaming="1" data-commercial="1" data-name="Kokoro" data-license-rank="1">
+            <!-- 21. Breeze-TTS-2 -->
+            <tr data-index="21" data-category="foundation" data-zh="1" data-zeroshot="1" data-finetune="0" data-cpuconc="0" data-gpuconc="0" data-streaming="1" data-commercial="0" data-isnew="1" data-name="Breeze-TTS-2" data-license-rank="3">
+              <td>
+                <div class="model-name">Breeze TTS 2<span class="badge-new">NEW</span></div>
+                <div class="model-org">BreezeBlue</div>
+                <span class="cat-tag cat-foundation">语音大模型 / 零样本克隆</span>
+              </td>
+              <td>
+                <div class="sub-detail">开放权重端到端 TTS：文本编码器 + 主干自回归解码 + 深度解码器 + 流式音频编解码器，音频 tokenizer 基于 Qwen3-TTS（Apache 2.0）；提供 eager 与 CUDA Graph 静态图加速路径（按 CFG 形状与文本/提示长度分桶），支持流式单并发 API 输出 24 kHz PCM。</div>
+                <div class="muted-hint">参数量未在模型卡披露；eager 推理约占用 7.7 GiB 显存，--fast-all 路径约 14.4 GiB</div>
+              </td>
+              <td>
+                <div class="badge-row">
+                  <span class="badge badge-green">中文优秀</span>
+                  <span class="badge badge-green">英文优秀</span>
+                </div>
+                <div class="sub-detail">单模型支持中英双语，指令语言需与目标文本语言一致；支持文本内联表现性事件（英文圆括号如 (laugh)/(sigh)，中文方括号如 [笑]/[叹气]）。</div>
+                <div class="muted-hint">中英双语</div>
+              </td>
+              <td>
+                <div class="badge-row">
+                  <span class="badge badge-blue">零样本克隆</span>
+                  <span class="badge badge-blue">声音设计</span>
+                  <span class="badge badge-blue">指令化声音指导</span>
+                </div>
+                <div class="sub-detail">Voice Clone 需参考音频及其精确文字稿以保留音色、节奏、情感与风格；Voice Design 可仅凭自然语言描述在无参考音频下生成音色；Voice Direction 在克隆音色的同时按指令调节语气、情绪、语速与表达；模型卡未提供微调训练脚本或微调流程说明。</div>
+                <div class="muted-hint">克隆需参考音频 + 准确转写文本</div>
+              </td>
+              <td>
+                <div class="badge-row">
+                  <span class="badge badge-green">低延迟流式</span>
+                  <span class="badge badge-blue">单卡实时</span>
+                </div>
+                <div class="sub-detail">需 Linux + CUDA 版 NVIDIA GPU，推荐 12 GB 显存（eager）或 24 GB（fast 路径）；官方称 H100 预热 fast 路径下首包延迟低于 40 ms、RTF 约 0.32（约 3.1 倍实时）；流式 API 为单并发设计，未声明 CPU 推理或动态批处理/多并发高吞吐方案。</div>
+                <div class="muted-hint">无 CPU 推理支持；未提供动态批处理</div>
+              </td>
+              <td>
+                <div class="badge-row"><span class="badge badge-red">权重非商用</span></div>
+                <div class="sub-detail">源代码为 Apache 2.0（音频 tokenizer 源自 Qwen3-TTS，Apache 2.0），但模型权重、检查点、适配器、衍生模型及自托管输出受 BreezeBlue Research and Non-Commercial License 约束，仅限研究与非商用；付费托管平台/API 的输出可商用，但不授予开放权重或自托管输出的商用权利。</div>
+                <div class="muted-hint">代码 Apache 2.0 / 权重非商用，自托管输出不可商用</div>
+              </td>
+              <td>
+                <div class="sub-detail">面向实时交互的开放权重双语 TTS，兼具零样本克隆、无参考声音设计与指令化情感控制，并支持文本内联表现性事件，H100 上首包延迟低于 40 ms；局限在于权重为非商用研究许可、需要 CUDA GPU 且流式 API 仅单并发，适合研究与实时交互演示场景。</div>
+              </td>
+              <td>
+                <div class="links-stack">
+                  <a class="ext-link ext-link-repo" data-link-role="repo" href="https://github.com/breezeblue-ai/breeze-tts" target="_blank" rel="noopener noreferrer">GitHub 开源仓库</a>
+                  <a class="ext-link ext-link-doc" data-link-role="doc" href="https://huggingface.co/BreezeBlue/Breeze-TTS-2" target="_blank" rel="noopener noreferrer">HF 模型卡 &amp; 说明</a>
+                </div>
+              </td>
+            </tr>
+
+            <!-- 22. Kokoro -->
+            <tr data-index="22" data-category="lightweight" data-zh="1" data-zeroshot="0" data-finetune="1" data-cpuconc="1" data-gpuconc="1" data-streaming="1" data-commercial="1" data-name="Kokoro" data-license-rank="1">
               <td>
                 <div class="model-name">Kokoro（Kokoro-82M）</div>
                 <div class="model-org">hexgrad</div>
@@ -1794,8 +1846,8 @@
               </td>
             </tr>
 
-            <!-- 22. Piper -->
-            <tr data-index="22" data-category="lightweight" data-zh="1" data-zeroshot="0" data-finetune="1" data-cpuconc="1" data-gpuconc="1" data-streaming="1" data-commercial="0" data-name="Piper" data-license-rank="3">
+            <!-- 23. Piper -->
+            <tr data-index="23" data-category="lightweight" data-zh="1" data-zeroshot="0" data-finetune="1" data-cpuconc="1" data-gpuconc="1" data-streaming="1" data-commercial="0" data-name="Piper" data-license-rank="3">
               <td>
                 <div class="model-name">Piper（OHF-Voice / Rhasspy）</div>
                 <div class="model-org">Rhasspy / Open Home Foundation</div>
@@ -1841,8 +1893,8 @@
               </td>
             </tr>
 
-            <!-- 23. MeloTTS -->
-            <tr data-index="23" data-category="lightweight" data-zh="1" data-zeroshot="0" data-finetune="1" data-cpuconc="1" data-gpuconc="1" data-streaming="1" data-commercial="1" data-name="MeloTTS" data-license-rank="1">
+            <!-- 24. MeloTTS -->
+            <tr data-index="24" data-category="lightweight" data-zh="1" data-zeroshot="0" data-finetune="1" data-cpuconc="1" data-gpuconc="1" data-streaming="1" data-commercial="1" data-name="MeloTTS" data-license-rank="1">
               <td>
                 <div class="model-name">MeloTTS</div>
                 <div class="model-org">MyShell AI</div>
@@ -1886,8 +1938,8 @@
               </td>
             </tr>
 
-            <!-- 24. KittenTTS -->
-            <tr data-index="24" data-category="lightweight" data-zh="0" data-zeroshot="0" data-finetune="0" data-cpuconc="1" data-gpuconc="1" data-streaming="1" data-commercial="1" data-name="KittenTTS" data-license-rank="1">
+            <!-- 25. KittenTTS -->
+            <tr data-index="25" data-category="lightweight" data-zh="0" data-zeroshot="0" data-finetune="0" data-cpuconc="1" data-gpuconc="1" data-streaming="1" data-commercial="1" data-name="KittenTTS" data-license-rank="1">
               <td>
                 <div class="model-name">KittenTTS</div>
                 <div class="model-org">KittenML</div>
@@ -1928,8 +1980,8 @@
               </td>
             </tr>
 
-            <!-- 25. VITS -->
-            <tr data-index="25" data-category="lightweight" data-zh="1" data-zeroshot="0" data-finetune="1" data-cpuconc="1" data-gpuconc="1" data-streaming="1" data-commercial="1" data-name="VITS" data-license-rank="1">
+            <!-- 26. VITS -->
+            <tr data-index="26" data-category="lightweight" data-zh="1" data-zeroshot="0" data-finetune="1" data-cpuconc="1" data-gpuconc="1" data-streaming="1" data-commercial="1" data-name="VITS" data-license-rank="1">
               <td>
                 <div class="model-name">VITS（及中文社区变体）</div>
                 <div class="model-org">JayWalnut310</div>
@@ -1973,8 +2025,8 @@
               </td>
             </tr>
 
-            <!-- 26. Matcha-TTS -->
-            <tr data-index="26" data-category="lightweight" data-zh="1" data-zeroshot="0" data-finetune="1" data-cpuconc="1" data-gpuconc="1" data-streaming="1" data-commercial="1" data-name="Matcha-TTS" data-license-rank="1">
+            <!-- 27. Matcha-TTS -->
+            <tr data-index="27" data-category="lightweight" data-zh="1" data-zeroshot="0" data-finetune="1" data-cpuconc="1" data-gpuconc="1" data-streaming="1" data-commercial="1" data-name="Matcha-TTS" data-license-rank="1">
               <td>
                 <div class="model-name">Matcha-TTS</div>
                 <div class="model-org">KTH (Shivam Mehta)</div>
@@ -2018,8 +2070,8 @@
               </td>
             </tr>
 
-            <!-- 27. Sherpa-ONNX -->
-            <tr data-index="27" data-category="lightweight" data-zh="1" data-zeroshot="0" data-finetune="1" data-cpuconc="1" data-gpuconc="1" data-streaming="1" data-commercial="1" data-name="Sherpa-ONNX" data-license-rank="1">
+            <!-- 28. Sherpa-ONNX -->
+            <tr data-index="28" data-category="lightweight" data-zh="1" data-zeroshot="0" data-finetune="1" data-cpuconc="1" data-gpuconc="1" data-streaming="1" data-commercial="1" data-name="Sherpa-ONNX" data-license-rank="1">
               <td>
                 <div class="model-name">Sherpa-ONNX（高并发推理框架）</div>
                 <div class="model-org">Next-gen Kaldi (k2-fsa)</div>
@@ -2059,8 +2111,8 @@
               </td>
             </tr>
 
-            <!-- 28. Supertonic -->
-            <tr data-index="28" data-category="lightweight" data-zh="0" data-zeroshot="0" data-finetune="0" data-cpuconc="1" data-gpuconc="1" data-streaming="1" data-commercial="1" data-isnew="1" data-name="Supertonic" data-license-rank="2">
+            <!-- 29. Supertonic -->
+            <tr data-index="29" data-category="lightweight" data-zh="0" data-zeroshot="0" data-finetune="0" data-cpuconc="1" data-gpuconc="1" data-streaming="1" data-commercial="1" data-isnew="1" data-name="Supertonic" data-license-rank="2">
               <td>
                 <div class="model-name">Supertonic（Supertonic 2 / 3）<span class="badge-new">NEW</span></div>
                 <div class="model-org">Supertone</div>
@@ -2101,8 +2153,8 @@
               </td>
             </tr>
 
-            <!-- 29. Kyutai Pocket TTS -->
-            <tr data-index="29" data-category="lightweight" data-zh="0" data-zeroshot="1" data-finetune="1" data-cpuconc="1" data-gpuconc="1" data-streaming="1" data-commercial="1" data-isnew="1" data-name="Kyutai Pocket TTS" data-license-rank="1">
+            <!-- 30. Kyutai Pocket TTS -->
+            <tr data-index="30" data-category="lightweight" data-zh="0" data-zeroshot="1" data-finetune="1" data-cpuconc="1" data-gpuconc="1" data-streaming="1" data-commercial="1" data-isnew="1" data-name="Kyutai Pocket TTS" data-license-rank="1">
               <td>
                 <div class="model-name">Kyutai Pocket TTS<span class="badge-new">NEW</span></div>
                 <div class="model-org">Kyutai Labs</div>
@@ -2145,8 +2197,8 @@
               </td>
             </tr>
 
-            <!-- 30. Soprano -->
-            <tr data-index="30" data-category="lightweight" data-zh="0" data-zeroshot="0" data-finetune="1" data-cpuconc="1" data-gpuconc="1" data-streaming="1" data-commercial="1" data-isnew="1" data-name="Soprano" data-license-rank="1">
+            <!-- 31. Soprano -->
+            <tr data-index="31" data-category="lightweight" data-zh="0" data-zeroshot="0" data-finetune="1" data-cpuconc="1" data-gpuconc="1" data-streaming="1" data-commercial="1" data-isnew="1" data-name="Soprano" data-license-rank="1">
               <td>
                 <div class="model-name">Soprano（Soprano-80M / 1.1）<span class="badge-new">NEW</span></div>
                 <div class="model-org">ekwek1</div>
@@ -2187,8 +2239,8 @@
               </td>
             </tr>
 
-            <!-- 31. Gradium Phonon -->
-            <tr data-index="31" data-category="lightweight" data-zh="0" data-zeroshot="0" data-finetune="0" data-cpuconc="1" data-gpuconc="0" data-streaming="1" data-commercial="0" data-isnew="1" data-name="Gradium Phonon" data-license-rank="2">
+            <!-- 32. Gradium Phonon -->
+            <tr data-index="32" data-category="lightweight" data-zh="0" data-zeroshot="0" data-finetune="0" data-cpuconc="1" data-gpuconc="0" data-streaming="1" data-commercial="0" data-isnew="1" data-name="Gradium Phonon" data-license-rank="2">
               <td>
                 <div class="model-name">Gradium Phonon（13M–40M）<span class="badge-new">NEW</span></div>
                 <div class="model-org">Gradium AI</div>
@@ -2228,8 +2280,8 @@
               </td>
             </tr>
 
-            <!-- 32. NeuTTS -->
-            <tr data-index="32" data-category="lightweight" data-zh="1" data-zeroshot="1" data-finetune="0" data-cpuconc="1" data-gpuconc="1" data-streaming="1" data-commercial="1" data-isnew="1" data-name="NeuTTS" data-license-rank="2">
+            <!-- 33. NeuTTS -->
+            <tr data-index="33" data-category="lightweight" data-zh="1" data-zeroshot="1" data-finetune="0" data-cpuconc="1" data-gpuconc="1" data-streaming="1" data-commercial="1" data-isnew="1" data-name="NeuTTS" data-license-rank="2">
               <td>
                 <div class="model-name">NeuTTS（NeuTTS-Mini / Air）<span class="badge-new">NEW</span></div>
                 <div class="model-org">Neuphonic</div>
@@ -2269,8 +2321,8 @@
               </td>
             </tr>
 
-            <!-- 33. MOSS-TTS-Nano -->
-            <tr data-index="33" data-category="lightweight" data-zh="1" data-zeroshot="1" data-finetune="0" data-cpuconc="1" data-gpuconc="1" data-streaming="1" data-commercial="1" data-isnew="1" data-name="MOSS-TTS-Nano" data-license-rank="1">
+            <!-- 34. MOSS-TTS-Nano -->
+            <tr data-index="34" data-category="lightweight" data-zh="1" data-zeroshot="1" data-finetune="0" data-cpuconc="1" data-gpuconc="1" data-streaming="1" data-commercial="1" data-isnew="1" data-name="MOSS-TTS-Nano" data-license-rank="1">
               <td>
                 <div class="model-name">MOSS-TTS-Nano<span class="badge-new">NEW</span></div>
                 <div class="model-org">复旦 OpenMOSS</div>
@@ -2312,8 +2364,8 @@
               </td>
             </tr>
 
-            <!-- 34. GPT-SoVITS -->
-            <tr data-index="34" data-category="toolkit" data-zh="1" data-zeroshot="1" data-finetune="1" data-cpuconc="0" data-gpuconc="0" data-streaming="1" data-commercial="1" data-name="GPT-SoVITS" data-license-rank="1">
+            <!-- 35. GPT-SoVITS -->
+            <tr data-index="35" data-category="toolkit" data-zh="1" data-zeroshot="1" data-finetune="1" data-cpuconc="0" data-gpuconc="0" data-streaming="1" data-commercial="1" data-name="GPT-SoVITS" data-license-rank="1">
               <td>
                 <div class="model-name">GPT-SoVITS</div>
                 <div class="model-org">RVC-Boss 社区</div>
@@ -2356,8 +2408,8 @@
               </td>
             </tr>
 
-            <!-- 35. OpenVoice -->
-            <tr data-index="35" data-category="toolkit" data-zh="1" data-zeroshot="1" data-finetune="0" data-cpuconc="1" data-gpuconc="1" data-streaming="1" data-commercial="1" data-name="OpenVoice" data-license-rank="1">
+            <!-- 36. OpenVoice -->
+            <tr data-index="36" data-category="toolkit" data-zh="1" data-zeroshot="1" data-finetune="0" data-cpuconc="1" data-gpuconc="1" data-streaming="1" data-commercial="1" data-name="OpenVoice" data-license-rank="1">
               <td>
                 <div class="model-name">OpenVoice（v1 / v2）</div>
                 <div class="model-org">MyShell AI</div>
@@ -2397,8 +2449,8 @@
               </td>
             </tr>
 
-            <!-- 36. XTTS-v2 -->
-            <tr data-index="36" data-category="toolkit" data-zh="1" data-zeroshot="1" data-finetune="1" data-cpuconc="0" data-gpuconc="0" data-streaming="1" data-commercial="0" data-name="XTTS-v2" data-license-rank="2">
+            <!-- 37. XTTS-v2 -->
+            <tr data-index="37" data-category="toolkit" data-zh="1" data-zeroshot="1" data-finetune="1" data-cpuconc="0" data-gpuconc="0" data-streaming="1" data-commercial="0" data-name="XTTS-v2" data-license-rank="2">
               <td>
                 <div class="model-name">XTTS-v2（Coqui TTS / Idiap 版）</div>
                 <div class="model-org">Coqui AI / Idiap 社区</div>
@@ -2441,8 +2493,8 @@
               </td>
             </tr>
 
-            <!-- 37. PaddleSpeech -->
-            <tr data-index="37" data-category="toolkit" data-zh="1" data-zeroshot="0" data-finetune="1" data-cpuconc="1" data-gpuconc="1" data-streaming="1" data-commercial="1" data-name="PaddleSpeech" data-license-rank="1">
+            <!-- 38. PaddleSpeech -->
+            <tr data-index="38" data-category="toolkit" data-zh="1" data-zeroshot="0" data-finetune="1" data-cpuconc="1" data-gpuconc="1" data-streaming="1" data-commercial="1" data-name="PaddleSpeech" data-license-rank="1">
               <td>
                 <div class="model-name">PaddleSpeech</div>
                 <div class="model-org">百度飞桨 (PaddlePaddle)</div>
@@ -2485,8 +2537,8 @@
               </td>
             </tr>
 
-            <!-- 38. OuteTTS -->
-            <tr data-index="38" data-category="toolkit" data-zh="1" data-zeroshot="1" data-finetune="1" data-cpuconc="0" data-gpuconc="0" data-streaming="0" data-commercial="0" data-isnew="1" data-name="OuteTTS" data-license-rank="3">
+            <!-- 39. OuteTTS -->
+            <tr data-index="39" data-category="toolkit" data-zh="1" data-zeroshot="1" data-finetune="1" data-cpuconc="0" data-gpuconc="0" data-streaming="0" data-commercial="0" data-isnew="1" data-name="OuteTTS" data-license-rank="3">
               <td>
                 <div class="model-name">OuteTTS<span class="badge-new">NEW</span></div>
                 <div class="model-org">OuteAI</div>
@@ -2526,8 +2578,8 @@
               </td>
             </tr>
 
-            <!-- 39. Parler-TTS -->
-            <tr data-index="39" data-category="toolkit" data-zh="0" data-zeroshot="0" data-finetune="1" data-cpuconc="0" data-gpuconc="0" data-streaming="1" data-commercial="1" data-isnew="1" data-name="Parler-TTS" data-license-rank="1">
+            <!-- 40. Parler-TTS -->
+            <tr data-index="40" data-category="toolkit" data-zh="0" data-zeroshot="0" data-finetune="1" data-cpuconc="0" data-gpuconc="0" data-streaming="1" data-commercial="1" data-isnew="1" data-name="Parler-TTS" data-license-rank="1">
               <td>
                 <div class="model-name">Parler-TTS<span class="badge-new">NEW</span></div>
                 <div class="model-org">Hugging Face</div>
@@ -2566,8 +2618,8 @@
               </td>
             </tr>
 
-            <!-- 40. ChatTTS -->
-            <tr data-index="40" data-category="expressive" data-zh="1" data-zeroshot="0" data-finetune="0" data-cpuconc="0" data-gpuconc="0" data-streaming="0" data-commercial="0" data-name="ChatTTS" data-license-rank="3">
+            <!-- 41. ChatTTS -->
+            <tr data-index="41" data-category="expressive" data-zh="1" data-zeroshot="0" data-finetune="0" data-cpuconc="0" data-gpuconc="0" data-streaming="0" data-commercial="0" data-name="ChatTTS" data-license-rank="3">
               <td>
                 <div class="model-name">ChatTTS</div>
                 <div class="model-org">2noise</div>
@@ -2604,8 +2656,8 @@
               </td>
             </tr>
 
-            <!-- 41. EmotiVoice -->
-            <tr data-index="41" data-category="expressive" data-zh="1" data-zeroshot="0" data-finetune="1" data-cpuconc="0" data-gpuconc="1" data-streaming="0" data-commercial="1" data-name="EmotiVoice" data-license-rank="1">
+            <!-- 42. EmotiVoice -->
+            <tr data-index="42" data-category="expressive" data-zh="1" data-zeroshot="0" data-finetune="1" data-cpuconc="0" data-gpuconc="1" data-streaming="0" data-commercial="1" data-name="EmotiVoice" data-license-rank="1">
               <td>
                 <div class="model-name">EmotiVoice</div>
                 <div class="model-org">网易有道</div>
@@ -2648,8 +2700,8 @@
               </td>
             </tr>
 
-            <!-- 42. Orpheus-TTS -->
-            <tr data-index="42" data-category="expressive" data-zh="0" data-zeroshot="1" data-finetune="1" data-cpuconc="0" data-gpuconc="1" data-streaming="1" data-commercial="1" data-name="Orpheus-TTS" data-license-rank="1">
+            <!-- 43. Orpheus-TTS -->
+            <tr data-index="43" data-category="expressive" data-zh="0" data-zeroshot="1" data-finetune="1" data-cpuconc="0" data-gpuconc="1" data-streaming="1" data-commercial="1" data-name="Orpheus-TTS" data-license-rank="1">
               <td>
                 <div class="model-name">Orpheus-TTS</div>
                 <div class="model-org">Canopy Labs</div>
@@ -2692,8 +2744,8 @@
               </td>
             </tr>
 
-            <!-- 43. Dia -->
-            <tr data-index="43" data-category="expressive" data-zh="0" data-zeroshot="1" data-finetune="0" data-cpuconc="0" data-gpuconc="0" data-streaming="0" data-commercial="1" data-name="Dia" data-license-rank="1">
+            <!-- 44. Dia -->
+            <tr data-index="44" data-category="expressive" data-zh="0" data-zeroshot="1" data-finetune="0" data-cpuconc="0" data-gpuconc="0" data-streaming="0" data-commercial="1" data-name="Dia" data-license-rank="1">
               <td>
                 <div class="model-name">Dia（含 Dia2）</div>
                 <div class="model-org">Nari Labs</div>
@@ -2730,8 +2782,8 @@
               </td>
             </tr>
 
-            <!-- 44. Chatterbox -->
-            <tr data-index="44" data-category="expressive" data-zh="1" data-zeroshot="1" data-finetune="0" data-cpuconc="0" data-gpuconc="0" data-streaming="0" data-commercial="1" data-name="Chatterbox" data-license-rank="1">
+            <!-- 45. Chatterbox -->
+            <tr data-index="45" data-category="expressive" data-zh="1" data-zeroshot="1" data-finetune="0" data-cpuconc="0" data-gpuconc="0" data-streaming="0" data-commercial="1" data-name="Chatterbox" data-license-rank="1">
               <td>
                 <div class="model-name">Chatterbox</div>
                 <div class="model-org">Resemble AI</div>
@@ -2768,8 +2820,8 @@
               </td>
             </tr>
 
-            <!-- 45. Sesame CSM -->
-            <tr data-index="45" data-category="expressive" data-zh="0" data-zeroshot="1" data-finetune="1" data-cpuconc="0" data-gpuconc="0" data-streaming="1" data-commercial="1" data-name="Sesame CSM" data-license-rank="1">
+            <!-- 46. Sesame CSM -->
+            <tr data-index="46" data-category="expressive" data-zh="0" data-zeroshot="1" data-finetune="1" data-cpuconc="0" data-gpuconc="0" data-streaming="1" data-commercial="1" data-name="Sesame CSM" data-license-rank="1">
               <td>
                 <div class="model-name">Sesame CSM（CSM-1B）</div>
                 <div class="model-org">Sesame AI Labs</div>
@@ -2812,8 +2864,8 @@
               </td>
             </tr>
 
-            <!-- 46. StyleTTS 2 -->
-            <tr data-index="46" data-category="expressive" data-zh="0" data-zeroshot="1" data-finetune="1" data-cpuconc="0" data-gpuconc="1" data-streaming="0" data-commercial="1" data-name="StyleTTS 2" data-license-rank="1">
+            <!-- 47. StyleTTS 2 -->
+            <tr data-index="47" data-category="expressive" data-zh="0" data-zeroshot="1" data-finetune="1" data-cpuconc="0" data-gpuconc="1" data-streaming="0" data-commercial="1" data-name="StyleTTS 2" data-license-rank="1">
               <td>
                 <div class="model-name">StyleTTS 2</div>
                 <div class="model-org">Aaron Yinghao Li</div>
@@ -2856,8 +2908,8 @@
               </td>
             </tr>
 
-            <!-- 47. Bark -->
-            <tr data-index="47" data-category="expressive" data-zh="0" data-zeroshot="0" data-finetune="0" data-cpuconc="0" data-gpuconc="0" data-streaming="0" data-commercial="1" data-name="Bark" data-license-rank="1">
+            <!-- 48. Bark -->
+            <tr data-index="48" data-category="expressive" data-zh="0" data-zeroshot="0" data-finetune="0" data-cpuconc="0" data-gpuconc="0" data-streaming="0" data-commercial="1" data-name="Bark" data-license-rank="1">
               <td>
                 <div class="model-name">Bark</div>
                 <div class="model-org">Suno AI</div>
@@ -2894,8 +2946,8 @@
               </td>
             </tr>
 
-            <!-- 48. VibeVoice (1.5B) -->
-            <tr data-index="48" data-category="expressive" data-zh="1" data-zeroshot="1" data-finetune="0" data-cpuconc="0" data-gpuconc="0" data-streaming="1" data-commercial="1" data-isnew="1" data-name="VibeVoice (1.5B)" data-license-rank="1">
+            <!-- 49. VibeVoice (1.5B) -->
+            <tr data-index="49" data-category="expressive" data-zh="1" data-zeroshot="1" data-finetune="0" data-cpuconc="0" data-gpuconc="0" data-streaming="1" data-commercial="1" data-isnew="1" data-name="VibeVoice (1.5B)" data-license-rank="1">
               <td>
                 <div class="model-name">VibeVoice（1.5B 长时对话版）<span class="badge-new">NEW</span></div>
                 <div class="model-org">Microsoft 微软</div>
@@ -2935,8 +2987,8 @@
               </td>
             </tr>
 
-            <!-- 49. MOSS-TTS / MOSS-TTSD -->
-            <tr data-index="49" data-category="expressive" data-zh="1" data-zeroshot="1" data-finetune="1" data-cpuconc="0" data-gpuconc="0" data-streaming="1" data-commercial="1" data-isnew="1" data-name="MOSS-TTS / MOSS-TTSD" data-license-rank="1">
+            <!-- 50. MOSS-TTS / MOSS-TTSD -->
+            <tr data-index="50" data-category="expressive" data-zh="1" data-zeroshot="1" data-finetune="1" data-cpuconc="0" data-gpuconc="0" data-streaming="1" data-commercial="1" data-isnew="1" data-name="MOSS-TTS / MOSS-TTSD" data-license-rank="1">
               <td>
                 <div class="model-name">MOSS-TTS / MOSS-TTSD<span class="badge-new">NEW</span></div>
                 <div class="model-org">复旦 OpenMOSS</div>
@@ -2979,8 +3031,8 @@
               </td>
             </tr>
 
-            <!-- 50. Step-Audio -->
-            <tr data-index="50" data-category="expressive" data-zh="1" data-zeroshot="1" data-finetune="1" data-cpuconc="0" data-gpuconc="0" data-streaming="1" data-commercial="1" data-isnew="1" data-name="Step-Audio" data-license-rank="1">
+            <!-- 51. Step-Audio -->
+            <tr data-index="51" data-category="expressive" data-zh="1" data-zeroshot="1" data-finetune="1" data-cpuconc="0" data-gpuconc="0" data-streaming="1" data-commercial="1" data-isnew="1" data-name="Step-Audio" data-license-rank="1">
               <td>
                 <div class="model-name">Step-Audio（含 Step-Audio2 / EditX）<span class="badge-new">NEW</span></div>
                 <div class="model-org">阶跃星辰 StepFun</div>
@@ -3023,8 +3075,8 @@
               </td>
             </tr>
 
-            <!-- 51. SoulX-Podcast -->
-            <tr data-index="51" data-category="expressive" data-zh="1" data-zeroshot="1" data-finetune="0" data-cpuconc="0" data-gpuconc="0" data-streaming="0" data-commercial="1" data-isnew="1" data-name="SoulX-Podcast" data-license-rank="1">
+            <!-- 52. SoulX-Podcast -->
+            <tr data-index="52" data-category="expressive" data-zh="1" data-zeroshot="1" data-finetune="0" data-cpuconc="0" data-gpuconc="0" data-streaming="0" data-commercial="1" data-isnew="1" data-name="SoulX-Podcast" data-license-rank="1">
               <td>
                 <div class="model-name">SoulX-Podcast<span class="badge-new">NEW</span></div>
                 <div class="model-org">Soul-AILab</div>
@@ -3061,8 +3113,8 @@
               </td>
             </tr>
 
-            <!-- 52. Echo-TTS -->
-            <tr data-index="52" data-category="expressive" data-zh="0" data-zeroshot="1" data-finetune="0" data-cpuconc="0" data-gpuconc="0" data-streaming="0" data-commercial="0" data-isnew="1" data-name="Echo-TTS" data-license-rank="3">
+            <!-- 53. Echo-TTS -->
+            <tr data-index="53" data-category="expressive" data-zh="0" data-zeroshot="1" data-finetune="0" data-cpuconc="0" data-gpuconc="0" data-streaming="0" data-commercial="0" data-isnew="1" data-name="Echo-TTS" data-license-rank="3">
               <td>
                 <div class="model-name">Echo-TTS<span class="badge-new">NEW</span></div>
                 <div class="model-org">jordandare / LAION-AI 开源分支</div>
@@ -3103,7 +3155,7 @@
 
       <div id="emptyState" class="empty-state">
         <p style="font-size: 15px; font-weight: 600; color: #334155; margin: 0 0 6px;">没有找到符合当前筛选条件的开源模型</p>
-        <p style="margin: 0 0 14px;">可以尝试减少筛选标签、更换关键词，或点击下方按钮恢复全部 52 个项目。</p>
+        <p style="margin: 0 0 14px;">可以尝试减少筛选标签、更换关键词，或点击下方按钮恢复全部 53 个项目。</p>
         <button type="button" class="btn btn-primary" id="emptyResetBtn">显示全部模型</button>
       </div>
     </main>

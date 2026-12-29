@@ -3,7 +3,7 @@
     "badge": "开源语音合成（TTS）工程选型参考",
     "title": "主流开源 TTS（语音合成）模型全景对比表",
     "subtitle": "整理截至 2026 年主流开源 TTS 模型与推理框架（涵盖新一代语音大模型、高并发轻量 / CPU 模型、少样本微调工具与对话表现力模型），包含开源仓库与说明文档链接。",
-    "updated_at": "2026-12"
+    "updated_at": "2026-12-30"
   },
   "categories": [
     {
@@ -4361,6 +4361,99 @@
           "url": "https://huggingface.co/jordand/echo-tts-base"
         }
       ]
+    },
+    {
+      "name": "Breeze-TTS-2",
+      "display_name": "Breeze TTS 2",
+      "org": "BreezeBlue",
+      "category": "foundation",
+      "category_tag": "语音大模型 / 零样本克隆",
+      "license_rank": 3,
+      "flags": {
+        "zh": true,
+        "zeroshot": true,
+        "finetune": false,
+        "cpuconc": false,
+        "gpuconc": false,
+        "streaming": true,
+        "commercial": false,
+        "isnew": true,
+        "updated": false
+      },
+      "architecture": {
+        "detail": "开放权重端到端 TTS：文本编码器 + 主干自回归解码 + 深度解码器 + 流式音频编解码器，音频 tokenizer 基于 Qwen3-TTS（Apache 2.0）；提供 eager 与 CUDA Graph 静态图加速路径（按 CFG 形状与文本/提示长度分桶），支持流式单并发 API 输出 24 kHz PCM。",
+        "hint": "参数量未在模型卡披露；eager 推理约占用 7.7 GiB 显存，--fast-all 路径约 14.4 GiB"
+      },
+      "language": {
+        "badges": [
+          {
+            "style": "green",
+            "text": "中文优秀"
+          },
+          {
+            "style": "green",
+            "text": "英文优秀"
+          }
+        ],
+        "detail": "单模型支持中英双语，指令语言需与目标文本语言一致；支持文本内联表现性事件（英文圆括号如 (laugh)/(sigh)，中文方括号如 [笑]/[叹气]）。",
+        "hint": "中英双语"
+      },
+      "cloning": {
+        "badges": [
+          {
+            "style": "blue",
+            "text": "零样本克隆"
+          },
+          {
+            "style": "blue",
+            "text": "声音设计"
+          },
+          {
+            "style": "blue",
+            "text": "指令化声音指导"
+          }
+        ],
+        "detail": "Voice Clone 需参考音频及其精确文字稿以保留音色、节奏、情感与风格；Voice Design 可仅凭自然语言描述在无参考音频下生成音色；Voice Direction 在克隆音色的同时按指令调节语气、情绪、语速与表达；模型卡未提供微调训练脚本或微调流程说明。",
+        "hint": "克隆需参考音频 + 准确转写文本"
+      },
+      "concurrency": {
+        "badges": [
+          {
+            "style": "green",
+            "text": "低延迟流式"
+          },
+          {
+            "style": "blue",
+            "text": "单卡实时"
+          }
+        ],
+        "detail": "需 Linux + CUDA 版 NVIDIA GPU，推荐 12 GB 显存（eager）或 24 GB（fast 路径）；官方称 H100 预热 fast 路径下首包延迟低于 40 ms、RTF 约 0.32（约 3.1 倍实时）；流式 API 为单并发设计，未声明 CPU 推理或动态批处理/多并发高吞吐方案。",
+        "hint": "无 CPU 推理支持；未提供动态批处理"
+      },
+      "license": {
+        "badges": [
+          {
+            "style": "red",
+            "text": "权重非商用"
+          }
+        ],
+        "detail": "源代码为 Apache 2.0（音频 tokenizer 源自 Qwen3-TTS，Apache 2.0），但模型权重、检查点、适配器、衍生模型及自托管输出受 BreezeBlue Research and Non-Commercial License 约束，仅限研究与非商用；付费托管平台/API 的输出可商用，但不授予开放权重或自托管输出的商用权利。",
+        "hint": "代码 Apache 2.0 / 权重非商用，自托管输出不可商用"
+      },
+      "notes": "面向实时交互的开放权重双语 TTS，兼具零样本克隆、无参考声音设计与指令化情感控制，并支持文本内联表现性事件，H100 上首包延迟低于 40 ms；局限在于权重为非商用研究许可、需要 CUDA GPU 且流式 API 仅单并发，适合研究与实时交互演示场景。",
+      "links": [
+        {
+          "role": "repo",
+          "label": "GitHub 开源仓库",
+          "url": "https://github.com/breezeblue-ai/breeze-tts"
+        },
+        {
+          "role": "doc",
+          "label": "HF 模型卡 & 说明",
+          "url": "https://huggingface.co/BreezeBlue/Breeze-TTS-2"
+        }
+      ],
+      "added_at": "2026-12-30"
     }
   ],
   "guides": [
