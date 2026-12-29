@@ -65,7 +65,7 @@ newttsboard/
 
 ## 每日 22:00 自动收集与发布配置
 
-仓库内置 [daily-discover.yml](.github/workflows/daily-discover.yml) 与 [discover.py](scripts/discover.py)，每天 **UTC 14:00（北京时间 22:00）** 自动执行：
+仓库内置 [daily-discover.yml](.github/workflows/daily-discover.yml) 与 [discover.py](scripts/discover.py)，每天 **UTC 14:17（北京时间 22:17，已错开整点高峰）** 自动执行：
 1. 抓取 Hugging Face 与 GitHub 上热度上升的 TTS 新候选，结合 `data/models.json`、`data/ignored.json` 与 30 天缓存去重去噪；
 2. 拉取真实 README / Model Card 并提取真实 URL 白名单，调用 OpenAI 兼容 LLM API 判断是否收录并生成结构化 JSON；
 3. 严格校验字段、去重并逐条 HTTP 探活外链；通过后执行 `build.py` 与 `validate.py`；
