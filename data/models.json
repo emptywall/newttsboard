@@ -3,7 +3,7 @@
     "badge": "开源语音合成（TTS）工程选型参考",
     "title": "主流开源 TTS（语音合成）模型全景对比表",
     "subtitle": "整理截至 2026 年主流开源 TTS 模型与推理框架（涵盖新一代语音大模型、高并发轻量 / CPU 模型、少样本微调工具与对话表现力模型），包含开源仓库与说明文档链接。",
-    "updated_at": "2026-12-30"
+    "updated_at": "2027-01-01"
   },
   "categories": [
     {
@@ -4454,6 +4454,431 @@
         }
       ],
       "added_at": "2026-12-30"
+    },
+    {
+      "name": "LLaDA3.0-Live",
+      "display_name": "LLaDA3.0-Live",
+      "org": "Inclusion AI (Ant Group)",
+      "category": "foundation",
+      "category_tag": "全双工语音大模型",
+      "license_rank": 1,
+      "flags": {
+        "zh": true,
+        "zeroshot": false,
+        "finetune": false,
+        "cpuconc": false,
+        "gpuconc": true,
+        "streaming": true,
+        "commercial": true,
+        "isnew": true,
+        "updated": false
+      },
+      "architecture": {
+        "detail": "Thinker-Talker 双模块：Thinker 为 7.9B 混合专家（MoE）骨干、每 token 激活 1.3B，接收 16kHz 音频 400ms 分块并输出语音文本与控制事件；Talker 通过时序预测器与波形解码器将文本转为 24kHz/80ms 音频帧，支持块扩散自投机解码。",
+        "hint": "Thinker 7.9B MoE（激活 1.3B）+ Talker"
+      },
+      "language": {
+        "badges": [
+          {
+            "style": "green",
+            "text": "中英双语"
+          },
+          {
+            "style": "blue",
+            "text": "方言/情感控制"
+          }
+        ],
+        "detail": "官方支持中文与英文；Talker 可通过提示词控制音高、语速、响度、情感、方言与非语言声音。",
+        "hint": ""
+      },
+      "cloning": {
+        "badges": [
+          {
+            "style": "slate",
+            "text": "未提供零样本克隆"
+          }
+        ],
+        "detail": "模型卡未声明零样本音色克隆或微调能力，主打全双工对话与表现力控制而非声音克隆。",
+        "hint": ""
+      },
+      "concurrency": {
+        "badges": [
+          {
+            "style": "green",
+            "text": "低延迟流式"
+          },
+          {
+            "style": "blue",
+            "text": "GPU 高并发"
+          }
+        ],
+        "detail": "Talker 首帧约 10ms 输出，支持流式 24kHz 合成；并发服务需两张 GPU（Thinker 与 Talker 各一）并配合 SGLang/SGLang-Omni 部署；独立 Talker 可在 CPU 或单卡 GPU 运行；同时提供 GGUF/llama.cpp 与 MLX 本地推理路径。",
+        "hint": "并发建议双卡；单 Talker 可 CPU"
+      },
+      "license": {
+        "badges": [
+          {
+            "style": "green",
+            "text": "Apache 2.0"
+          }
+        ],
+        "detail": "模型卡标注 license: apache-2.0；代码与权重同仓发布，含需 trust_remote_code 的自定义 Python 代码，部署前应审阅。",
+        "hint": "商用友好"
+      },
+      "notes": "全双工语音对话大模型，可边说边听并支持异步任务委托，Talker 亦可单独作为流式 TTS 使用；局限在于不含声音克隆能力、Thinker 需 CUDA BF16 显卡且并发需双卡部署。",
+      "links": [
+        {
+          "role": "repo",
+          "label": "GitHub 开源仓库",
+          "url": "https://github.com/inclusionAI/LLaDA3.0-Live"
+        },
+        {
+          "role": "doc",
+          "label": "HF 模型卡 & 说明",
+          "url": "https://huggingface.co/inclusionAI/LLaDA3.0-Live"
+        }
+      ],
+      "added_at": "2027-01-01"
+    },
+    {
+      "name": "SpeechT5",
+      "display_name": "SpeechT5 (TTS)",
+      "org": "Microsoft",
+      "category": "foundation",
+      "category_tag": "统一模态编码器-解码器 / 端到端 TTS",
+      "license_rank": 1,
+      "flags": {
+        "zh": false,
+        "zeroshot": false,
+        "finetune": true,
+        "cpuconc": false,
+        "gpuconc": false,
+        "streaming": false,
+        "commercial": true,
+        "isnew": true,
+        "updated": false
+      },
+      "architecture": {
+        "detail": "共享编码器-解码器 + 六个模态相关 pre/post-nets 的统一模态预训练框架，通过跨模态向量量化对齐文本与语音；本条目为 LibriTTS 微调的 TTS 变体，由模型生成声学特征并配合 SpeechT5 HiFi-GAN 声码器输出 16 kHz 波形。",
+        "hint": ""
+      },
+      "language": {
+        "badges": [
+          {
+            "style": "amber",
+            "text": "英文为主"
+          }
+        ],
+        "detail": "在 LibriTTS 英文语料上微调，模型卡未标注多语种支持；可通过微调迁移到其他语言/数据集。",
+        "hint": ""
+      },
+      "cloning": {
+        "badges": [
+          {
+            "style": "blue",
+            "text": "x-vector 说话人条件"
+          },
+          {
+            "style": "green",
+            "text": "支持微调"
+          }
+        ],
+        "detail": "通过外部说话人嵌入（如 CMU-Arctic x-vector）控制音色，模型卡提示可替换为自己的嵌入；提供 Colab 微调示例，可适配新数据集或新语言。",
+        "hint": ""
+      },
+      "concurrency": {
+        "badges": [
+          {
+            "style": "slate",
+            "text": "离线合成"
+          }
+        ],
+        "detail": "可通过 🤗 Transformers pipeline 本地推理；模型卡未说明流式输出、纯 CPU 高并发或 vLLM/SGLang/TensorRT 等批量加速支持。",
+        "hint": ""
+      },
+      "license": {
+        "badges": [
+          {
+            "style": "green",
+            "text": "MIT"
+          }
+        ],
+        "detail": "代码与原始权重均为 MIT 许可，可商用。",
+        "hint": "商用友好"
+      },
+      "notes": "学术经典的统一模态语音模型，MIT 许可、Transformers 原生可用且易于微调；但以英文 LibriTTS 为主、音色依赖外部 x-vector 嵌入，无流式与高并发加速文档，适合研究参考与低成本自建微调。",
+      "links": [
+        {
+          "role": "repo",
+          "label": "GitHub 开源仓库",
+          "url": "https://github.com/microsoft/SpeechT5"
+        },
+        {
+          "role": "doc",
+          "label": "HF 模型卡 & 说明",
+          "url": "https://huggingface.co/microsoft/speecht5_tts"
+        }
+      ],
+      "added_at": "2027-01-01"
+    },
+    {
+      "name": "Caramel-2",
+      "display_name": "Caramel-2",
+      "org": "naklecha / Cloudy",
+      "category": "expressive",
+      "category_tag": "表现力语音模型 / 端侧离线",
+      "license_rank": 1,
+      "flags": {
+        "zh": false,
+        "zeroshot": false,
+        "finetune": false,
+        "cpuconc": false,
+        "gpuconc": false,
+        "streaming": true,
+        "commercial": true,
+        "isnew": true,
+        "updated": false
+      },
+      "architecture": {
+        "detail": "1.1B 参数非量化自回归 TTS 模型，权重为普通 safetensors（model.safetensors + 独立声码器 vocoder.safetensors + 双音色 voices.safetensors），输出 48 kHz 单声道音频；基于 MLX 实现，面向 Apple Silicon 本地离线推理，支持 6 种语气、<p:200/500/900> 停顿提示、犹豫与笑声等副语言现象，默认 best-of 多次采样择优。",
+        "hint": "1.1B 参数，约 2.4 GB 权重"
+      },
+      "language": {
+        "badges": [
+          {
+            "style": "amber",
+            "text": "仅英文"
+          }
+        ],
+        "detail": "仅支持英文；作者明确指出不支持其他语种，且长句、数字与字母串（约 1/10 出错）是主要弱点。",
+        "hint": "单语种模型"
+      },
+      "cloning": {
+        "badges": [
+          {
+            "style": "slate",
+            "text": "无零样本克隆"
+          }
+        ],
+        "detail": "模型内置两个固定英文音色（caramel-2-female / caramel-2-male），不含参考音频克隆能力；许可允许自行微调，但仓库未提供训练脚本。",
+        "hint": "双固定音色"
+      },
+      "concurrency": {
+        "badges": [
+          {
+            "style": "green",
+            "text": "流式低延迟"
+          },
+          {
+            "style": "slate",
+            "text": "仅 Apple Silicon"
+          }
+        ],
+        "detail": "提供 Python 流式接口，M3 Pro 实测首音约 0.2 秒，实时率约 2x；非流式单条生成耗时约等于音频时长（默认四取样加倍），显存/内存占用最高约 5.3 GB，需要约 4 GB 磁盘。官方仅在 Apple Silicon Mac 上测试，NVIDIA GPU 需自行移植，未提供批处理/服务化高吞吐方案。",
+        "hint": "面向单机 MacBook 端侧"
+      },
+      "license": {
+        "badges": [
+          {
+            "style": "green",
+            "text": "Apache 2.0"
+          },
+          {
+            "style": "green",
+            "text": "允许商用"
+          }
+        ],
+        "detail": "代码与权重均为 Apache 2.0，可商用、可修改、可微调；再分发模型或衍生品需保留 LICENSE/NOTICE 并署名 Cloudy。",
+        "hint": "商用友好"
+      },
+      "notes": "亮点是 1.1B 单模型即可在 MacBook 上离线生成带笑声、犹豫与 6 种语气的自然人声且支持流式；局限是仅英文、仅两个固定音色、无克隆能力，长文本与数字字母串错误率偏高，且官方仅验证 Apple Silicon 环境。",
+      "links": [
+        {
+          "role": "repo",
+          "label": "GitHub 开源仓库",
+          "url": "https://github.com/naklecha/caramel-2"
+        },
+        {
+          "role": "doc",
+          "label": "HF 模型卡 & 说明",
+          "url": "https://huggingface.co/naklecha/caramel-2"
+        }
+      ],
+      "added_at": "2027-01-01"
+    },
+    {
+      "name": "MetaVoice-1B",
+      "display_name": "MetaVoice-1B",
+      "org": "MetaVoice (metavoiceio)",
+      "category": "foundation",
+      "category_tag": "语音大模型 / 零样本克隆",
+      "license_rank": 1,
+      "flags": {
+        "zh": false,
+        "zeroshot": true,
+        "finetune": true,
+        "cpuconc": false,
+        "gpuconc": true,
+        "streaming": false,
+        "commercial": true,
+        "isnew": true,
+        "updated": false
+      },
+      "architecture": {
+        "detail": "因果 GPT 以文本+音频为上下文、在 token 嵌入层注入说话人条件（来自独立声纹网络），按扁平交错方式预测 EnCodec 前两层 token；再由约 10M 参数的非因果 Transformer 并行预测其余 6 层；波形由 multi-band diffusion 生成，最后用 DeepFilterNet 去除扩散产生的背景伪影。",
+        "hint": "1.2B 参数基座，10 万小时语音训练"
+      },
+      "language": {
+        "badges": [
+          {
+            "style": "green",
+            "text": "英文优秀"
+          }
+        ],
+        "detail": "Model Card 仅声明英语（美式/英式口音的情绪化节奏与语调），未声称中文或其他语种支持。",
+        "hint": "仅支持英语"
+      },
+      "cloning": {
+        "badges": [
+          {
+            "style": "blue",
+            "text": "零样本克隆"
+          },
+          {
+            "style": "green",
+            "text": "少样本微调"
+          }
+        ],
+        "detail": "美式/英式音色支持 30 秒参考音频零样本克隆；音色微调可用少至约 1 分钟数据（README 称对印度口音说话人有成功案例），并对长文本合成提供支持。",
+        "hint": "零样本 + 微调双路径"
+      },
+      "concurrency": {
+        "badges": [
+          {
+            "style": "blue",
+            "text": "GPU 批量推理"
+          },
+          {
+            "style": "amber",
+            "text": "流式待发布"
+          }
+        ],
+        "detail": "支持 Flash Decoding 的 KV 缓存与含不同文本长度的批处理，非因果 Transformer 可并行预测时间步；README 将长文本/任意长度与流式列为后续计划，当前不提供流式接口。",
+        "hint": "批处理 + KV 缓存加速"
+      },
+      "license": {
+        "badges": [
+          {
+            "style": "green",
+            "text": "Apache 2.0"
+          }
+        ],
+        "detail": "Model Card 标注 license: apache-2.0，并声明可无限制使用。",
+        "hint": "商用友好"
+      },
+      "notes": "1.2B 英文情感化 TTS 基座，零样本克隆结合 1 分钟级微调，Apache 2.0 商用友好；不足在于仅支持英语、流式能力尚未落地，适合英文长文本配音与定制音色场景。",
+      "links": [
+        {
+          "role": "repo",
+          "label": "GitHub 开源仓库",
+          "url": "https://github.com/metavoiceio/metavoice-src"
+        },
+        {
+          "role": "doc",
+          "label": "HF 模型卡 & 说明",
+          "url": "https://huggingface.co/metavoiceio/metavoice-1B-v0.1"
+        }
+      ],
+      "added_at": "2027-01-01"
+    },
+    {
+      "name": "Chotu-TTS",
+      "display_name": "Chotu-TTS v0.3",
+      "org": "KingNish",
+      "category": "lightweight",
+      "category_tag": "超轻量端侧 / CPU 流式",
+      "license_rank": 1,
+      "flags": {
+        "zh": false,
+        "zeroshot": false,
+        "finetune": false,
+        "cpuconc": true,
+        "gpuconc": false,
+        "streaming": true,
+        "commercial": true,
+        "isnew": true,
+        "updated": false
+      },
+      "architecture": {
+        "detail": "792,489 参数；ONNX Opset 17、24 kHz 输出；流式解码器（dec_dim=160、4 头、dec_loops=4、dec_lookahead=2）配合逐块 FiLM 说话人条件注入，并内置 n_fft=512 的轻量流式 FFT 声码器（4 个 ConvNeXt 块），整体打包为单个 INT8 ONNX 文件；另提供 MatMul INT8 与 FP32 版本。",
+        "hint": "约 0.79M 参数；INT8 模型 0.95 MB"
+      },
+      "language": {
+        "badges": [
+          {
+            "style": "green",
+            "text": "英文专用"
+          },
+          {
+            "style": "slate",
+            "text": "美式/英式口音"
+          }
+        ],
+        "detail": "仅支持英文，内置 8 个音色覆盖美式与英式口音；bf_*/bm_* 前缀切换为英式 G2P。",
+        "hint": "无中文能力"
+      },
+      "cloning": {
+        "badges": [
+          {
+            "style": "blue",
+            "text": "8 内置音色"
+          },
+          {
+            "style": "slate",
+            "text": "音色向量可混合"
+          }
+        ],
+        "detail": "不支持零样本克隆；音色为 224 维 float32 向量（896 B/个），可在同一向量空间内做线性插值混合，通过 voice_path 指定音色。",
+        "hint": "无克隆/微调说明"
+      },
+      "concurrency": {
+        "badges": [
+          {
+            "style": "green",
+            "text": "5 ms TTFA 流式"
+          },
+          {
+            "style": "blue",
+            "text": "单核 CPU 高吞吐"
+          }
+        ],
+        "detail": "纯 CPU 与 WASM 端侧部署，单核最高约 125x 实时（RTF 0.0080，MatMul INT8 版），旗舰版约 96x 实时；支持边输入 token 边输出音频的 5 ms TTFA 流式接口。",
+        "hint": "未声明 GPU/批量加速方案"
+      },
+      "license": {
+        "badges": [
+          {
+            "style": "green",
+            "text": "Apache 2.0"
+          }
+        ],
+        "detail": "Model Card 声明代码与权重均以 Apache 2.0 发布，商用与非商用均可。",
+        "hint": "商用友好"
+      },
+      "notes": "亚 1MB 级别的英文流式 TTS，在 CPU 单核上可达百倍实时并支持 5 ms 首包，适合浏览器/WASM 与语音 Agent 端侧场景；局限是仅英文、无零样本克隆与多语种能力。",
+      "links": [
+        {
+          "role": "repo",
+          "label": "GitHub 开源仓库",
+          "url": "https://github.com/KingNish24/chotu-tts"
+        },
+        {
+          "role": "doc",
+          "label": "HF 模型卡 & 说明",
+          "url": "https://huggingface.co/KingNish/Chotu-TTS-v0.3"
+        }
+      ],
+      "added_at": "2027-01-01"
     }
   ],
   "guides": [
