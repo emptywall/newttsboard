@@ -3,7 +3,7 @@
     "badge": "开源语音合成（TTS）工程选型参考",
     "title": "主流开源 TTS（语音合成）模型全景对比表",
     "subtitle": "整理截至 2026 年主流开源 TTS 模型与推理框架（涵盖新一代语音大模型、高并发轻量 / CPU 模型、少样本微调工具与对话表现力模型），包含开源仓库与说明文档链接。",
-    "updated_at": "2027-01-01"
+    "updated_at": "2027-01-02"
   },
   "categories": [
     {
@@ -4879,6 +4879,277 @@
         }
       ],
       "added_at": "2027-01-01"
+    },
+    {
+      "name": "UniThroat",
+      "display_name": "UniThroat 物理声带 TTS",
+      "org": "babysor / noiz.ai",
+      "category": "lightweight",
+      "category_tag": "物理声带 / CPU 实时",
+      "license_rank": 1,
+      "flags": {
+        "zh": true,
+        "zeroshot": true,
+        "finetune": false,
+        "cpuconc": true,
+        "gpuconc": false,
+        "streaming": true,
+        "commercial": true,
+        "isnew": true,
+        "updated": false
+      },
+      "architecture": {
+        "detail": "非神经声码器路线：Rust 实现 3D 声道 FDTD 物理仿真核心，通过气流与声带振动建模产生波形；神经网络（ONNX）仅用于录音分析、声道几何反演与发音规划，声音引擎本身可零神经后滤波输出。",
+        "hint": "神经权重约 12 MB（按需加载）；物理核心无神经声码器"
+      },
+      "language": {
+        "badges": [
+          {
+            "style": "green",
+            "text": "英文（主力）"
+          },
+          {
+            "style": "amber",
+            "text": "中文（legacy 回退）"
+          }
+        ],
+        "detail": "Route A 物理核心以英语为主（en_01–en_08 音色卡）；中文/日文经 legacy Chimera 路径与角色音色提供，并非物理核心的主力语种。",
+        "hint": "英语为主，中文为回退路径"
+      },
+      "cloning": {
+        "badges": [
+          {
+            "style": "blue",
+            "text": "3 秒零样本克隆"
+          },
+          {
+            "style": "blue",
+            "text": "跨物种音色克隆"
+          }
+        ],
+        "detail": "录制约 3 秒语音即可生成可移植 VoiceAssetCard 并用于推理；宠物/动物音色可用约 0.7 秒叫声克隆；文档未提供训练式微调流程。",
+        "hint": "端侧/CPU 即可完成音色克隆"
+      },
+      "concurrency": {
+        "badges": [
+          {
+            "style": "green",
+            "text": "CPU 实时"
+          },
+          {
+            "style": "green",
+            "text": "流式输出"
+          }
+        ],
+        "detail": "纯 CPU 可实时运行，96 kHz 下约 35% 单核占用；提供 CPU-only Docker 与 OpenAI 兼容流式接口，音频线程零堆分配；未提供 GPU 批处理高吞吐推理生态。",
+        "hint": "零 GPU 依赖；无 vLLM/TensorRT 类 GPU 批处理加速"
+      },
+      "license": {
+        "badges": [
+          {
+            "style": "green",
+            "text": "MIT"
+          }
+        ],
+        "detail": "代码为 MIT；仓库内置 ONNX 权重亦标注为 MIT，可商用。",
+        "hint": "商用友好"
+      },
+      "notes": "以物理声道 FDTD 仿真替代神经声码器，零 GPU 即可实时流式推理并支持 3 秒克隆，适合端侧、低资源与交互式创意场景；局限在于主力语种为英语、中文依赖 legacy 路径，且缺乏 GPU 高吞吐批处理生态。",
+      "links": [
+        {
+          "role": "repo",
+          "label": "GitHub 开源仓库",
+          "url": "https://github.com/babysor/UniThroat"
+        },
+        {
+          "role": "doc",
+          "label": "Release 说明与预编译 CLI",
+          "url": "https://github.com/babysor/UniThroat/releases/latest"
+        }
+      ],
+      "added_at": "2027-01-02"
+    },
+    {
+      "name": "eSpeak NG",
+      "display_name": "eSpeak NG",
+      "org": "eSpeak NG 开源社区",
+      "category": "lightweight",
+      "category_tag": "共振峰合成 / 多语种端侧",
+      "license_rank": 3,
+      "flags": {
+        "zh": true,
+        "zeroshot": false,
+        "finetune": false,
+        "cpuconc": true,
+        "gpuconc": false,
+        "streaming": false,
+        "commercial": false,
+        "isnew": true,
+        "updated": false
+      },
+      "architecture": {
+        "detail": "基于共振峰合成（formant synthesis）的 C 语言实现，同时支持 Klatt 共振峰合成，并可将 MBROLA 作为后端音素-语音合成器；提供文本转音素（G2P）前端、SSML/HTML 有限支持、命令行与共享库（C API，兼容 espeak 1.48.15 接口）以及 Windows SAPI5 版本，可输出 WAV。",
+        "hint": "程序与多语言数据合计仅数 MB"
+      },
+      "language": {
+        "badges": [
+          {
+            "style": "blue",
+            "text": "100+ 语言与口音"
+          },
+          {
+            "style": "amber",
+            "text": "机械音质"
+          }
+        ],
+        "detail": "官方声明支持 100 多种语言与口音（详见仓库 docs/languages.md），并欢迎母语者补充尚在开发中的语言；由于采用共振峰合成而非真人录音建模，语音清晰、可高速朗读，但自然度与平滑度不及基于真人语音的大型合成器。",
+        "hint": "以语言覆盖广度见长，非自然度见长"
+      },
+      "cloning": {
+        "badges": [
+          {
+            "style": "slate",
+            "text": "无零样本克隆"
+          }
+        ],
+        "detail": "不提供基于参考音频的零样本音色克隆或神经网络微调；个性化通过 voice 变体及其特征参数调整、音素/词典与语调数据的编辑实现。",
+        "hint": "仅参数化音色调节"
+      },
+      "concurrency": {
+        "badges": [
+          {
+            "style": "green",
+            "text": "纯 CPU 实时"
+          },
+          {
+            "style": "green",
+            "text": "MB 级体积"
+          }
+        ],
+        "detail": "纯 CPU 运行的轻量引擎，程序与语言数据仅数 MB，适合 Linux/Windows/Android/BSD/macOS 及嵌入式端侧集成；README 未提及 GPU 加速或动态批处理推理能力。",
+        "hint": "端侧与离线场景友好"
+      },
+      "license": {
+        "badges": [
+          {
+            "style": "red",
+            "text": "GPL-3.0"
+          }
+        ],
+        "detail": "项目以 GPL-3.0 或更新版本发布（Windows 上 getopt 兼容实现来自 NetBSD 的 2-clause BSD）；GPL-3.0 具有强传染性，集成到闭源产品需谨慎评估。",
+        "hint": "强传染性开源许可"
+      },
+      "notes": "经典共振峰合成引擎，体积极小、纯 CPU 可实时运行并覆盖 100+ 语言，适合离线朗读、无障碍与嵌入式场景；局限是音质机械、无克隆能力，且 GPL-3.0 传染性限制商用集成。",
+      "links": [
+        {
+          "role": "repo",
+          "label": "GitHub 开源仓库",
+          "url": "https://github.com/espeak-ng/espeak-ng"
+        },
+        {
+          "role": "doc",
+          "label": "eSpeak NG 路线图 Wiki",
+          "url": "https://github.com/espeak-ng/espeak-ng/wiki/eSpeak-NG-roadmap"
+        }
+      ],
+      "added_at": "2027-01-02"
+    },
+    {
+      "name": "Pokka",
+      "display_name": "Pokka 1.1",
+      "org": "bgub",
+      "category": "lightweight",
+      "category_tag": "轻量多语种流式 TTS",
+      "license_rank": 1,
+      "flags": {
+        "zh": true,
+        "zeroshot": true,
+        "finetune": true,
+        "cpuconc": true,
+        "gpuconc": true,
+        "streaming": true,
+        "commercial": true,
+        "isnew": true,
+        "updated": false
+      },
+      "architecture": {
+        "detail": "自回归 Transformer 骨干 + flow-matching 声学头，复用 Kyutai Mimi 隐变量并经独立流式 Pokka Vocos 声码器解码；提供 Q8 量化包与 PyTorch FP32 权重，推理由统一 Rust 运行时承载（Metal / WebGPU / CPU SIMD / WASM）。",
+        "hint": "Pokka 421M（Q8 约 497MB）/ Pokka Mini 91M 骨干（含声码器约 120M，Q8 约 162MB）"
+      },
+      "language": {
+        "badges": [
+          {
+            "style": "green",
+            "text": "中文/粤语支持"
+          },
+          {
+            "style": "blue",
+            "text": "25 语种"
+          },
+          {
+            "style": "slate",
+            "text": "多地区口音"
+          }
+        ],
+        "detail": "Pokka 覆盖 25 语种（含 zh、yue、en-US/GB/AU、pt-BR/PT、5 种阿拉伯语变体）；Pokka Mini 覆盖前 15 语种。README 自述英文与主要欧语、CJK 自然度最高，长尾语种可用但自然度相对较低。",
+        "hint": "自述非全部语种自然度对齐"
+      },
+      "cloning": {
+        "badges": [
+          {
+            "style": "blue",
+            "text": "零样本克隆"
+          },
+          {
+            "style": "green",
+            "text": "5–10 秒音色"
+          }
+        ],
+        "detail": "5–10 秒录音即可跨语种零样本克隆，支持最长 30 秒输入并由内置 Rust VAD 裁剪静音后打包至 10 秒有效语音；另提供 40 个预置 studio 音色（Mini 30 个）与 PyTorch 权重用于微调。",
+        "hint": "声纹编码约 7.6ms（Metal）"
+      },
+      "concurrency": {
+        "badges": [
+          {
+            "style": "green",
+            "text": "低延迟流式"
+          },
+          {
+            "style": "blue",
+            "text": "CPU 实时"
+          },
+          {
+            "style": "blue",
+            "text": "Metal/WebGPU 加速"
+          }
+        ],
+        "detail": "流式输出 PCM，Mini 在 Apple M4 Pro Metal 下 75.4× 实时、15.1ms TTFA，纯 Rust CPU 39.7× 实时；Pokka 为 Metal 24.6× 实时、CPU 9.7× 实时；另支持 WebGPU 17.6× 与浏览器 WASM SIMD128。",
+        "hint": "以端侧/单机实时为主"
+      },
+      "license": {
+        "badges": [
+          {
+            "style": "green",
+            "text": "Apache 2.0"
+          }
+        ],
+        "detail": "Model Card 标注 license: apache-2.0，代码与权重同为宽松许可，附带的发音前端为无 GPL 实现。",
+        "hint": "商用友好"
+      },
+      "notes": "亮点是极小体积下的高实时吞吐（Mini 162MB、CPU 近 40× 实时）与 25 语种零样本克隆、全栈 Rust 端侧部署；局限是缺乏情感/表演控制、不支持全双工对话且长尾语种自然度较低，适合本地朗读、语音助手与端侧无障碍应用。",
+      "links": [
+        {
+          "role": "repo",
+          "label": "GitHub 开源仓库",
+          "url": "https://github.com/bgub/pokka.git"
+        },
+        {
+          "role": "doc",
+          "label": "HF 模型卡 & 说明",
+          "url": "https://huggingface.co/bgub/pokka"
+        }
+      ],
+      "added_at": "2027-01-02"
     }
   ],
   "guides": [
