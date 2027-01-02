@@ -3,7 +3,7 @@
     "badge": "开源语音合成（TTS）工程选型参考",
     "title": "主流开源 TTS（语音合成）模型全景对比表",
     "subtitle": "整理截至 2026 年主流开源 TTS 模型与推理框架（涵盖新一代语音大模型、高并发轻量 / CPU 模型、少样本微调工具与对话表现力模型），包含开源仓库与说明文档链接。",
-    "updated_at": "2027-01-02"
+    "updated_at": "2027-01-03"
   },
   "categories": [
     {
@@ -5150,6 +5150,99 @@
         }
       ],
       "added_at": "2027-01-02"
+    },
+    {
+      "name": "sanoTTS",
+      "display_name": "sanoTTS",
+      "org": "Ampixa",
+      "category": "lightweight",
+      "category_tag": "超轻量端侧",
+      "license_rank": 3,
+      "flags": {
+        "zh": true,
+        "zeroshot": false,
+        "finetune": false,
+        "cpuconc": true,
+        "gpuconc": false,
+        "streaming": true,
+        "commercial": false,
+        "isnew": true,
+        "updated": false
+      },
+      "architecture": {
+        "detail": "极小参数谐波加噪声神经 TTS 族，按音色自带 DSP 解码器，支持 int8/f16 量化及纯 NumPy、WASM/JS、C99 推理；前端包括 espeak-ng、pinyin、pyopenjtalk 与 MMS 纯字符前端。",
+        "hint": "单音色约 8.9k–888k 参数；文件约 2.8 KB–3.44 MB"
+      },
+      "language": {
+        "badges": [
+          {
+            "style": "green",
+            "text": "401 语种"
+          },
+          {
+            "style": "blue",
+            "text": "中文可用"
+          }
+        ],
+        "detail": "覆盖 401 个 ISO-639-3 语种、449 个注册音色；含 zh-nano 中文、英语、尼泊尔语、印地语等；其中 329 个 MMS 长尾音色为非商用权重。",
+        "hint": ""
+      },
+      "cloning": {
+        "badges": [
+          {
+            "style": "red",
+            "text": "不支持克隆"
+          },
+          {
+            "style": "slate",
+            "text": "固定音色库"
+          }
+        ],
+        "detail": "不提供零样本克隆或用户微调接口，音色为预训练/蒸馏的固定权重集合。",
+        "hint": ""
+      },
+      "concurrency": {
+        "badges": [
+          {
+            "style": "green",
+            "text": "CPU 实时流式"
+          },
+          {
+            "style": "blue",
+            "text": "端侧/WASM"
+          }
+        ],
+        "detail": "heart-nano 在单线程 CPU 流式基准中 TTFA p50 为 2.1 ms、RTFx 173×；支持纯 NumPy、浏览器 WASM/JS 及 ESP32-S3/RP2040 等微控制器，不以 GPU 批处理为目标。",
+        "hint": ""
+      },
+      "license": {
+        "badges": [
+          {
+            "style": "red",
+            "text": "GPL-3.0 / 混合许可"
+          },
+          {
+            "style": "red",
+            "text": "含非商用权重"
+          }
+        ],
+        "detail": "Model Card 顶层许可为 GPL-3.0；运行时为 MIT，但各音色继承上游许可，含 CC-BY-NC-4.0 等非商用音色，商用需逐音色核查或联系作者。",
+        "hint": "商用需核查"
+      },
+      "notes": "以超小参数量和跨 401 语种覆盖见长，适合 CPU、浏览器与微控制器离线 TTS；受混合及非商用权重许可限制，且不支持零样本克隆。",
+      "links": [
+        {
+          "role": "repo",
+          "label": "GitHub 开源仓库",
+          "url": "https://github.com/Ampixa/sanoTTS"
+        },
+        {
+          "role": "doc",
+          "label": "HF 模型卡 & 说明",
+          "url": "https://huggingface.co/ampixa/sanoTTS"
+        }
+      ],
+      "added_at": "2027-01-03"
     }
   ],
   "guides": [
